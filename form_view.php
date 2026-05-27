@@ -1,5 +1,3 @@
-
-
 <!doctype html>
 <html lang="en">
 
@@ -16,12 +14,11 @@
 
 
 
-<form method="get" action="form_bewerk.php">
+<form method="post" action="form_bewerk.php">
 
-    <input name="Name">
-    <input name="mail">
-    <input name="wachtwoord">
-
+    <input name="username" type="text" required>
+    <input name="email" type="email" required>
+    <input name="password" type="password" required>
 
     <button type="submit">
         submit
