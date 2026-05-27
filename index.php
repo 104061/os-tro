@@ -2,4 +2,4 @@
 
 
 
-include_once("index_view.html");
+include_once("index_view.php");
