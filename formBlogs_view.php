@@ -8,6 +8,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
 
+
 </head>
 
 <body>
@@ -15,7 +16,10 @@
 
 <table>
 
-    <div
+    <div class="form">
+        <img src="">
+         <h1 class="title">Title</h1>
+    </div>
 
 
 
