@@ -14,7 +14,7 @@
 
 
 
-<form method="post" action="form_bewerk.php">
+<form method="post" action="formInlog_bewerk.php">
 
     <input name="username" type="text" required>
     <input name="email" type="email" required>
