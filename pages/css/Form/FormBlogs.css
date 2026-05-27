@@ -8,9 +8,13 @@
     width: 30%;
     position: absolute;
     background-color: #00129C;
+
 }
 .title{
-  position: absolute;
-    top: 50%;
+  position: relative;
+    
+
+}
+table{
 
 }
