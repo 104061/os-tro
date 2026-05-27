@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS "users"
     password_hash TEXT    not null,
     email         TEXT    not null
 );
+INSERT INTO users VALUES(6,'d39eb188660205d2','natna','$2y$12$25iiXby7Nh/qvzlGTEX2eOYh7RGoZ468GOCQ3U2TI5XWM2tDiyBsS','104061@glr.nl');
 CREATE TABLE IF NOT EXISTS "form"
 (
     uid         TEXT not null,
@@ -20,5 +21,5 @@ CREATE TABLE IF NOT EXISTS "form"
     description integer
 );
 DELETE FROM sqlite_sequence;
-INSERT INTO sqlite_sequence VALUES('users',5);
+INSERT INTO sqlite_sequence VALUES('users',6);
 COMMIT;
