@@ -1,25 +1,97 @@
-PRAGMA foreign_keys=OFF;
+PRAGMA foreign_keys=ON;
 BEGIN TRANSACTION;
-CREATE TABLE IF NOT EXISTS "users"
+CREATE TABLE IF NOT EXISTS users
 (
-    id            integer not null
-        constraint users_pk
-            primary key autoincrement,
-    uid           TEXT    not null
-        constraint users_uid
-            unique,
-    username      TEXT    not null,
-    password_hash TEXT    not null,
-    email         TEXT    not null
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    uid           TEXT    NOT NULL UNIQUE,
+    username      TEXT    NOT NULL UNIQUE,
+    password_hash TEXT    NOT NULL,
+    email         TEXT    NOT NULL UNIQUE,
+    created_at    TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at    TEXT    NOT NULL DEFAULT (datetime('now'))
 );
-INSERT INTO users VALUES(6,'d39eb188660205d2','natna','$2y$12$25iiXby7Nh/qvzlGTEX2eOYh7RGoZ468GOCQ3U2TI5XWM2tDiyBsS','104061@glr.nl');
-CREATE TABLE IF NOT EXISTS "form"
+CREATE TABLE IF NOT EXISTS profiles
 (
-    uid         TEXT not null,
-    date        TEXT not null,
-    title       TEXT not null,
-    description integer
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id      INTEGER NOT NULL UNIQUE,
+    display_name TEXT,
+    bio          TEXT,
+    avatar_path  TEXT,
+    banner_path  TEXT,
+    theme_json   TEXT,
+    created_at   TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at   TEXT    NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );
-DELETE FROM sqlite_sequence;
-INSERT INTO sqlite_sequence VALUES('users',6);
+CREATE TABLE IF NOT EXISTS profile_links
+(
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL,
+    label      TEXT    NOT NULL,
+    url        TEXT    NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT    NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS forum_posts
+(
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id      INTEGER NOT NULL,
+    title        TEXT    NOT NULL,
+    body         TEXT    NOT NULL,
+    is_published INTEGER NOT NULL DEFAULT 1,
+    created_at   TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at   TEXT    NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS forum_post_media
+(
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    post_id    INTEGER NOT NULL,
+    media_path TEXT    NOT NULL,
+    media_type TEXT    NOT NULL,
+    mime_type  TEXT,
+    size_bytes INTEGER,
+    width      INTEGER,
+    height     INTEGER,
+    created_at TEXT    NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (post_id) REFERENCES forum_posts (id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS forum_comments
+(
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    post_id    INTEGER NOT NULL,
+    user_id    INTEGER NOT NULL,
+    body       TEXT    NOT NULL,
+    created_at TEXT    NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (post_id) REFERENCES forum_posts (id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS forum_comment_media
+(
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    comment_id INTEGER NOT NULL,
+    media_path TEXT    NOT NULL,
+    media_type TEXT    NOT NULL,
+    mime_type  TEXT,
+    size_bytes INTEGER,
+    width      INTEGER,
+    height     INTEGER,
+    created_at TEXT    NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (comment_id) REFERENCES forum_comments (id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS form
+(
+    uid         TEXT NOT NULL,
+    date        TEXT NOT NULL,
+    title       TEXT NOT NULL,
+    description INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_profiles_user_id ON profiles (user_id);
+CREATE INDEX IF NOT EXISTS idx_profile_links_user_id ON profile_links (user_id);
+CREATE INDEX IF NOT EXISTS idx_forum_posts_user_id ON forum_posts (user_id);
+CREATE INDEX IF NOT EXISTS idx_forum_comments_post_id ON forum_comments (post_id);
+CREATE INDEX IF NOT EXISTS idx_forum_comments_user_id ON forum_comments (user_id);
+CREATE INDEX IF NOT EXISTS idx_forum_post_media_post_id ON forum_post_media (post_id);
+CREATE INDEX IF NOT EXISTS idx_forum_comment_media_comment_id ON forum_comment_media (comment_id);
 COMMIT;
