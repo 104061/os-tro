@@ -856,3 +856,392 @@ body, html {
     margin-bottom: 8px;
 }
 
+/* windows 10 begin */
+#windows10 {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+background: url('media/windows10/windows10bg.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* desktop Icons */
+.desktop-icons10 {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+}
+
+.desktop-icon10 {
+    width: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    padding: 5px;
+    border-radius: 3px;
+}
+
+.desktop-icon10:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.desktop-icon10 img {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 5px;
+    object-fit: contain;
+}
+
+/* taskbar */
+.taskbar10 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(31, 31, 31, 0.918), rgba(29, 29, 29, 0.8));
+    border-top: 1px solid rgba(73, 73, 73, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+}
+
+.start-btn10 {
+    height: 100%;
+    cursor: pointer;
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    transition: transform 0.1s;
+}
+
+.start-btn10 img {
+    height: 45px;
+    position: absolute;
+    bottom: -2px;
+    left: 5px;
+}
+
+.taskbar-items10 {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    padding-left: 55px;
+    flex-grow: 1;
+}
+
+.taskbar-item10 {
+    height: 36px;
+    width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 2px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.taskbar-item10:hover { 
+    background-color: #1B1D41
+}
+
+.taskbar-item10.active {
+    background-color: #1B1D41;
+    border-bottom: 3px solid #6063B1;
+}
+
+.taskbar-item10 img {
+    max-width: 28px;
+    max-height: 28px;
+}
+
+/* system Tray */
+.system-tray10 {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 0 0 10px;
+    color: white;
+    font-size: 12px;
+    text-shadow: 1px 1px 1px black;
+}
+
+.sys-icon10 {
+    height: 20px;
+    margin: 0 4px;
+    cursor: pointer;
+}
+.dropdown-w10 {
+    height: 10px;
+}
+
+.clock10 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 8px;
+    padding: 0 8px;
+    border-left: 1px solid rgba(255,255,255,0.3);
+}
+
+/* notepad window */
+.window10 {
+    position: absolute;
+    width: 500px;
+    height: 400px;
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 8px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(240, 248, 255, 0.4), rgba(200, 220, 240, 0.5));
+    backdrop-filter: blur(8px);
+    z-index: 10;
+    padding: 4px;
+}
+
+.window10.active-window10 {
+    z-index: 100;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.7);
+    border: 1px solid rgba(130,170,220,0.8);
+}
+
+.title-bar10 {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 0 5px;
+    cursor: move;
+    text-shadow: 0 0 8px white, 0 0 15px white;
+}
+
+.title-info10 {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #000;
+}
+
+.title-info10 img {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+}
+
+.window-controls10 {
+    display: flex;
+    align-self: flex-start;
+    margin-top: -4px;
+    margin-right: -2px;
+}
+
+.win-btn10 {
+    width: 32px;
+    height: 20px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.3));
+    border: 1px solid rgba(0,0,0,0.2);
+    border-top: none;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+    margin-left: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 2px rgba(255,255,255,0.3);
+    position: relative;
+}
+
+.win-btn10:hover {
+    background: linear-gradient(to bottom, rgba(200,230,255,0.5), rgba(150,200,250,0.8));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 0 5px rgba(255,255,255,0.5);
+    border-color: rgba(0,0,0,0.4);
+}
+
+.win-btn10:active {
+    background: rgba(100, 150, 200, 0.7);
+}
+
+.win-btn10.btn-close10 {
+    width: 45px;
+}
+
+.win-btn10.btn-close10:hover {
+    background: linear-gradient(to bottom, rgba(250, 100, 100, 0.8), rgba(220, 20, 20, 0.9));
+    box-shadow: inset 0 1px 0 rgba(255,150,150,0.8), 0 0 5px rgba(255,0,0,0.5);
+    border-color: #500;
+}
+
+.win-btn10::after {
+    content: '';
+    position: absolute;
+    background: black;
+}
+
+/* Minimize icon */
+.btn-min10::after {
+    width: 10px;
+    height: 2px;
+    bottom: 6px;
+}
+
+/* maximize icon */
+.btn-max10::after {
+    width: 10px;
+    height: 10px;
+    border: 1px solid black;
+    background: transparent;
+}
+
+/* close icon */
+.btn-close10::before, .btn-close10::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 1.5px;
+    background: black;
+    transform-origin: center;
+}
+.btn-close10:hover::before, .btn-close10:hover::after {
+    background: white;
+}
+.btn-close10::before { transform: rotate(45deg); }
+.btn-close10::after { transform: rotate(-45deg); }
+
+.window-content10 {
+    flex-grow: 1;
+    background: #fff;
+    margin: 0;
+    border: 1px solid rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.menu-bar10 {
+    height: 24px;
+    background: #F0F0F0;
+    display: flex;
+    align-items: center;
+    padding: 0 5px;
+    font-size: 12px;
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.menu-item10 {
+    padding: 2px 6px;
+    cursor: pointer;
+}
+
+.menu-item10:hover {
+    background-color: #D5E1F2;
+    border: 1px solid #A3BDE3;
+    padding: 1px 5px;
+}
+
+.textarea10 {
+    flex-grow: 1;
+    padding: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+    overflow-y: auto;
+    border: none;
+    background: #fff;
+    color: #000;
+    user-select: text;
+}
+
+.textarea10 h3 {
+    margin-top: 0;
+    font-family: 'Consolas', 'Courier New', Courier, monospace;
+}
+
+.textarea10 p {
+    margin-bottom: 10px;
+    user-select: text;
+}
+
+/* taskbar */
+.taskbar-peek10 {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(240, 248, 255, 0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 5px 5px 0 0;
+    padding: 10px;
+    display: none;
+    gap: 10px;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.3);
+    z-index: 10001;
+    transition: opacity 0.2s;
+}
+
+.taskbar-item-wrapper10 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.taskbar-item-wrapper10:hover .taskbar-peek10 {
+    display: flex;
+}
+
+.peek-thumb10 {
+    width: 120px;
+    height: 90px;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: border-color 0.1s;
+}
+
+.peek-thumb10:hover {
+    border-color: rgba(100, 150, 230, 0.8);
+    background: rgba(230,240,255,1);
+}
+
+.peek-thumb10 img {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 5px;
+}
+
+.peek-thumb10 span {
+    font-size: 11px;
+    text-align: center;
+    color: #333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+/* windows 10 end*/
