@@ -70,25 +70,26 @@ const macNotesData = {
         title: 'macOS 15 Sequoia',
         date: 'May 27, 2026 at 10:41 PM',
         content: `<h1>macOS 15 Sequoia</h1>
-                  <p>macOS 15 Sequoia brings powerful new features and beautiful designs to the Mac.</p>
-                  <p><strong>Key Highlights:</strong></p>
+                  <p>macOS 15 Sequoia was announced on June 10, 2024, at WWDC24, and released later that year. It serves as the successor to macOS Sonoma and represents a major milestone in Apple's integration of artificial intelligence into its desktop operating system. Rather than completely overhauling the visual design, Sequoia focused on creating a tighter ecosystem with iOS and introducing system-wide AI capabilities.</p>
+                  <p><strong>Key Historical Features & Changes:</strong></p>
                   <ul>
-                      <li><strong>Apple Intelligence:</strong> Deeply integrated AI that helps you write, express yourself, and get things done effortlessly across the system.</li>
-                      <li><strong>iPhone Mirroring:</strong> Access and interact with your entire iPhone right from your Mac desktop natively, complete with notifications and audio.</li>
-                      <li><strong>Window Tiling:</strong> Drag windows to the edges of the screen to quickly snap them into place, streamlining multitasking and layout.</li>
-                      <li><strong>Passwords App:</strong> A new, secure app for managing all your credentials, Wi-Fi networks, and passkeys across all your Apple devices.</li>
-                      <li><strong>Safari Updates:</strong> Enhanced browsing with an overhauled Reader view and smart Highlights that pull key information from webpages dynamically.</li>
+                      <li><strong>Apple Intelligence:</strong> Marked Apple's official transition into generative AI, deeply integrating writing tools and context-aware actions directly into the OS.</li>
+                      <li><strong>iPhone Mirroring:</strong> Allowed users to view and control their iPhone directly from their Mac, continuing Apple's long-term trend of bridging the gap between desktop and mobile platforms.</li>
+                      <li><strong>Window Tiling:</strong> Introduced native window snapping similar to Windows' Aero Snap (which released 15 years prior in Windows 7), a feature highly requested by Mac users for years.</li>
+                      <li><strong>Dedicated Passwords App:</strong> Replaced the previously hidden Keychain settings utility with a standalone, dedicated application, standardizing credential management across all Apple devices.</li>
                   </ul>`
     },
     'intelligence': {
         title: 'Apple Intelligence',
         date: 'Yesterday at 3:15 PM',
         content: `<h1>Apple Intelligence</h1>
-                  <p>Deeply integrated into macOS, Apple Intelligence gives you new ways to enhance your writing and express yourself.</p>
+                  <p>Introduced alongside macOS Sequoia and iOS 18, Apple Intelligence was Apple's late but highly integrated response to the generative AI boom of the early 2020s.</p>
+                  <p>Unlike competing web-based chatbots at the time, Apple focused heavily on on-device processing and privacy. It utilized local small language models (SLMs) running directly on Apple Silicon, with complex requests offloaded to "Private Cloud Compute" servers designed not to retain user data.</p>
+                  <p><strong>Notable Implementations:</strong></p>
                   <ul>
-                    <li><strong>Writing Tools:</strong> Proofread, rewrite, and summarize text seamlessly in almost any app.</li>
-                    <li><strong>Image Playground:</strong> Create playful images in seconds right inside Messages and Notes.</li>
-                    <li><strong>Siri:</strong> A completely overhauled Siri with richer language understanding and contextual awareness.</li>
+                    <li><strong>Writing Tools:</strong> Provided system-wide proofreading, rewriting (matching different tones), and summarization across native and third-party apps.</li>
+                    <li><strong>Siri Overhaul:</strong> Gave the historically criticized Siri voice assistant context-awareness, screen-awareness, and a new glowing border animation.</li>
+                    <li><strong>Image Playground:</strong> Allowed users to generate stylized images (animation, illustration, sketch) locally without internet dependencies.</li>
                   </ul>`
     }
 };
@@ -117,4 +118,159 @@ function switchMacNote(noteKey, element) {
 // Start macOS scripts independently
 window.addEventListener('load', function() {
     initMacWindow();
+
+    // macOS -> Windows 10 upgrade popup (reappears every ~10s until user upgrades)
+    let mac10PopupOpen = false;
+    let hasUpgradedToWin10 = false;
+
+    window.showMac10UpgradePopup = function () {
+        if (hasUpgradedToWin10) return;
+        const popup = document.getElementById('mac10-update-popup');
+        if (!popup) return;
+
+        // slide-in from side
+        popup.style.display = 'block';
+        popup.classList.remove('mac10-popup-slide-out');
+        popup.classList.add('mac10-popup-slide-in');
+        mac10PopupOpen = true;
+    };
+
+    window.closeMac10UpgradePopup = function () {
+        const popup = document.getElementById('mac10-update-popup');
+        if (!popup) return;
+
+        popup.classList.remove('mac10-popup-slide-in');
+        popup.classList.add('mac10-popup-slide-out');
+
+        // after animation, hide
+        setTimeout(() => {
+            popup.style.display = 'none';
+            mac10PopupOpen = false;
+            popup.classList.remove('mac10-popup-slide-out');
+        }, 220);
+    };
+
+    window.commitMacUpgradeToWin10 = function () {
+        const macSection = document.getElementById('macOs-latest');
+        const win10Section = document.getElementById('windows10');
+        if (macSection) macSection.style.display = 'none';
+        if (win10Section) win10Section.style.display = 'block';
+
+        hasUpgradedToWin10 = true;
+        closeMac10UpgradePopup();
+    };
+
+    function isMacOsCurrentlyVisible() {
+        const macSection = document.getElementById('macOs-latest');
+        if (!macSection) return false;
+
+        const macStyle = window.getComputedStyle(macSection);
+        if (!macStyle) return false;
+
+        // Must not be hidden by CSS
+        if (macStyle.display === 'none' || macStyle.visibility === 'hidden' || macStyle.opacity === '0') return false;
+
+        // Must actually take up space in the layout
+        const macRect = macSection.getBoundingClientRect();
+        if (!(macRect.width > 0 && macRect.height > 0)) return false;
+
+        // Hard gate: never show if Windows 7 section is visible
+        const w7Section = document.getElementById('windows-7');
+        if (w7Section) {
+            const w7Style = window.getComputedStyle(w7Section);
+            if (w7Style && w7Style.display !== 'none' && w7Style.visibility !== 'hidden' && w7Style.opacity !== '0') {
+                const w7Rect = w7Section.getBoundingClientRect();
+                if (w7Rect.width > 0 && w7Rect.height > 0) return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Interval/timer handles so we can stop when not on macOS
+    let reappearIntervalId = null;
+    let firstTimeoutId = null;
+
+    // We only start the popup timer AFTER macOS becomes visible.
+    // - first show: 7 seconds after macOS opens
+    // - subsequent re-appears: every 10 seconds after closing (while macOS stays visible)
+    let wasMacOsVisibleLastTick = false;
+
+    function startTimersIfNeeded() {
+        if (hasUpgradedToWin10) return;
+        if (!isMacOsCurrentlyVisible()) return;
+
+        // Start reappear interval once macOS is visible
+        if (!reappearIntervalId) {
+            reappearIntervalId = setInterval(() => {
+                if (hasUpgradedToWin10) return;
+
+                if (!isMacOsCurrentlyVisible()) {
+                    if (mac10PopupOpen) window.closeMac10UpgradePopup();
+                    return;
+                }
+
+                if (!mac10PopupOpen) {
+                    window.showMac10UpgradePopup();
+                }
+            }, 10000);
+        }
+
+        // First popup show: 7 seconds after macOS becomes visible
+        if (!mac10PopupOpen && !firstTimeoutId) {
+            firstTimeoutId = setTimeout(() => {
+                firstTimeoutId = null;
+                if (hasUpgradedToWin10) return;
+                if (isMacOsCurrentlyVisible() && !mac10PopupOpen) {
+                    window.showMac10UpgradePopup();
+                }
+            }, 7000);
+        }
+    }
+
+    function stopTimersWhenNotOnMac() {
+        // If macOS is not visible, close popup and clear one-shot timer.
+        if (!isMacOsCurrentlyVisible()) {
+            if (mac10PopupOpen) window.closeMac10UpgradePopup();
+            if (firstTimeoutId) {
+                clearTimeout(firstTimeoutId);
+                firstTimeoutId = null;
+            }
+            // Keep reappearIntervalId running; it self-gates via isMacOsCurrentlyVisible().
+        }
+    }
+
+    // Poll for macOS becoming visible and start timers exactly then.
+    const startPollId = setInterval(() => {
+        if (hasUpgradedToWin10) {
+            clearInterval(startPollId);
+            return;
+        }
+
+        const macVisibleNow = isMacOsCurrentlyVisible();
+
+        if (macVisibleNow && !wasMacOsVisibleLastTick) {
+            // macOS just opened -> start 7s timer
+            startTimersIfNeeded();
+        } else if (macVisibleNow) {
+            // still visible -> ensure timers exist
+            startTimersIfNeeded();
+        } else {
+            // not visible
+            stopTimersWhenNotOnMac();
+        }
+
+        wasMacOsVisibleLastTick = macVisibleNow;
+    }, 250);
+
+    // Also gate immediately on visibility changes (resize, scroll, switching sections)
+    window.addEventListener('resize', () => {
+        if (hasUpgradedToWin10) return;
+        stopTimersWhenNotOnMac();
+    });
+
+    window.addEventListener('scroll', () => {
+        if (hasUpgradedToWin10) return;
+        stopTimersWhenNotOnMac();
+    });
 });

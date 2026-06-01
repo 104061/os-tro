@@ -93,6 +93,22 @@
     </div>
 </section>
 
+<div id="mac10-update-popup" style="display:none;">
+    <div class="mac10-popup-panel">
+        <div class="mac10-popup-title">Upgrade Available</div>
+        <div class="mac10-popup-body">
+            A major upgrade to <strong>Windows 10</strong> is available.
+        </div>
+        <div class="mac10-popup-sub">
+            Would you like to upgrade now?
+        </div>
+        <div class="mac10-popup-actions">
+            <button class="mac10-popup-btn primary" onclick="commitMacUpgradeToWin10()">Upgrade</button>
+            <button class="mac10-popup-btn" onclick="closeMac10UpgradePopup()">Not now</button>
+        </div>
+    </div>
+</div>
+
 <section id="macOs-latest">
     <div class="mac-menubar">
         <div class="mac-menu-left">
@@ -119,6 +135,12 @@
             </span>
             <span id="mac-clock" style="margin-left: 5px;">Tue 27 May 10:41 PM</span>
         </div>
+    </div>
+
+    <!-- Desktop Icons -->
+    <div class="mac-desktop-icon">
+        <img src="media/mac-os-latest/macintosh-hdd.png" alt="Macintosh HD">
+        <span>Macintosh HD</span>
     </div>
 
     <div id="mac-notes-window" class="mac-window active">
@@ -163,14 +185,13 @@
                 </div>
                 <div class="mac-text-area" contenteditable="true">
                     <h1>macOS 15 Sequoia</h1>
-                    <p>macOS 15 Sequoia brings powerful new features and beautiful designs to the Mac.</p>
-                    <p><strong>Key Highlights:</strong></p>
+                    <p>macOS 15 Sequoia was announced on June 10, 2024, at WWDC24, and released later that year. It serves as the successor to macOS Sonoma and represents a major milestone in Apple's integration of artificial intelligence into its desktop operating system. Rather than completely overhauling the visual design, Sequoia focused on creating a tighter ecosystem with iOS and introducing system-wide AI capabilities.</p>
+                    <p><strong>Key Historical Features & Changes:</strong></p>
                     <ul>
-                        <li><strong>Apple Intelligence:</strong> Deeply integrated AI that helps you write, express yourself, and get things done effortlessly across the system.</li>
-                        <li><strong>iPhone Mirroring:</strong> Access and interact with your entire iPhone right from your Mac desktop natively, complete with notifications and audio.</li>
-                        <li><strong>Window Tiling:</strong> Drag windows to the edges of the screen to quickly snap them into place, streamlining multitasking and layout.</li>
-                        <li><strong>Passwords App:</strong> A new, secure app for managing all your credentials, Wi-Fi networks, and passkeys across all your Apple devices.</li>
-                        <li><strong>Safari Updates:</strong> Enhanced browsing with an overhauled Reader view and smart Highlights that pull key information from webpages dynamically.</li>
+                        <li><strong>Apple Intelligence:</strong> Marked Apple's official transition into generative AI, deeply integrating writing tools and context-aware actions directly into the OS.</li>
+                        <li><strong>iPhone Mirroring:</strong> Allowed users to view and control their iPhone directly from their Mac, continuing Apple's long-term trend of bridging the gap between desktop and mobile platforms.</li>
+                        <li><strong>Window Tiling:</strong> Introduced native window snapping similar to Windows' Aero Snap (which released 15 years prior in Windows 7), a feature highly requested by Mac users for years.</li>
+                        <li><strong>Dedicated Passwords App:</strong> Replaced the previously hidden Keychain settings utility with a standalone, dedicated application, standardizing credential management across all Apple devices.</li>
                     </ul>
                 </div>
             </div>
@@ -204,12 +225,13 @@
                 <div class="mac-dock-dot"></div>
             </div>
 
-            <div class="mac-dock-divider"></div>
-
             <div class="mac-dock-item">
                 <img src="media/mac-os-latest/settings.png" alt="System Settings">
                 <div class="mac-dock-dot"></div>
             </div>
+
+            <div class="mac-dock-divider"></div>
+
             <div class="mac-dock-item">
                 <img src="media/mac-os-latest/downloads.png" alt="Downloads">
                 <div class="mac-dock-dot"></div>
@@ -221,5 +243,7 @@
         </div>
     </div>
 </section>
+
+<section id="windows10" style="display:none;"></section>
 </body>
 </html>
