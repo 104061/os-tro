@@ -1,0 +1,269 @@
+﻿/* Tristan OS Upgrade System */
+
+/* Prevent any horizontal scrolling */
+html {
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.goto-tristan-btn {
+    display: block;
+    margin: 60px auto;
+    padding: 20px 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    position: relative;
+    z-index: 100;
+}
+
+.goto-tristan-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+}
+
+.goto-tristan-btn:active {
+    transform: scale(0.95);
+}
+
+
+.tristan {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.os-fullscreen-view {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    background: #000;
+}
+
+.os-fullscreen-view.active {
+    display: block;
+}
+
+.fullscreen-os-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.os-fullscreen-view .upgrade-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    z-index: 10;
+    font-size: 18px;
+    padding: 15px 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.upgrade-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.upgrade-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.upgrade-btn:active {
+    transform: scale(0.98);
+}
+
+.adam-to-tristan-btn {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    box-shadow: 0 5px 20px rgba(44, 62, 80, 0.4);
+}
+
+/* Notification System */
+#notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.notification {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    padding: 0;
+    margin-bottom: 15px;
+    overflow: hidden;
+    min-width: 350px;
+    animation: slideIn 0.4s ease;
+    pointer-events: all;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-12px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    to {
+        transform: translateY(-12px);
+        opacity: 0;
+    }
+}
+
+.notification.closing {
+    animation: slideOut 0.4s ease forwards;
+}
+
+.notification-header {
+    padding: 20px;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-body {
+    padding: 20px;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.notification-footer {
+    padding: 15px 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    border-top: 1px solid #eee;
+}
+
+.notification-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 13px;
+}
+
+.notification-btn-cancel {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.notification-btn-cancel:hover {
+    background: #e0e0e0;
+}
+
+.notification-btn-upgrade {
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.notification-btn-upgrade:hover {
+    transform: scale(1.05);
+}
+
+/* OS-specific notification colors */
+.notification.macos .notification-header,
+.notification.macos .notification-btn-upgrade {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+}
+
+.notification.debian .notification-header,
+.notification.debian .notification-btn-upgrade {
+    background: linear-gradient(135deg, #a80030 0%, #8b0028 100%);
+}
+
+.notification.mint .notification-header,
+.notification.mint .notification-btn-upgrade {
+    background: linear-gradient(135deg, #87cf3b 0%, #6ab820 100%);
+}
+
+.notification.mint .notification-btn-upgrade {
+    color: #333;
+}
+
+.notification.windows95 .notification-header,
+.notification.windows95 .notification-btn-upgrade {
+    background: linear-gradient(135deg, #008080 0%, #006666 100%);
+}
+
+.notification.andere .notification-header,
+.notification.andere .notification-btn-upgrade {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .os-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .notification {
+        min-width: 300px;
+    }
+
+    #notification-container {
+        left: 10px;
+        right: 10px;
+        top: 10px;
+    }
+}
