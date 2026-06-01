@@ -1,4 +1,10 @@
 
+[macOS_V1] {
+    display: none;
+}
+
+
+
 .macOS_V1_Container{
      background-image: url(../../media/images/macOS_V1/macOsV1Background.png);
      background-repeat: no-repeat; 
@@ -7,7 +13,8 @@
     image-rendering: crisp-edges;
     background-size: cover;
     position: absolute;
-    top: 300%;
+    top: 0%;
+
     left: 0%;
     width: 100%;
     height: 100%;

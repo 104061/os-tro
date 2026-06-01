@@ -28,15 +28,29 @@
         </td>
     </tr>
 
-
     <tr>
         <td>
             <div class="form">
                 <img class="profilePic" src="../media/images/Form/defaltProfile.png">
                 <h1 class="title">Title</h1>
             </div>
+
+            <br><br><br><br><br><br><br><br><br><br><br>
         </td>
     </tr>
+    <tr>
+        <td>
+            <div class="form">
+                <img class="profilePic" src="../media/images/Form/defaltProfile.png">
+                <h1 class="title">Title</h1>
+            </div>
+
+            <br><br><br><br><br><br><br><br><br><br><br>
+        </td>
+    </tr>
+
+
+
 
 
 

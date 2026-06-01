@@ -11,9 +11,16 @@
     <link rel="stylesheet" href="pages/css/UnixMenu_style.css">
     <link rel="stylesheet" href="pages/css/ms-dos_style.css">
     <link rel="stylesheet" href="pages/css/macOS_V1_style.css">
+    <script src="pages/javascript/BootMenu.js" defer></script>
+    <script src="pages/javascript/UnixMenu.js" defer></script>
 </head>
 
 <body>
+
+<section  bootMenu>
+
+
+
 
 
     <div class="bootMenuContainer">
@@ -50,6 +57,13 @@
         </h1>
 
     </div>
+</section>
+
+
+
+<section unixMenu>
+
+
 
     <div class="UnixMenuContainer">
 
@@ -95,7 +109,7 @@
             <div class="Unix_GreenBar">
                 <h1 class="Unix_GreenBarText">
 
-                    /usr/share/man/cat1/man.0 20%
+                    <input type="text" id="unixInput" placeholder="Type a command...">
                 </h1>
 
             </div>
@@ -106,6 +120,10 @@
 
         </h1>
     </div>
+</section>
+<section ms-dosMenu>
+
+
 
 
     <div class="ms-dosMenuContainer">
@@ -213,6 +231,13 @@
 
         </h1>
     </div>
+</section>
+
+<section macOS_V1>
+
+
+
+
 
       <div class="macOS_V1_Container">
 
@@ -243,7 +268,7 @@
        
     </div>
 
-
+</section>
 
 
 
