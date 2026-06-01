@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/_bootstrap.php';
 
+/** @var PDO $pdo */
 $currentUser = current_user($pdo);
 $pageTitle = 'Post';
 
@@ -47,4 +48,3 @@ include __DIR__ . '/_layout_top.php';
 </div>
 
 <?php include __DIR__ . '/_layout_bottom.php'; ?>
-
