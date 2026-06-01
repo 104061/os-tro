@@ -60,7 +60,7 @@ function initWindows() {
                         <div class="menu-item">View</div>
                         <div class="menu-item">Help</div>
                     </div>
-                    <div class="textarea">
+                    <div class="textarea" contenteditable="true">
                         ${text}
                     </div>
                 </div>
@@ -120,8 +120,12 @@ function closeUpgradePopup() {
 
 function commitUpgrade() {
     closeUpgradePopup();
-    // Scroll instantly to macOS section
-    document.getElementById('macOs-latest').scrollIntoView({ behavior: 'instant' });
+    
+    // Hide Windows 7 altogether so it doesn't reappear on resize
+    document.getElementById('windows-7').style.display = 'none';
+    
+    // Ensure we are at the top of the page for the macOS view
+    window.scrollTo(0, 0);
 }
 
 function focusWindow(id) {

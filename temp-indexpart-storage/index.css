@@ -483,8 +483,8 @@ body, html {
 .mac-dock {
     display: flex;
     align-items: flex-end;
-    gap: 16px;
-    padding: 10px 16px;
+    gap: 8px;
+    padding: 8px 12px;
     background: rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(30px);
     -webkit-backdrop-filter: blur(30px);
@@ -495,10 +495,22 @@ body, html {
 
 .mac-dock-item {
     position: relative;
-    width: 68px;
-    height: 68px;
+    width: 82px;
+    height: 82px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mac-dock-divider {
+    width: 1px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.3);
+    margin: 0 4px;
+    border-radius: 1px;
+    align-self: center;
 }
 
 .mac-dock-item:hover {
@@ -506,10 +518,12 @@ body, html {
 }
 
 .mac-dock-item img {
-    width: 100%;
-    height: 100%;
+    width: 82px;
+    height: 82px;
     object-fit: contain;
     filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+    display: block;
+    margin: 0 auto;
 }
 
 .mac-dock-dot {
@@ -525,12 +539,34 @@ body, html {
 }
 .mac-dock-dot.active { opacity: 1; }
 
+.mac-desktop-icon {
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    font-size: 13px;
+}
+.mac-desktop-icon img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
 .mac-window {
     position: absolute;
     top: 150px;
     left: 200px;
-    width: 650px;
-    height: 450px;
+    width: 850px;
+    height: 600px;
     background: rgba(30, 30, 30, 0.7);
     backdrop-filter: blur(40px);
     -webkit-backdrop-filter: blur(40px);
@@ -551,6 +587,7 @@ body, html {
 
 .mac-titlebar {
     height: 42px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     padding: 0 16px;
@@ -597,10 +634,12 @@ body, html {
     display: flex;
     flex-grow: 1;
     overflow: hidden;
+    min-height: 0;
 }
 
 .mac-sidebar {
     width: 180px;
+    flex-shrink: 0;
     background: rgba(40,40,40,0.6);
     border-right: 1px solid rgba(255,255,255,0.1);
     padding: 15px 10px;
@@ -635,14 +674,15 @@ body, html {
 }
 
 .mac-sidebar-icon {
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
     margin-right: 8px;
     object-fit: contain;
 }
 
 .mac-notes-list {
     width: 220px;
+    flex-shrink: 0;
     background: rgba(30,30,30,0.8);
     border-right: 1px solid rgba(255,255,255,0.1);
     display: flex;
@@ -684,15 +724,110 @@ body, html {
     background: #1e1e1e; /* Notes editor background */
     display: flex;
     flex-direction: column;
+    min-height: 0;
 }
 
 .mac-note-toolbar {
     height: 48px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     padding: 0 20px;
     border-bottom: 1px solid rgba(255,255,255,0.05);
     gap: 15px;
+}
+
+/* macOS-style upgrade popup (Windows 10 prompt) */
+#mac10-update-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    pointer-events: none; /* enable only on panel */
+}
+
+#mac10-update-popup .mac10-popup-panel {
+    pointer-events: auto;
+    position: absolute;
+    right: 18px;
+    top: 72px;
+    width: 360px;
+    max-width: calc(100vw - 36px);
+    background: rgba(20, 20, 20, 0.55);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 14px 16px;
+    transform: translateX(120%);
+    opacity: 0;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+#mac10-update-popup.mac10-popup-open .mac10-popup-panel {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.mac10-popup-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.mac10-popup-body {
+    font-size: 13px;
+    line-height: 1.35;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 6px;
+}
+
+.mac10-popup-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 12px;
+}
+
+.mac10-popup-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.mac10-popup-btn {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    border-radius: 10px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    cursor: pointer;
+}
+
+.mac10-popup-btn:hover {
+    background: rgba(255,255,255,0.14);
+}
+
+.mac10-popup-btn.primary {
+    background: rgba(0, 122, 255, 0.85);
+    border-color: rgba(0, 122, 255, 0.95);
+}
+
+.mac10-popup-btn.primary:hover {
+    background: rgba(0, 122, 255, 1);
+}
+
+/* JS toggles these classes; keep them in sync with the open class above */
+#mac10-update-popup.mac10-popup-slide-in .mac10-popup-panel {
+    transform: translateX(0);
+    opacity: 1;
+}
+#mac10-update-popup.mac10-popup-slide-out .mac10-popup-panel {
+    transform: translateX(120%);
+    opacity: 0;
 }
 
 .mac-text-area {
@@ -720,3 +855,4 @@ body, html {
 .mac-text-area li {
     margin-bottom: 8px;
 }
+
