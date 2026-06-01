@@ -1,0 +1,722 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+}
+/* windows 7 begin */
+#windows-7 {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: url('media/windows7/windows7bg.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* desktop Icons */
+.desktop-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+}
+
+.desktop-icon {
+    width: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    padding: 5px;
+    border-radius: 3px;
+}
+
+.desktop-icon:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.desktop-icon img {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 5px;
+    object-fit: contain;
+}
+
+/* taskbar */
+.taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(160,200,240,0.8), rgba(90,140,200,0.8));
+    border-top: 1px solid rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+}
+
+.start-btn {
+    height: 100%;
+    cursor: pointer;
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    transition: transform 0.1s;
+}
+
+.start-btn:hover {
+    filter: brightness(1.2);
+}
+
+.start-btn:active {
+    transform: scale(0.95);
+}
+
+.start-btn img {
+    height: 45px;
+    position: absolute;
+    bottom: -2px;
+    left: 5px;
+}
+
+.taskbar-items {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    padding-left: 55px;
+    flex-grow: 1;
+}
+
+.taskbar-item {
+    height: 36px;
+    width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    margin: 0 2px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.taskbar-item:hover {
+    background-color: rgba(255,255,255,0.3);
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: inset 0 0 5px rgba(255,255,255,0.5);
+}
+
+.taskbar-item.active {
+    background-color: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: inset 0 0 10px rgba(255,255,255,0.8);
+}
+
+.taskbar-item img {
+    max-width: 28px;
+    max-height: 28px;
+}
+
+/* system Tray */
+.system-tray {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 0 0 10px;
+    color: white;
+    font-size: 12px;
+    text-shadow: 1px 1px 1px black;
+}
+
+.show-desktop {
+    width: 14px;
+    height: 100%;
+    border-left: 1px solid rgba(255,255,255,0.4);
+    margin-left: 10px;
+    cursor: pointer;
+    background: transparent;
+    box-shadow: inset 1px 0 2px rgba(0,0,0,0.1);
+}
+
+.show-desktop:hover {
+    background: rgba(255,255,255,0.3);
+    box-shadow: inset 1px 0 3px rgba(255,255,255,0.6);
+}
+
+.sys-icon {
+    height: 20px;
+    margin: 0 4px;
+    cursor: pointer;
+}
+.dropdown-w7 {
+    height: 10px;
+}
+
+.clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 8px;
+    padding: 0 8px;
+    border-left: 1px solid rgba(255,255,255,0.3);
+}
+
+/* notepad window */
+.window {
+    position: absolute;
+    width: 500px;
+    height: 400px;
+    background: #fff;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 8px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(240, 248, 255, 0.4), rgba(200, 220, 240, 0.5));
+    backdrop-filter: blur(8px);
+    z-index: 10;
+    padding: 4px;
+}
+
+.window.active-window {
+    z-index: 100;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.7);
+    border: 1px solid rgba(130,170,220,0.8);
+}
+
+.title-bar {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 0 5px;
+    cursor: move;
+    text-shadow: 0 0 8px white, 0 0 15px white;
+}
+
+.title-info {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #000;
+}
+
+.title-info img {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+}
+
+.window-controls {
+    display: flex;
+    align-self: flex-start;
+    margin-top: -4px;
+    margin-right: -2px;
+}
+
+.win-btn {
+    width: 32px;
+    height: 20px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.3));
+    border: 1px solid rgba(0,0,0,0.2);
+    border-top: none;
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+    margin-left: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 2px rgba(255,255,255,0.3);
+    position: relative;
+}
+
+.win-btn:hover {
+    background: linear-gradient(to bottom, rgba(200,230,255,0.5), rgba(150,200,250,0.8));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 0 5px rgba(255,255,255,0.5);
+    border-color: rgba(0,0,0,0.4);
+}
+
+.win-btn:active {
+    background: rgba(100, 150, 200, 0.7);
+}
+
+.win-btn.btn-close {
+    width: 45px;
+}
+
+.win-btn.btn-close:hover {
+    background: linear-gradient(to bottom, rgba(250, 100, 100, 0.8), rgba(220, 20, 20, 0.9));
+    box-shadow: inset 0 1px 0 rgba(255,150,150,0.8), 0 0 5px rgba(255,0,0,0.5);
+    border-color: #500;
+}
+
+.win-btn::after {
+    content: '';
+    position: absolute;
+    background: black;
+}
+
+/* Minimize icon */
+.btn-min::after {
+    width: 10px;
+    height: 2px;
+    bottom: 6px;
+}
+
+/* maximize icon */
+.btn-max::after {
+    width: 10px;
+    height: 10px;
+    border: 1px solid black;
+    background: transparent;
+}
+
+/* close icon */
+.btn-close::before, .btn-close::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 1.5px;
+    background: black;
+    transform-origin: center;
+}
+.btn-close:hover::before, .btn-close:hover::after {
+    background: white;
+}
+.btn-close::before { transform: rotate(45deg); }
+.btn-close::after { transform: rotate(-45deg); }
+
+.window-content {
+    flex-grow: 1;
+    background: #fff;
+    margin: 0;
+    border: 1px solid rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.menu-bar {
+    height: 24px;
+    background: #F0F0F0;
+    display: flex;
+    align-items: center;
+    padding: 0 5px;
+    font-size: 12px;
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.menu-item {
+    padding: 2px 6px;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background-color: #D5E1F2;
+    border: 1px solid #A3BDE3;
+    padding: 1px 5px;
+}
+
+.textarea {
+    flex-grow: 1;
+    padding: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+    overflow-y: auto;
+    border: none;
+    background: #fff;
+    color: #000;
+    user-select: text;
+}
+
+.textarea h3 {
+    margin-top: 0;
+    font-family: 'Consolas', 'Courier New', Courier, monospace;
+}
+
+.textarea p {
+    margin-bottom: 10px;
+    user-select: text;
+}
+
+/* taskbar */
+.taskbar-peek {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(240, 248, 255, 0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 5px 5px 0 0;
+    padding: 10px;
+    display: none;
+    gap: 10px;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.3);
+    z-index: 10001;
+    transition: opacity 0.2s;
+}
+
+.taskbar-item-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.taskbar-item-wrapper:hover .taskbar-peek {
+    display: flex;
+}
+
+.peek-thumb {
+    width: 120px;
+    height: 90px;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: border-color 0.1s;
+}
+
+.peek-thumb:hover {
+    border-color: rgba(100, 150, 230, 0.8);
+    background: rgba(230,240,255,1);
+}
+
+.peek-thumb img {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 5px;
+}
+
+.peek-thumb span {
+    font-size: 11px;
+    text-align: center;
+    color: #333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+/* windows 7 end*/
+
+/* macOS Section */
+#macOs-latest {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: url('media/mac-os-latest/mac-os-bg.png') no-repeat center center;
+    background-size: cover;
+    overflow: hidden;
+    cursor: default;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.mac-menubar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 26px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    box-sizing: border-box;
+    font-size: 13px;
+    color: #fff;
+    z-index: 10000;
+}
+
+.mac-menu-left, .mac-menu-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.mac-bold { font-weight: 600; }
+
+.mac-menu-item { cursor: pointer; padding: 2px 8px; border-radius: 4px; }
+.mac-menu-item:hover { background: rgba(255,255,255,0.15); }
+.mac-apple-icon { display: flex; align-items: center; justify-content: center; }
+.mac-apple-img { width: 15px; height: 15px; object-fit: contain; filter: brightness(0) invert(1); cursor: pointer; }
+.mac-apple-icon:hover { background: rgba(255,255,255,0.15); border-radius: 4px; padding: 0 4px; cursor: pointer; }
+
+.mac-status-icon { display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+.mac-status-icon:hover { background: rgba(255,255,255,0.15); }
+
+.mac-dock-container {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+}
+
+.mac-dock {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.mac-dock-item {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mac-dock-item:hover {
+    transform: scale(1.3) translateY(-10px);
+}
+
+.mac-dock-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+}
+
+.mac-dock-dot {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    opacity: 0;
+}
+.mac-dock-dot.active { opacity: 1; }
+
+.mac-window {
+    position: absolute;
+    top: 150px;
+    left: 200px;
+    width: 650px;
+    height: 450px;
+    background: rgba(30, 30, 30, 0.7);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+    flex-direction: column;
+    overflow: hidden;
+    color: #fff;
+    z-index: 5000;
+    display: none;
+}
+
+.mac-window.active {
+    display: flex;
+    z-index: 5010;
+}
+
+.mac-titlebar {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    background: rgba(0,0,0,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    cursor: default;
+}
+
+.mac-traffic-lights {
+    display: flex;
+    gap: 8px;
+}
+
+.mac-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+}
+.mac-red { background: #ff5f56; border: .5px solid #e0443e; }
+.mac-yellow { background: #ffbd2e; border: .5px solid #dea123; }
+.mac-green { background: #27c93f; border: .5px solid #1aab29; }
+
+.mac-dot:hover::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.2);
+    border-radius: 50%;
+}
+
+.mac-title-text {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 500;
+    font-size: 13px;
+    color: #ddd;
+}
+
+.mac-window-content {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.mac-sidebar {
+    width: 180px;
+    background: rgba(40,40,40,0.6);
+    border-right: 1px solid rgba(255,255,255,0.1);
+    padding: 15px 10px;
+}
+
+.mac-sidebar-header {
+    font-size: 11px;
+    font-weight: 600;
+    color: #999;
+    margin-bottom: 10px;
+    padding-left: 8px;
+    text-transform: uppercase;
+}
+
+.mac-sidebar-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #ddd;
+    cursor: pointer;
+    margin-bottom: 4px;
+}
+.mac-sidebar-item.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: 500;
+}
+.mac-sidebar-item:hover:not(.active) {
+    background: rgba(255,255,255,0.1);
+}
+
+.mac-sidebar-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    object-fit: contain;
+}
+
+.mac-notes-list {
+    width: 220px;
+    background: rgba(30,30,30,0.8);
+    border-right: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.mac-list-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    cursor: pointer;
+}
+.mac-list-item.active {
+    background: #d4a017; /* Apple Notes Yellow Accent */
+    color: #000;
+}
+.mac-list-item:hover:not(.active) {
+    background: rgba(255,255,255,0.1);
+}
+
+.mac-list-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: inherit;
+}
+.mac-list-preview {
+    font-size: 12px;
+    color: #aaa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.mac-list-item.active .mac-list-preview {
+    color: rgba(0,0,0,0.7);
+}
+
+.mac-main-content {
+    flex-grow: 1;
+    background: #1e1e1e; /* Notes editor background */
+    display: flex;
+    flex-direction: column;
+}
+
+.mac-note-toolbar {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    gap: 15px;
+}
+
+.mac-text-area {
+    padding: 20px 30px;
+    outline: none;
+    font-size: 14px;
+    color: #eee;
+    line-height: 1.6;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.mac-text-area h1 {
+    margin-top: 0;
+    font-size: 26px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.mac-text-area ul {
+    padding-left: 20px;
+}
+
+.mac-text-area li {
+    margin-bottom: 8px;
+}
