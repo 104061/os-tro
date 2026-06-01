@@ -484,6 +484,28 @@
 
     </section>
 
+
+<!--    natan section  -->
+
+    <section class="natan-section">
+
+
+    </section>
+
+<!--    einde natan section-->
+<!--    jessley section -->
+
+
+    <section class="jessley-section">
+
+
+    </section>
+
+
+    <!--    einde jessley section-->
+
+
+
     <!-- Custom Notifications (Moved outside so it is not hidden with the tristan section) -->
     <div id="notification-container"></div>
 
