@@ -1,11 +1,42 @@
 // macOS Functions
 
+function updateMacClock() {
+    const el = document.getElementById('mac-clock');
+    if (!el) return;
+
+    const now = new Date();
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const day = days[now.getDay()];
+
+    let hours = now.getHours();
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+
+    el.innerText = `${day} ${now.getDate()} ${now.toLocaleString('en-US', { month: 'short' })} ${hours}:${minutes} ${ampm}`;
+}
+
+setInterval(updateMacClock, 1000);
+window.addEventListener('load', updateMacClock);
+
 function openMacNotes() {
     const win = document.getElementById('mac-notes-window');
     if (win) {
         win.classList.add('active');
         const dot = document.getElementById('dock-dot-notes');
         if (dot) dot.classList.add('active');
+
+        if (window.jessleyCacheState) {
+            window.jessleyCacheState.setSection('macOs-latest');
+
+            const activeTab = document.querySelector('.mac-list-item.active');
+            if (activeTab && activeTab.getAttribute('onclick')) {
+                const m = activeTab.getAttribute('onclick').match(/switchMacNote\('([^']+)'/);
+                if (m && m[1]) window.jessleyCacheState.setMacNote(m[1]);
+            }
+        }
     }
 }
 
@@ -102,6 +133,12 @@ function switchMacNote(noteKey, element) {
         element.classList.add('active');
     }
 
+    // Persist selected note tab
+    if (window.jessleyCacheState) {
+        window.jessleyCacheState.setSection('macOs-latest');
+        window.jessleyCacheState.setMacNote(noteKey);
+    }
+
     // Replace actual content in the view
     const note = macNotesData[noteKey];
     const textArea = document.querySelector('.mac-text-area');
@@ -153,8 +190,18 @@ window.addEventListener('load', function() {
     window.commitMacUpgradeToWin10 = function () {
         const macSection = document.getElementById('macOs-latest');
         const win10Section = document.getElementById('windows10');
-        if (macSection) macSection.style.display = 'none';
-        if (win10Section) win10Section.style.display = 'block';
+
+        if (macSection) {
+            macSection.style.display = 'none';
+            macSection.style.visibility = 'hidden';
+            macSection.style.opacity = '0';
+        }
+
+        if (win10Section) {
+            win10Section.style.display = 'block';
+            win10Section.style.visibility = 'visible';
+            win10Section.style.opacity = '1';
+        }
 
         hasUpgradedToWin10 = true;
         closeMac10UpgradePopup();

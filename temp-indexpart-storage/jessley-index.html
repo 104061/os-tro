@@ -5,6 +5,7 @@
     <title>jessley</title>
     <script src="windows7.js" defer></script>
     <script src="macos.js" defer></script>
+    <script src="windows10.js" defer></script>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
@@ -244,6 +245,94 @@
     </div>
 </section>
 
-<section id="windows10" style="display:none;"></section>
+<section id="windows10" style="display:none;">
+        <!-- desktop icons -->
+    <div class="desktop-icons10">
+        <div class="desktop-icon10">
+            <img src="media/windows10/bin.png" alt="Recycle Bin">
+            <span>Recycle Bin</span>
+        </div>
+        <div class="desktop-icon10" onclick="openNotepad10()">
+            <img src="media/windows10/notepad.png" alt="Notepad">
+            <span>Notepad</span>
+        </div>
+        <!-- upgrade OS trigger -->
+        <div class="desktop-icon10" onclick="showUpgradePopup10()" style="margin-top: 20px;">
+            <img src="media/windows10/file-explorer.png" style="filter: hue-rotate(90deg);" alt="Upgrade OS">
+            <span>Upgrade OS</span>
+        </div>
+    </div>
+
+    <!-- notepad container -->
+    <div id="windows-container10"></div>
+
+    <!-- taskbar -->
+    <div class="taskbar10">
+        <div class="start-btn10">
+            <img src="media/windows10/windows.png" alt="Start">
+        </div>
+
+        <!-- replaced taskbar items with Windows 10 icons -->
+        <div class="taskbar-items10" id="taskbar-items10">
+            <div class="taskbar-item10" title="Cortana">
+                <img src="media/windows10/cortana.png" alt="Cortana">
+            </div>
+            <div class="taskbar-item10" title="Edge">
+                <img src="media/windows10/edge.png" alt="Edge">
+            </div>
+            <div class="taskbar-item10" title="File Explorer">
+                <img src="media/windows10/file-explorer.png" alt="File Explorer">
+            </div>
+            <div class="taskbar-item10" title="Store">
+                <img src="media/windows10/store.png" alt="Store">
+            </div>
+            <div class="taskbar-item10" title="Google">
+                <img src="media/windows10/google.png" alt="Google">
+            </div>
+
+            <!-- notepad group (needed by windows10.js initWindows10) -->
+            <div class="taskbar-item-wrapper10" id="notepad-group10" style="display:none;">
+                <div class="taskbar-item10 active">
+                    <img src="media/windows10/notepad.png" alt="Notepad">
+                </div>
+                <div class="taskbar-peek10" id="notepad-peek10">
+                    <!-- thumbnails go here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="system-tray">
+            <img src="media/windows10/dropdown.png" class="sys-icon dropdown-w10" alt="More">
+            <img src="media/windows7/ethernet.png" class="sys-icon" alt="Network">
+            <img src="media/windows10/sound.png" class="sys-icon" alt="Sound">
+            <div class="clock">
+                <span id="sys-time10">16:20</span>
+                <span id="sys-date10">29/07/2015</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Windows 10 Update Popup Dialog -->
+    <div id="w10-update-popup" class="window10 active-window10" style="display: none; width: 350px; height: 180px; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 100000; padding: 4px;">
+        <div class="title-bar10">
+            <div class="title-info10">
+                <span>Windows Update</span>
+            </div>
+            <div class="window-controls10">
+                <div class="win-btn10 btn-close10" onclick="closeUpgradePopup10()"></div>
+            </div>
+        </div>
+        <div class="window-content10" style="padding: 15px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center;">
+            <div style="font-size: 14px; margin-top: 10px; font-family: 'Segoe UI', sans-serif;">
+                <p style="margin: 0 0 10px 0;">A major upgrade to <strong>macOS</strong> is available.</p>
+                <p style="margin: 0; font-size: 12px; color: #555;">Would you like to install the upgrade now?</p>
+            </div>
+            <div style="display: flex; gap: 10px; margin-bottom: 5px;">
+                <button onclick="commitUpgrade10()" style="padding: 5px 20px; font-family: 'Segoe UI'; border: 1px solid #777; background: #e1e1e1; border-radius: 3px; cursor: pointer;">Upgrade</button>
+                <button onclick="closeUpgradePopup10()" style="padding: 5px 20px; font-family: 'Segoe UI'; border: 1px solid #777; background: #e1e1e1; border-radius: 3px; cursor: pointer;">Cancel</button>
+            </div>
+        </div>
+    </div>
+</section>
 </body>
 </html>

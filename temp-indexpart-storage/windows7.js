@@ -24,7 +24,9 @@ const windowsData = [];
 function initWindows() {
     const container = document.getElementById('windows-container');
     const peekContainer = document.getElementById('notepad-peek');
-    document.getElementById('notepad-group').style.display = 'flex';
+
+    const notepadGroup = document.getElementById('notepad-group');
+    if (notepadGroup) notepadGroup.style.display = 'flex';
 
     for (let i = 0; i < w7Articles.length; i++) {
         const id = 'window-' + i;
@@ -120,7 +122,7 @@ function closeUpgradePopup() {
 
 function commitUpgrade() {
     closeUpgradePopup();
-    
+
     // Hide Windows 7 altogether so it doesn't reappear on resize
     document.getElementById('windows-7').style.display = 'none';
     
@@ -133,6 +135,10 @@ function focusWindow(id) {
     if (win) {
         win.style.display = 'flex';
         bringToFront(id);
+
+        if (window.jessleyCacheState) {
+            window.jessleyCacheState.setW7ActiveWindow(id);
+        }
     }
 }
 
@@ -179,6 +185,7 @@ function makeDraggable(element, handle) {
     }
 }
 
+window.addEventListener('DOMContentLoaded', initWindows);
 window.onload = function() {
     initWindows();
-}
+};
