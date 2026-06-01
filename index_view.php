@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="pages/css/macOS_V1_style.css">
     <script src="pages/javascript/BootMenu.js" defer></script>
     <script src="pages/javascript/UnixMenu.js" defer></script>
+    <script src="pages/javascript/Ms-DosMenu.js" defer></script>
 </head>
 
 <body>
@@ -189,9 +190,7 @@
             <br>
             Commands: <br>
             HELP MSDOS <br>
-            HELP COMMANDS <br>
-            HELP FILESYSTEM <br>
-            <br>
+
             ──────────────────────────── <br>
             <br>
             C:\> HELP MSDOS <br>
@@ -219,9 +218,10 @@
             C:\ main drive <br>
             DOS\ system files <br>
             GAMES\ installed games <br>
-            DOCS\ documents <br>
-            <br>
-            C:\> <br>
+
+
+            C:\>   <input type="text" id="dosInput" placeholder="Enter command...">
+            <div id="dosOutput"></div> <br>
 
 
 
