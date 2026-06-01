@@ -4,9 +4,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/_bootstrap.php';
 
 /** @var PDO $pdo */
-require_login();
+$currentUser = require_login($pdo);
 
-$currentUser = current_user($pdo);
 $pageTitle = 'New Post';
 $errors = [];
 $notice = '';
@@ -41,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!empty($_FILES['media_files'])) {
                 $files = normalize_files_array($_FILES['media_files']);
                 foreach ($files as $file) {
-                    $mediaInfo = save_uploaded_image($file, 'posts');
+                    $mediaInfo = save_uploaded_image($file, 'posts', (int) $currentUser['id']);
                     if (!$mediaInfo) {
                         continue;
                     }

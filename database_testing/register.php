@@ -59,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         $_SESSION['user_id'] = $userId;
+        session_regenerate_id(true);
         redirect('index.php');
     }
 }

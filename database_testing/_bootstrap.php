@@ -20,11 +20,20 @@ function redirect(string $path): void
     exit;
 }
 
-function require_login(): void
+function require_login(PDO $pdo): array
 {
     if (empty($_SESSION['user_id'])) {
         redirect('login.php');
     }
+
+    $user = current_user($pdo);
+    if ($user === null) {
+        $_SESSION = [];
+        session_destroy();
+        redirect('login.php');
+    }
+
+    return $user;
 }
 
 function current_user(PDO $pdo): ?array
@@ -88,7 +97,7 @@ function normalize_files_array(array $files): array
     return $normalized;
 }
 
-function save_uploaded_image(array $file, string $subdir): ?array
+function save_uploaded_image(array $file, string $subdir, ?int $ownerId = null): ?array
 {
     if ($file['error'] === UPLOAD_ERR_NO_FILE) {
         return null;
@@ -115,8 +124,12 @@ function save_uploaded_image(array $file, string $subdir): ?array
         throw new RuntimeException('Invalid image type.');
     }
 
-    $filename = bin2hex(random_bytes(8)) . '.' . $allowed[$mime];
-    $targetDir = upload_base_dir() . '/' . $subdir;
+    $filename = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
+    $scopedSubdir = $subdir;
+    if ($ownerId !== null) {
+        $scopedSubdir = $subdir . '/user_' . $ownerId;
+    }
+    $targetDir = upload_base_dir() . '/' . $scopedSubdir;
     ensure_dir($targetDir);
 
     $targetPath = $targetDir . '/' . $filename;
@@ -124,7 +137,7 @@ function save_uploaded_image(array $file, string $subdir): ?array
         throw new RuntimeException('Failed to move upload.');
     }
 
-    $relativePath = upload_public_base() . '/' . $subdir . '/' . $filename;
+    $relativePath = upload_public_base() . '/' . $scopedSubdir . '/' . $filename;
     $sizeBytes = (int) filesize($targetPath);
     $dimensions = @getimagesize($targetPath) ?: [null, null];
 

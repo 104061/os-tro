@@ -4,9 +4,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/_bootstrap.php';
 
 /** @var PDO $pdo */
-require_login();
+$currentUser = require_login($pdo);
 
-$currentUser = current_user($pdo);
 $pageTitle = 'Edit Profile';
 $errors = [];
 $notice = '';
@@ -20,8 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $bio = trim($_POST['bio'] ?? '');
 
     try {
-        $avatarInfo = save_uploaded_image($_FILES['avatar'] ?? ['error' => UPLOAD_ERR_NO_FILE], 'avatars');
-        $bannerInfo = save_uploaded_image($_FILES['banner'] ?? ['error' => UPLOAD_ERR_NO_FILE], 'banners');
+        $avatarInfo = save_uploaded_image($_FILES['avatar'] ?? ['error' => UPLOAD_ERR_NO_FILE], 'avatars', (int) $currentUser['id']);
+        $bannerInfo = save_uploaded_image($_FILES['banner'] ?? ['error' => UPLOAD_ERR_NO_FILE], 'banners', (int) $currentUser['id']);
 
         $stmt = $pdo->prepare(
             'INSERT INTO profiles (user_id, display_name, bio, avatar_path, banner_path, theme_json)
