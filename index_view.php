@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="pages/css/debian.css">
     <link rel="stylesheet" href="pages/css/legacy.css">
     <link rel="stylesheet" href="pages/css/windows95.css">
+
 </head>
 
 <body>
