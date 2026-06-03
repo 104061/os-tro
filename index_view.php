@@ -21,6 +21,8 @@
 <body>
 
     <section class="adam">
+
+        <section BootMenu>
     <div class="bootMenuContainer">
         <h1 class="BootText">
 
@@ -56,6 +58,10 @@
 
     </div>
 
+        </section>
+        <section unixMenu>
+
+
     <div class="UnixMenuContainer">
 
         <h1 class="UnixText">
@@ -68,7 +74,7 @@
             /help commands <br>
             /help filesystem <br>
             <br>
-            â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ <br>
+            -------------------------- <br>
             <br>
             user@unix:~$ /help unix <br>
             <br>
@@ -76,7 +82,7 @@
             used for servers, programming, and <br>
             modern systems like Linux and macOS. <br>
             <br>
-            â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ <br>
+            --------------------------  <br>
             <br>
             user@unix:~$ /help commands <br>
             <br>
@@ -86,7 +92,7 @@
             mkdir create folder <br>
             rm remove file <br>
             <br>
-            â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ <br>
+            --------------------------  <br>
             <br>
             user@unix:~$ /help filesystem <br>
             <br>
@@ -100,7 +106,7 @@
             <div class="Unix_GreenBar">
                 <h1 class="Unix_GreenBarText">
 
-                    /usr/share/man/cat1/man.0 20%
+                    <input type="text" id="unixInput" placeholder="Type a command...">
                 </h1>
 
             </div>
@@ -111,6 +117,8 @@
 
         </h1>
     </div>
+    </section>
+        <section ms-dosMenu>
 
 
     <div class="ms-dosMenuContainer">
@@ -179,7 +187,7 @@
             HELP COMMANDS <br>
             HELP FILESYSTEM <br>
             <br>
-            â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ <br>
+            --------------------------  <br>
             <br>
             C:\> HELP MSDOS <br>
             <br>
@@ -189,7 +197,7 @@
             It was widely used on early PCs <br>
             before Windows became popular. <br>
             <br>
-            â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ <br>
+            --------------------------  <br>
             <br>
             C:\> HELP COMMANDS <br>
             <br>
@@ -199,7 +207,7 @@
             COPY copy files <br>
             DEL delete files <br>
             <br>
-            â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ <br>
+            --------------------------  <br>
             <br>
             C:\> HELP FILESYSTEM <br>
             <br>
@@ -208,7 +216,9 @@
             GAMES\ installed games <br>
             DOCS\ documents <br>
             <br>
-            C:\> <br>
+            C:\>  <input type="text" id="dosInput" placeholder="Enter command..."> <br>
+            <div id="dosOutput"></div>
+            <br>
 
 
 
@@ -218,6 +228,8 @@
 
         </h1>
     </div>
+    </section>
+        <section macOS_V1>
 
       <div class="macOS_V1_Container">
 
@@ -238,7 +250,7 @@
             <button class="upgrade-btn adam-to-tristan-btn" data-os="macos">Upgrade System</button>
         </div>
 
-      
+    </section>
       
 
        
@@ -509,11 +521,19 @@
     <!-- Custom Notifications (Moved outside so it is not hidden with the tristan section) -->
     <div id="notification-container"></div>
 
-    <script src="pages/javascript/tristan.js"></script>
-    <script src="pages/javascript/mint.js"></script>
-    <script src="pages/javascript/debian.js"></script>
-    <script src="pages/javascript/legacy.js"></script>
-    <script src="pages/javascript/windows95.js"></script>
+    <script src="pages/javascript/BootMenu.js" defer></script>
+    <script src="pages/javascript/UnixMenu.js" defer></script>
+    <script src="pages/javascript/Ms-DosMenu.js" defer></script>
+
+
+
+
+    <script src="pages/javascript/tristan.js" defer></script>
+    <script src="pages/javascript/mint.js" defer></script>
+    <script src="pages/javascript/debian.js" defer></script>
+    <script src="pages/javascript/legacy.js" defer></script>
+    <script src="pages/javascript/windows95.js" defer></script>
+
 
 </body>
 
