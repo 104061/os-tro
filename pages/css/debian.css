@@ -216,3 +216,146 @@
 }
 .kde-app-item:hover { background: rgba(61,174,233,0.15); }
 .kde-app-icon { font-size: 18px; width: 24px; text-align: center; }
+
+/* ── KDE KWrite & Konsole Windows ── */
+#deb-window-1 { top: 6%;  left: 5%;  width: 46%; }
+#deb-window-2 { top: 28%; left: 30%; width: 46%; }
+
+.kde-window {
+    position: absolute;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 12px 44px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10;
+    min-height: 240px;
+    animation: kdeWinIn 0.24s cubic-bezier(0.22, 0.9, 0.36, 1.1);
+}
+@keyframes kdeWinIn {
+    from { transform: scale(0.94) translateY(8px); opacity: 0; }
+    to   { transform: scale(1)    translateY(0);   opacity: 1; }
+}
+
+.kde-win-titlebar {
+    height: 30px;
+    background: #1e2228;
+    display: flex;
+    align-items: center;
+    padding: 0 4px 0 10px;
+    cursor: move;
+    flex-shrink: 0;
+    user-select: none;
+    border-bottom: 1px solid #2c3340;
+}
+.kde-win-title-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #d0d0d0;
+    font-family: 'Noto Sans', sans-serif;
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.kde-win-icon { font-size: 13px; }
+
+.kde-win-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.kde-win-btn {
+    width: 20px; height: 20px;
+    border: none; border-radius: 50%;
+    cursor: pointer; font-size: 9px;
+    display: flex; align-items: center; justify-content: center;
+    transition: filter 0.12s;
+    font-weight: bold;
+    color: #fff;
+    padding: 0;
+}
+.kde-win-btn:hover { filter: brightness(1.3); }
+.kde-btn-min   { background: rgba(255,255,255,0.18); color: #aaa; }
+.kde-btn-max   { background: rgba(255,255,255,0.18); color: #aaa; }
+.kde-btn-close { background: #c0392b; }
+
+.kde-win-menubar {
+    height: 26px;
+    background: #f4f4f4;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+.kde-menu-item {
+    padding: 0 12px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #222;
+    cursor: pointer;
+    font-family: 'Noto Sans', sans-serif;
+    transition: background 0.1s;
+}
+.kde-menu-item:hover { background: #3daee9; color: #fff; }
+
+.kde-win-textarea {
+    flex: 1;
+    padding: 10px 14px;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #1a1a1a;
+    background: #fff;
+    outline: none;
+    overflow-y: auto;
+    min-height: 150px;
+    user-select: text;
+    white-space: pre-wrap;
+}
+
+/* ── Konsole terminal variant ── */
+.kde-term-window .kde-win-titlebar {
+    background: #1a1a2e;
+    border-bottom-color: #252538;
+}
+.kde-term-tabs {
+    display: flex;
+    background: #1e1e2e;
+    border-bottom: 1px solid #2a2a3e;
+    padding: 3px 6px 0;
+    flex-shrink: 0;
+}
+.kde-term-tab {
+    padding: 3px 14px;
+    font-size: 11px;
+    color: #888;
+    background: #2a2a3e;
+    border-radius: 5px 5px 0 0;
+    cursor: pointer;
+    border: 1px solid #3a3a50;
+    border-bottom: none;
+    font-family: 'Noto Sans', sans-serif;
+    transition: background 0.15s;
+}
+.kde-term-tab.active { color: #d0d0d0; background: #1a1a2e; }
+
+.kde-term-textarea {
+    flex: 1;
+    padding: 10px 12px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d0d0d0;
+    background: #1a1a2e;
+    outline: none;
+    overflow-y: auto;
+    min-height: 150px;
+    user-select: text;
+    white-space: pre-wrap;
+    caret-color: #d0d0d0;
+}

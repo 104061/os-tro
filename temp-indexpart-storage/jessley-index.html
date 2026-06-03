@@ -312,27 +312,61 @@
         </div>
     </div>
 
-    <!-- Windows 10 Update Popup Dialog -->
-    <div id="w10-update-popup" class="window10 active-window10" style="display: none; width: 350px; height: 180px; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 100000; padding: 4px;">
-        <div class="title-bar10">
-            <div class="title-info10">
-                <span>Windows Update</span>
+    <!-- Windows 10 Action Center notification (Win11 upgrade) -->
+    <div id="w10-win11-notification" style="display:none;">
+        <div class="w10-notif-card">
+            <div class="w10-notif-header">
+                <div class="w10-notif-win-logo"><div></div><div></div><div></div><div></div></div>
+                <span class="w10-notif-app-name">Windows Update</span>
+                <span class="w10-notif-time">now</span>
+                <button class="w10-notif-x" onclick="closeW11Notification()">✕</button>
             </div>
-            <div class="window-controls10">
-                <div class="win-btn10 btn-close10" onclick="closeUpgradePopup10()"></div>
+            <div class="w10-notif-body">
+                <div class="w10-notif-win11-badge">11</div>
+                <div class="w10-notif-text">
+                    <div class="w10-notif-title">Windows 11 is ready for your PC</div>
+                    <div class="w10-notif-sub">This PC meets the minimum system requirements. The upgrade is free and recommended.</div>
+                </div>
             </div>
-        </div>
-        <div class="window-content10" style="padding: 15px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center;">
-            <div style="font-size: 14px; margin-top: 10px; font-family: 'Segoe UI', sans-serif;">
-                <p style="margin: 0 0 10px 0;">A major upgrade to <strong>macOS</strong> is available.</p>
-                <p style="margin: 0; font-size: 12px; color: #555;">Would you like to install the upgrade now?</p>
-            </div>
-            <div style="display: flex; gap: 10px; margin-bottom: 5px;">
-                <button onclick="commitUpgrade10()" style="padding: 5px 20px; font-family: 'Segoe UI'; border: 1px solid #777; background: #e1e1e1; border-radius: 3px; cursor: pointer;">Upgrade</button>
-                <button onclick="closeUpgradePopup10()" style="padding: 5px 20px; font-family: 'Segoe UI'; border: 1px solid #777; background: #e1e1e1; border-radius: 3px; cursor: pointer;">Cancel</button>
+            <div class="w10-notif-actions">
+                <button class="w10-notif-btn w10-notif-primary" onclick="commitUpgrade10()">Download and install</button>
+                <button class="w10-notif-btn" onclick="closeW11Notification()">Dismiss</button>
             </div>
         </div>
     </div>
 </section>
+
+<!-- BSOD Overlay (covers everything) -->
+<div id="w10-bsod">
+    <div class="bsod-face">:(</div>
+    <div class="bsod-main-text">Your PC ran into a problem and needs to restart. We're<br>just collecting some error info, and then we'll restart for you.</div>
+    <div class="bsod-progress"><span id="bsod-percent">0</span>% complete</div>
+    <div class="bsod-footer">
+        <p>For more information about this issue and possible fixes, visit</p>
+        <span class="bsod-url" id="bsod-forum-url">#FORUM_LINK_HERE</span>
+        <p class="bsod-stop-code">Stop code: &nbsp;<strong>CRITICAL_PROCESS_DIED</strong></p>
+    </div>
+</div>
+
+<!-- Forum popup (after BSOD) -->
+<div id="bsod-forum-popup">
+    <div class="forum-popup-card">
+        <div class="forum-popup-titlebar">
+            <span style="font-size:16px; margin-right:8px;">⚠</span>
+            Windows Recovery Environment
+        </div>
+        <div class="forum-popup-body-wrap">
+            <div class="forum-popup-icon-img">💻</div>
+            <div>
+                <div class="forum-popup-title-text">System upgrade failed</div>
+                <div class="forum-popup-text">Your PC encountered a critical error during the Windows 11 upgrade and could not recover automatically.<br><br>Visit our support forum to find a solution and get help from the community.</div>
+            </div>
+        </div>
+        <div class="forum-popup-actions">
+            <button class="forum-btn forum-btn-primary" onclick="goToForum()">Visit Forum</button>
+            <button class="forum-btn" onclick="closeBsodForum()">Close</button>
+        </div>
+    </div>
+</div>
 </body>
 </html>

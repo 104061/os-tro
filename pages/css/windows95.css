@@ -285,3 +285,216 @@
     border-right: 2px solid #fff;
     border-bottom: 2px solid #fff;
 }
+
+/* ── Windows 95 Notepad Windows ── */
+#w95-window-1 { top: 6%;  left: 12%; width: 28%; }
+#w95-window-2 { top: 20%; left: 40%; width: 28%; }
+
+.win95-window {
+    position: absolute;
+    background: #c0c0c0;
+    border-top:    2px solid #ffffff;
+    border-left:   2px solid #ffffff;
+    border-right:  2px solid #808080;
+    border-bottom: 2px solid #808080;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10;
+    min-height: 200px;
+    /* Win95 has NO animation — instant snap */
+}
+
+.win95-win-titlebar {
+    height: 20px;
+    background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 2px 0 3px;
+    gap: 3px;
+    cursor: move;
+    flex-shrink: 0;
+    user-select: none;
+}
+.win95-win-icon { font-size: 12px; line-height: 1; }
+.win95-win-title-text {
+    flex: 1;
+    font-size: 11px;
+    color: #fff;
+    font-family: 'MS Sans Serif', Arial, sans-serif;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.win95-win-controls {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+}
+.win95-win-btn {
+    width: 16px; height: 14px;
+    background: #c0c0c0;
+    border-top:    1px solid #ffffff;
+    border-left:   1px solid #ffffff;
+    border-right:  1px solid #808080;
+    border-bottom: 1px solid #808080;
+    font-size: 9px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-family: 'MS Sans Serif', Arial, sans-serif;
+    color: #000;
+    padding: 0;
+    line-height: 1;
+}
+.win95-win-btn:active {
+    border-top:    1px solid #808080;
+    border-left:   1px solid #808080;
+    border-right:  1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+}
+.win95-btn-close { font-weight: bold; font-size: 10px; }
+
+.win95-win-menubar {
+    height: 20px;
+    background: #c0c0c0;
+    border-bottom: 1px solid #808080;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    flex-shrink: 0;
+}
+.win95-menu-item-bar {
+    padding: 2px 8px;
+    font-size: 11px;
+    color: #000;
+    cursor: pointer;
+    font-family: 'MS Sans Serif', 'Arial', sans-serif;
+}
+.win95-menu-item-bar:hover { background: #000080; color: #fff; }
+
+.win95-win-textarea {
+    flex: 1;
+    padding: 3px 5px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #000;
+    background: #fff;
+    outline: none;
+    overflow-y: auto;
+    min-height: 140px;
+    user-select: text;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border: 2px inset #c0c0c0;
+    caret-color: #000;
+}
+
+/* Read-only text areas — disable editing cursor */
+.os-text-readonly {
+    cursor: default;
+    caret-color: transparent;
+}
+
+/* ── Win95 Update Dialog (for XP upgrade) ── */
+.win95-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.0);  /* Win95 doesn't dim background */
+    z-index: 99997;
+}
+.win95-dialog {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    background: #c0c0c0;
+    border-top:    2px solid #ffffff;
+    border-left:   2px solid #ffffff;
+    border-right:  2px solid #808080;
+    border-bottom: 2px solid #808080;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.5);
+    font-family: 'MS Sans Serif', Arial, sans-serif;
+    z-index: 99998;
+}
+.win95-dialog-titlebar {
+    height: 20px;
+    background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 2px 0 5px;
+    gap: 5px;
+    cursor: move;
+    user-select: none;
+}
+.win95-dialog-titletext {
+    flex: 1;
+    font-size: 11px;
+    color: #fff;
+    font-weight: bold;
+    font-family: 'MS Sans Serif', Arial, sans-serif;
+}
+.win95-dialog-title-btns { display: flex; gap: 2px; }
+.win95-dialog-xbtn {
+    width: 16px; height: 14px;
+    background: #c0c0c0;
+    border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    border-right: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+    font-size: 10px; font-weight: bold;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: #000;
+    font-family: 'MS Sans Serif', Arial, sans-serif;
+    padding: 0; line-height: 1;
+}
+.win95-dialog-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 16px 12px;
+}
+.win95-dialog-qicon {
+    width: 32px; height: 32px;
+    flex-shrink: 0;
+    border: 2px solid #000080;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: bold; color: #000080;
+    background: #fff;
+    font-family: 'Times New Roman', serif;
+}
+.win95-dialog-content {
+    font-size: 12px;
+    color: #000;
+    line-height: 1.5;
+    flex: 1;
+    font-family: 'MS Sans Serif', Arial, sans-serif;
+}
+.win95-dialog-footer {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 16px 14px;
+    border-top: 1px solid #808080;
+    margin-top: 4px;
+}
+.win95-dialog-btn {
+    min-width: 75px; height: 23px;
+    background: #c0c0c0;
+    border-top:    2px solid #ffffff;
+    border-left:   2px solid #ffffff;
+    border-right:  2px solid #808080;
+    border-bottom: 2px solid #808080;
+    font-size: 12px; cursor: pointer; color: #000;
+    font-family: 'MS Sans Serif', Arial, sans-serif;
+    padding: 0 8px;
+}
+.win95-dialog-btn:active {
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+}
