@@ -19,6 +19,26 @@ document.addEventListener('DOMContentLoaded', function () {
     // Show update prompts after 5 s
     schedulePrompt('xp-update-balloon',    5000);
     schedulePrompt('macosx-update-dialog', 5000);
+
+    // When tristan.js navigates to a natan OS view, hide tristan and start XP typing
+    const natanSection = document.getElementById('natan-section');
+    const tristanSection = document.getElementById('tristan-section');
+    if (natanSection && tristanSection) {
+        const observer = new MutationObserver(mutations => {
+            for (const m of mutations) {
+                if (m.type === 'attributes' && m.attributeName === 'class' && m.target.classList.contains('active')) {
+                    tristanSection.style.display = 'none';
+                    natanSection.classList.add('active');
+                    // Start typing for the newly-active OS view
+                    const id = m.target.id;
+                    if (id === 'view-windowsxp') startTypingAnimation('xp-notepad-area', osHistories.windowsxp);
+                }
+            }
+        });
+        natanSection.querySelectorAll('.os-fullscreen-view').forEach(v => {
+            observer.observe(v, { attributes: true });
+        });
+    }
 });
 
 // ─── Click Handler ───────────────────────────────────────────────────────────

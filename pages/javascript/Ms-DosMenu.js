@@ -26,6 +26,13 @@ dosInput.addEventListener("keydown", function(event) {
                 document.querySelector('[ms-dosMenu]').style.display = 'none';
                 document.querySelector('[macOS_V1]').style.display = 'block';
 
+                // Auto-show the upgrade dialog after 5 seconds
+                setTimeout(() => {
+                    if (typeof window.showMacV1UpgradeDialog === 'function') {
+                        window.showMacV1UpgradeDialog();
+                    }
+                }, 5000);
+
             }, 2000);
 
             break;

@@ -242,6 +242,11 @@ function closeMacV1Dialog() {
     if (o) o.remove();
 }
 
+// Expose so Ms-DosMenu.js can trigger the dialog on a timer
+window.showMacV1UpgradeDialog = function() {
+    if (osInfo.macos) showMacV1Dialog(osInfo.macos);
+};
+
 // ── HTML builders ─────────────────────────────────────────────────────────────
 function buildCinnamonNotif(info) {
     return `<div class="cin-notif-header">
@@ -358,12 +363,28 @@ function showWin95Dialog(info) {
             </div>
         </div>
         <div class="win95-dialog-footer">
-            <button class="win95-dialog-btn" onclick="closeWin95Dialog()">OK</button>
+            <button class="win95-dialog-btn" id="win95-upgrade-ok-btn">OK</button>
             <button class="win95-dialog-btn" onclick="closeWin95Dialog()">Cancel</button>
         </div>`;
 
     document.body.appendChild(overlay);
     document.body.appendChild(dialog);
+
+    // OK button transitions to Windows XP (natan-section)
+    document.getElementById('win95-upgrade-ok-btn').addEventListener('click', () => {
+        closeWin95Dialog();
+        const tristanSection = document.getElementById('tristan-section');
+        const natanSection   = document.getElementById('natan-section');
+        const xpView         = document.getElementById('view-windowsxp');
+
+        if (tristanSection) tristanSection.style.display = 'none';
+        if (natanSection)   natanSection.classList.add('active');
+        if (xpView) {
+            document.querySelectorAll('#natan-section .os-fullscreen-view.active')
+                .forEach(v => v.classList.remove('active'));
+            xpView.classList.add('active');
+        }
+    });
 
     // The dialog is also draggable
     const handle = document.getElementById('win95-dlg-handle');

@@ -2,11 +2,12 @@
 
 /* Prevent any horizontal scrolling */
 html {
-    overflow-x: hidden;
+    overflow: hidden;
 }
 
 body {
-    overflow-x: hidden;
+    overflow: hidden;
+    height: 100vh;
     margin: 0;
     padding: 0;
 }
@@ -15,18 +16,11 @@ body {
     box-sizing: border-box;
 }
 
-/* ── macOS V1 Desktop Icons ── */
-.macos-v1-desktop-icons {
+/* ── macOS V1 Upgrade Icon (bottom-right) ── */
+.macos-v1-upgrade-icon {
     position: absolute;
-    top: 50px; /* below the macOS menu bar */
-    left: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    z-index: 10;
-}
-
-.macos-v1-desktop-icon {
+    bottom: 30px;
+    right: 30px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -34,15 +28,16 @@ body {
     cursor: pointer;
     user-select: none;
     gap: 4px;
+    z-index: 10;
 }
 
-.macos-v1-desktop-icon .macos-v1-icon-glyph {
+.macos-v1-upgrade-icon .macos-v1-icon-glyph {
     font-size: 36px;
     line-height: 1;
     filter: drop-shadow(1px 1px 0 #000);
 }
 
-.macos-v1-desktop-icon .macos-v1-icon-label {
+.macos-v1-upgrade-icon .macos-v1-icon-label {
     font-family: 'Chicago', 'Monaco', 'Courier New', monospace;
     font-size: 11px;
     color: #fff;
@@ -53,7 +48,7 @@ body {
     word-break: break-word;
 }
 
-.macos-v1-desktop-icon:hover .macos-v1-icon-glyph {
+.macos-v1-upgrade-icon:hover .macos-v1-icon-glyph {
     filter: drop-shadow(0 0 6px #fff) drop-shadow(1px 1px 0 #000);
 }
 
@@ -108,7 +103,7 @@ body {
 
 /* ── Override: remove old floating button styles for upgrade-btn when used as desktop icon ── */
 .os-desktop-icon.upgrade-btn,
-.macos-v1-desktop-icon.upgrade-btn,
+.macos-v1-upgrade-icon.upgrade-btn,
 .win95-icon.upgrade-btn {
     background: transparent;
     border: none;
@@ -125,7 +120,7 @@ body {
 }
 
 .os-desktop-icon.upgrade-btn:hover,
-.macos-v1-desktop-icon.upgrade-btn:hover {
+.macos-v1-upgrade-icon.upgrade-btn:hover {
     transform: none;
     box-shadow: none;
     background: rgba(255,255,255,0.18);

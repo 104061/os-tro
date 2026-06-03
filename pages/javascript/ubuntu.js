@@ -60,7 +60,11 @@ function handleUbuntuClick(e) {
     
     if (e.target.closest('#ubuntu-updater-install')) {
         dismissUbuntuPrompt();
-        alert("Natan Section Complete!");
+        // Transition from natan section to jessley section (Windows 7)
+        const natanSection = document.getElementById('natan-section');
+        if (natanSection) natanSection.classList.remove('active');
+        const jessleySection = document.getElementById('jessley-section');
+        if (jessleySection) jessleySection.style.display = 'block';
     }
     
     // Bring Ubuntu windows to front

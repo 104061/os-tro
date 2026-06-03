@@ -20,7 +20,7 @@
 <body>
 <?php endif; ?>
 
-<section class="natan-section active" id="natan-section">
+<section class="natan-section" id="natan-section">
 
     <!-- ══════════════════════════════════════════
          Windows XP
