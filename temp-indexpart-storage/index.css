@@ -861,7 +861,7 @@ body, html {
     position: relative;
     width: 100vw;
     height: 100vh;
-background: url('media/windows10/windows10bg.png') no-repeat center center fixed;
+    background: url('media/windows10/windows10bg.png') no-repeat center center fixed;
     background-size: cover;
 }
 
@@ -996,141 +996,119 @@ background: url('media/windows10/windows10bg.png') no-repeat center center fixed
     border-left: 1px solid rgba(255,255,255,0.3);
 }
 
-/* notepad window */
+/* notepad window — real Windows 10 flat style */
 .window10 {
     position: absolute;
-    width: 500px;
-    height: 400px;
+    width: 620px;
+    height: 440px;
     background: #fff;
-    border: 1px solid rgba(255,255,255,0.8);
-    border-radius: 8px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.5);
+    border: 1px solid #999;
+    border-radius: 0;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.45);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: linear-gradient(135deg, rgba(240, 248, 255, 0.4), rgba(200, 220, 240, 0.5));
-    backdrop-filter: blur(8px);
     z-index: 10;
-    padding: 4px;
+    padding: 0;
+    backdrop-filter: none;
 }
 
 .window10.active-window10 {
     z-index: 100;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.7);
-    border: 1px solid rgba(130,170,220,0.8);
+    box-shadow: 0 6px 32px rgba(0,0,0,0.55);
+    border-color: #777;
 }
 
 .title-bar10 {
-    height: 28px;
+    height: 32px;
+    background: #f2f2f2;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 0 0 5px;
+    padding: 0;
     cursor: move;
-    text-shadow: 0 0 8px white, 0 0 15px white;
+    border-bottom: 1px solid #e0e0e0;
+    flex-shrink: 0;
+    text-shadow: none;
+    user-select: none;
 }
 
 .title-info10 {
     display: flex;
     align-items: center;
-    font-size: 13px;
-    color: #000;
+    font-size: 12px;
+    color: #333;
+    font-family: 'Segoe UI', sans-serif;
+    padding-left: 8px;
+    gap: 6px;
+    flex: 1;
 }
 
 .title-info10 img {
     width: 16px;
     height: 16px;
-    margin-right: 5px;
+    flex-shrink: 0;
 }
 
 .window-controls10 {
     display: flex;
-    align-self: flex-start;
-    margin-top: -4px;
-    margin-right: -2px;
+    height: 100%;
+    align-self: stretch;
+    margin: 0;
 }
 
 .win-btn10 {
-    width: 32px;
-    height: 20px;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.3));
-    border: 1px solid rgba(0,0,0,0.2);
-    border-top: none;
-    border-bottom-left-radius: 3px;
-    border-bottom-right-radius: 3px;
-    margin-left: 1px;
+    width: 46px;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 2px rgba(255,255,255,0.3);
-    position: relative;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    color: #333;
+    transition: background 0.1s;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.win-btn10 svg {
+    pointer-events: none;
 }
 
 .win-btn10:hover {
-    background: linear-gradient(to bottom, rgba(200,230,255,0.5), rgba(150,200,250,0.8));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 0 5px rgba(255,255,255,0.5);
-    border-color: rgba(0,0,0,0.4);
-}
-
-.win-btn10:active {
-    background: rgba(100, 150, 200, 0.7);
+    background: rgba(0,0,0,0.08) !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+    color: #000;
 }
 
 .win-btn10.btn-close10 {
-    width: 45px;
+    width: 46px;
 }
 
 .win-btn10.btn-close10:hover {
-    background: linear-gradient(to bottom, rgba(250, 100, 100, 0.8), rgba(220, 20, 20, 0.9));
-    box-shadow: inset 0 1px 0 rgba(255,150,150,0.8), 0 0 5px rgba(255,0,0,0.5);
-    border-color: #500;
+    background: #e81123 !important;
+    color: #fff;
 }
 
-.win-btn10::after {
-    content: '';
-    position: absolute;
-    background: black;
+.win-btn10.btn-close10:hover svg line {
+    stroke: #fff;
 }
 
-/* Minimize icon */
-.btn-min10::after {
-    width: 10px;
-    height: 2px;
-    bottom: 6px;
-}
-
-/* maximize icon */
-.btn-max10::after {
-    width: 10px;
-    height: 10px;
-    border: 1px solid black;
-    background: transparent;
-}
-
-/* close icon */
-.btn-close10::before, .btn-close10::after {
-    content: '';
-    position: absolute;
-    width: 12px;
-    height: 1.5px;
-    background: black;
-    transform-origin: center;
-}
-.btn-close10:hover::before, .btn-close10:hover::after {
-    background: white;
-}
-.btn-close10::before { transform: rotate(45deg); }
-.btn-close10::after { transform: rotate(-45deg); }
+/* No pseudo-element icons — using inline SVG */
+.win-btn10::before, .win-btn10::after { display: none !important; content: '' !important; }
 
 .window-content10 {
     flex-grow: 1;
     background: #fff;
     margin: 0;
-    border: 1px solid rgba(0,0,0,0.4);
+    border: none;
     display: flex;
     flex-direction: column;
-    border-radius: 2px;
     overflow: hidden;
 }
 
@@ -1245,3 +1223,202 @@ background: url('media/windows10/windows10bg.png') no-repeat center center fixed
     width: 100%;
 }
 /* windows 10 end*/
+
+/* ── Win10 Glitch Animation ── */
+@keyframes screenGlitch {
+    0%   { filter: none; transform: none; }
+    5%   { filter: invert(1); transform: none; }
+    6%   { filter: none; }
+    15%  { filter: hue-rotate(90deg) brightness(1.8); transform: translate(-5px, 3px) skewX(-2deg); }
+    16%  { filter: none; transform: none; }
+    30%  { filter: saturate(8) brightness(2); transform: translate(4px, -2px); }
+    31%  { filter: none; transform: none; }
+    50%  { filter: invert(0.6) hue-rotate(200deg); transform: translate(3px, 2px); }
+    51%  { filter: none; transform: none; }
+    70%  { filter: hue-rotate(180deg) contrast(3) brightness(0.4); }
+    71%  { filter: none; }
+    82%  { filter: brightness(6) invert(1); transform: translate(-3px, 5px) skewX(3deg); }
+    83%  { filter: none; transform: none; }
+    95%  { filter: contrast(0) brightness(0); }
+    100% { filter: contrast(0) brightness(0); }
+}
+.screen-glitch {
+    animation: screenGlitch 1.4s steps(1) forwards;
+    pointer-events: none;
+}
+
+/* ── Windows 10 Action Center notification ── */
+#w10-win11-notification {
+    position: fixed;
+    bottom: 52px;
+    right: 12px;
+    z-index: 90000;
+    pointer-events: none;
+}
+#w10-win11-notification.show {
+    pointer-events: auto;
+}
+.w10-notif-card {
+    width: 368px;
+    background: #2d2d2d;
+    border: 1px solid #4a4a4a;
+    color: #fff;
+    padding: 13px 14px 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+    border-radius: 4px;
+    font-family: 'Segoe UI', sans-serif;
+    animation: w10NotifIn 0.28s ease;
+}
+@keyframes w10NotifIn {
+    from { transform: translateY(24px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+.w10-notif-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 6px;
+}
+.w10-notif-win-logo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+.w10-notif-win-logo div { background: #00adef; border-radius: 1px; }
+.w10-notif-app-name { font-size: 12px; color: #ccc; flex: 1; }
+.w10-notif-time     { font-size: 11px; color: #777; }
+.w10-notif-x {
+    background: none; border: none; color: #888; cursor: pointer;
+    font-size: 14px; line-height: 1; padding: 0 2px;
+}
+.w10-notif-x:hover { color: #fff; }
+.w10-notif-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+.w10-notif-win11-badge {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: linear-gradient(135deg, #0078d4, #56aeff);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; font-weight: 700; color: #fff; letter-spacing: -1px;
+}
+.w10-notif-text { flex: 1; }
+.w10-notif-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.w10-notif-sub   { font-size: 12px; color: #aaa; line-height: 1.35; }
+.w10-notif-actions {
+    display: flex; gap: 8px; justify-content: flex-end;
+}
+.w10-notif-btn {
+    font-family: 'Segoe UI', sans-serif; font-size: 12px;
+    padding: 5px 14px; border-radius: 2px; cursor: pointer;
+    border: 1px solid #555; background: #3a3a3a; color: #fff;
+    transition: background 0.1s;
+}
+.w10-notif-btn:hover { background: #4c4c4c; }
+.w10-notif-primary { background: #0078d4; border-color: #0078d4; }
+.w10-notif-primary:hover { background: #106ebe; border-color: #106ebe; }
+
+/* ── BSOD ── */
+#w10-bsod {
+    position: fixed;
+    inset: 0;
+    background: #1878c8;
+    z-index: 999998;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 8vw 10vw;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    box-sizing: border-box;
+}
+.bsod-face {
+    font-size: clamp(80px, 12vw, 140px);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 36px;
+    letter-spacing: -4px;
+}
+.bsod-main-text {
+    font-size: clamp(18px, 2.5vw, 30px);
+    font-weight: 300;
+    line-height: 1.45;
+    margin-bottom: 30px;
+    max-width: 760px;
+}
+.bsod-progress {
+    font-size: clamp(16px, 2vw, 24px);
+    margin-bottom: 60px;
+    font-weight: 300;
+}
+.bsod-footer {
+    font-size: 14px;
+    line-height: 1.9;
+    opacity: 0.85;
+}
+.bsod-url {
+    color: #b3d9ff;
+    text-decoration: underline;
+    cursor: pointer;
+    display: block;
+}
+.bsod-stop-code { font-size: 14px; margin-top: 4px; }
+
+/* ── Forum popup ── */
+#bsod-forum-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+.forum-popup-card {
+    background: #f0f0f0;
+    width: 420px;
+    border: 1px solid #999;
+    border-radius: 0;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+.forum-popup-titlebar {
+    background: #1878c8;
+    color: #fff;
+    padding: 8px 14px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+.forum-popup-body-wrap {
+    padding: 20px 20px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+.forum-popup-icon-img { font-size: 44px; flex-shrink: 0; line-height: 1; }
+.forum-popup-title-text { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #000; }
+.forum-popup-text { font-size: 13px; color: #333; line-height: 1.55; }
+.forum-popup-actions {
+    display: flex; justify-content: flex-end; gap: 8px;
+    padding: 10px 16px 14px;
+}
+.forum-btn {
+    font-family: 'Segoe UI', sans-serif; font-size: 13px;
+    padding: 5px 22px; border: 1px solid #aaa;
+    background: #e1e1e1; border-radius: 2px;
+    cursor: pointer; color: #000; min-width: 80px;
+    transition: background 0.1s;
+}
+.forum-btn:hover { background: #d0e4f7; border-color: #0078d4; }
+.forum-btn-primary { background: #0078d4; color: #fff; border-color: #0078d4; }
+.forum-btn-primary:hover { background: #106ebe; border-color: #106ebe; }
