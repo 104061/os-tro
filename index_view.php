@@ -1211,7 +1211,7 @@ Drives:
             <div class="bsod-progress"><span id="bsod-percent">0</span>% complete</div>
             <div class="bsod-footer">
                 <p>For more information about this issue and possible fixes, visit</p>
-                <span class="bsod-url" id="bsod-forum-url">#FORUM_LINK_HERE</span>
+                <a class="bsod-url" id="bsod-forum-url" href="pages/forumn/forum_homepage.php">pages/forumn/forum_homepage.php</a>
                 <p class="bsod-stop-code">Stop code: &nbsp;<strong>CRITICAL_PROCESS_DIED</strong></p>
             </div>
         </div>

@@ -204,9 +204,7 @@ function closeBsodForum() {
 }
 
 function goToForum() {
-    // Forum link will be added later
-    // window.open('FORUM_LINK_HERE', '_blank');
-    closeBsodForum();
+    window.location.href = 'pages/forumn/forum_homepage.php';
 }
 
 function focusWindow10(id) {

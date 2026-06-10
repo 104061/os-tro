@@ -74,178 +74,31 @@
         <div class="posts-panel">
 
             <div class="posts-banner">POSTS</div>
+            <form method="post" style="display:flex; gap:8px; padding:10px 0;">
+                <button type="submit" name="action" value="add_test_data">Add test user + post</button>
+                <button type="submit" name="action" value="delete_test_data">Delete latest test user</button>
+            </form>
+            <?php if (!empty($notice)): ?>
+                <p style="margin:0 0 10px;"><?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php endif; ?>
 
             <div class="posts-grid-container">
                 <div class="posts-grid">
-
-                    <!-- Post card × 12 -->
+                    <?php foreach($posts as $post): ?>
                     <div class="post-card">
                         <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_128 2.png" alt="User">
+                            <img class="avatar" src="../media/images/vocaloid_128%202.png" alt="User">
                             <div class="card-meta">
-                                <span class="meta-title">First Post!</span>
-                                <span class="meta-sub">@admin</span>
+                                <span class="meta-title"><?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?></span>
+                                <span class="meta-sub">@<?= htmlspecialchars($post['username'], ENT_QUOTES, 'UTF-8') ?></span>
                             </div>
                         </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_128 2.png');"></div>
+                        <div class="card-image" style="background-image:url('../media/images/vocaloid_95 2.png') "></div>
                         <div class="card-footer">
-                            <span class="card-tag">General</span>
+                            <span class="card-tag">Random</span>
                         </div>
                     </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_2 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">Need some help</span>
-                                <span class="meta-sub">@user42</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_2 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">Help</span>
-                        </div>
-                    </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_95 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">Game Review</span>
-                                <span class="meta-sub">@gamer99</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_95 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">Reviews</span>
-                        </div>
-                    </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_128 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">Hot Take</span>
-                                <span class="meta-sub">@poster01</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_128 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">Discussion</span>
-                        </div>
-                    </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_2 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">Weekly Thread</span>
-                                <span class="meta-sub">@mod_01</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_2 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">Weekly</span>
-                        </div>
-                    </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_95 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">Anyone else?</span>
-                                <span class="meta-sub">@user88</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_95 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">General</span>
-                        </div>
-                    </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_128 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">New Release!</span>
-                                <span class="meta-sub">@news</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_128 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">News</span>
-                        </div>
-                    </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_2 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">My Collection</span>
-                                <span class="meta-sub">@collector</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_2 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">Showcase</span>
-                        </div>
-                    </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_95 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">Question</span>
-                                <span class="meta-sub">@newuser</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_95 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">Help</span>
-                        </div>
-                    </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_128 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">Fan Art 🎨</span>
-                                <span class="meta-sub">@artist_x</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_128 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">Art</span>
-                        </div>
-                    </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_2 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">Event Info</span>
-                                <span class="meta-sub">@events</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_2 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">Events</span>
-                        </div>
-                    </div>
-
-                    <div class="post-card">
-                        <div class="card-header-strip">
-                            <img class="avatar" src="../media/images/vocaloid_95 2.png" alt="User">
-                            <div class="card-meta">
-                                <span class="meta-title">Goodbye Thread</span>
-                                <span class="meta-sub">@user01</span>
-                            </div>
-                        </div>
-                        <div class="card-image" style="background-image: url('../media/images/vocaloid_95 2.png');"></div>
-                        <div class="card-footer">
-                            <span class="card-tag">Discussion</span>
-                        </div>
-                    </div>
+                    <?php endforeach ?>
 
                 </div><!-- /.posts-grid -->
             </div><!-- /.posts-grid-container -->
