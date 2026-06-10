@@ -73,16 +73,6 @@ final class DB
     {
         self::$pdo = null;
     }
-
-    public function getPosts(): array
-    {
-        return self::fetchAll("
-        SELECT *
-        FROM posts
-        ORDER BY created_at DESC
-    ");
-    }
-
     private function __construct() {}
     private function __clone() {}
 }
