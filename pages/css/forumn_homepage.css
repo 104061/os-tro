@@ -307,10 +307,12 @@ body {
 }
 .nav-btn {
     width: 100%;
+    display: block;
     padding: 13px 14px;
     background: transparent;
     border: none;
     border-bottom: 1px solid var(--nav-border);
+    text-decoration: none;
     color: var(--nav-text);
     font-size: 13px;
     font-weight: 500;
@@ -453,6 +455,42 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+}
+
+.card-body {
+    margin: 5px 6px 0;
+    border-radius: 2px;
+    flex: 1;
+    min-height: 96px;
+    padding: 10px 11px 12px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #17365b;
+    font-size: 11.5px;
+    line-height: 1.45;
+    overflow: hidden;
+}
+
+.card-body p {
+    margin: 0 0 8px;
+}
+
+.card-body p:last-child {
+    margin-bottom: 0;
+}
+
+.card-body code,
+.card-body pre {
+    font-family: "Consolas", "SFMono-Regular", monospace;
+}
+
+.feed-empty {
+    padding: 18px;
+    border: 1px dashed rgba(40, 120, 216, 0.45);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.5);
+    color: #1a3060;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 /* Card footer tag */
