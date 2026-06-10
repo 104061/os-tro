@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="pages/css/archlinux.css">
     <link rel="stylesheet" href="pages/css/ubuntu.css">
     <link rel="stylesheet" href="pages/css/jessley.css">
+    <link href="https://fonts.cdnfonts.com/css/public-pixel" rel="stylesheet">
 
 </head>
 
@@ -33,8 +34,8 @@
         <h1 class="BootText">
 
 
-            dehc incompatible error: 404 <br>
-            testing hord size = 40kb <br>
+            We are going to take you on <br>
+            an interactive experinece <br>
             try vriew test. <br>
             test succesfull <br>
             test memmory output shortage. <br>
@@ -109,19 +110,19 @@
             <br>
             user@unix:~$ _ <br>
 
-            <div class="Unix_GreenBar">
-                <h1 class="Unix_GreenBarText">
-
-                    <input type="text" id="unixInput" placeholder="Type a command...">
-                </h1>
-
-            </div>
 
 
+            <input type="text" id="unixInput" placeholder="Type a command...">
 
 
 
         </h1>
+
+
+
+
+
+
     </div>
     </section>
         <section ms-dosMenu>
@@ -251,11 +252,36 @@
             <h1 class="macOS_V1_HeaderText">LABEL</h1>
             <h1 class="macOS_V1_HeaderText">SPECIAL</h1>
         </div>
+          
+          <div><img src="" alt=""></div>
         
-        <!-- macOS V1 upgrade icon (bottom-right) -->
-        <div class="macos-v1-upgrade-icon upgrade-btn" data-os="macos">
-            <div class="macos-v1-icon-glyph">💿</div>
-            <span class="macos-v1-icon-label">System Upgrade</span>
+        <div class="macOS_V1_LowerHalf">
+
+
+            <div class="macOS_V1_rightSide">
+                <div class="macOS_V1_AppsContainer">
+                    <img class="macOS_V1_App" src="pages/media/images/mac-os_v1/calculator.09.25%E2%80%AFPM.png" alt=""> <h1>mac</h1>
+                    <img class="macOS_V1_App" src="pages/media/images/mac-os_v1/draw.08.56%E2%80%AFPM.png" alt=""> <h1>mac</h1>
+                    <img class="macOS_V1_App" src="pages/media/images/mac-os_v1/mac-HD.09.38%E2%80%AFPM.png" alt=""> <h1>mac</h1>
+                    <img class="macOS_V1_App" src="pages/media/images/mac-os_v1/puzzle.08.47%E2%80%AFPM.png" alt=""> <h1>mac</h1>
+                    <img class="macOS_V1_App" src="pages/media/images/mac-os_v1/simpleText.09.30%E2%80%AFPM.png" alt=""> <h1>mac</h1>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="macOS_V1_NotePad">
+
+                    <div class="macOS_V1_NotePadUpper">
+                    <h1 class="macOS_V1_NotePadTitle">notebook</h1>
+
+                </div>
+
+
+
+            </div>
         </div>
 
     </section>
@@ -1249,6 +1275,7 @@ Drives:
     <script src="pages/javascript/BootMenu.js" defer></script>
     <script src="pages/javascript/UnixMenu.js" defer></script>
     <script src="pages/javascript/Ms-DosMenu.js" defer></script>
+    <script src="pages/javascript/macOS_V1.js" defer></script>
 
     <script src="pages/javascript/tristan.js" defer></script>
     <script src="pages/javascript/mint.js" defer></script>
