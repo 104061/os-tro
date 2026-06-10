@@ -53,7 +53,7 @@
 
     <div class="window-body">
         <nav class="sidebar-nav">
-            <a class="nav-btn active" href="forum_homepage.php">🏠 Announcements</a>
+            <a class="nav-btn active" href="forum_homepage.php">🏠 Home</a>
             <a class="nav-btn" href="forum_posts.php">📋 Posts</a>
             <a class="nav-btn" href="forum_post_create.php">✍️ Create Post</a>
             <button class="nav-btn">🔍 Browse</button>

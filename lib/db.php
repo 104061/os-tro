@@ -33,7 +33,6 @@ final class DB
             $pdo->exec('PRAGMA busy_timeout = 5000;');
             self::$pdo = $pdo;
             self::ensureSchemaInitialized($pdo, $dbFile);
-            self::ensureForumExtras($pdo);
         } catch (\PDOException $e) {
             throw new \RuntimeException('Failed to open SQLite DB: ' . $e->getMessage(), 0, $e);
         }
@@ -70,21 +69,6 @@ final class DB
         $pdo->exec($sql);
     }
 
-    private static function ensureForumExtras(\PDO $pdo): void
-    {
-        $pdo->exec(
-            'CREATE TABLE IF NOT EXISTS forum_announcements (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                user_id INTEGER NOT NULL,
-                title TEXT NOT NULL,
-                body TEXT NOT NULL,
-                created_at TEXT NOT NULL DEFAULT (datetime(\'now\')),
-                updated_at TEXT NOT NULL DEFAULT (datetime(\'now\')),
-                FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
-            )'
-        );
-        $pdo->exec('CREATE INDEX IF NOT EXISTS idx_forum_announcements_user_id ON forum_announcements (user_id)');
-    }
 
     public static function closeConnection(): void
     {

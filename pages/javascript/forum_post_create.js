@@ -119,12 +119,31 @@ document.addEventListener('DOMContentLoaded', () => {
         updateToolbarState();
     };
 
-    const insertImageFromFile = (file) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-            insertHtml(`<img src="${reader.result}" alt="pasted image">`);
-        };
-        reader.readAsDataURL(file);
+    const insertImageFromFile = async (file) => {
+        const formData = new FormData();
+        formData.append('image', file);
+
+        try {
+            const response = await fetch('./forum_image_upload.php', {
+                method: 'POST',
+                body: formData,
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                alert(`Upload failed: ${errorData.error || 'Unknown error'}`);
+                return;
+            }
+
+            const data = await response.json();
+            if (data.success) {
+                insertHtml(`<img src="${data.path}" alt="uploaded image">`);
+            } else {
+                alert(`Upload failed: ${data.error}`);
+            }
+        } catch (error) {
+            alert(`Upload error: ${error.message}`);
+        }
     };
 
     document.querySelectorAll('[data-command]').forEach((button) => {
@@ -165,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    editor.addEventListener('paste', (event) => {
+    editor.addEventListener('paste', async (event) => {
         const items = Array.from(event.clipboardData?.items || []);
         const imageItem = items.find((item) => item.type.startsWith('image/'));
 
@@ -176,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         const file = imageItem.getAsFile();
         if (file) {
-            insertImageFromFile(file);
+            await insertImageFromFile(file);
         }
     });
 
@@ -216,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
         placeCaretAtEnd();
 
         for (const file of imageFiles) {
-            insertImageFromFile(file);
+            await insertImageFromFile(file);
         }
     });
 

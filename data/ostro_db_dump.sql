@@ -44,6 +44,16 @@ CREATE TABLE IF NOT EXISTS forum_posts
     updated_at   TEXT    NOT NULL DEFAULT (datetime('now')),
     FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );
+CREATE TABLE IF NOT EXISTS forum_announcements
+(
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL,
+    title      TEXT    NOT NULL,
+    body       TEXT    NOT NULL,
+    created_at TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT    NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+);
 CREATE TABLE IF NOT EXISTS forum_post_media
 (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -90,6 +100,7 @@ CREATE TABLE IF NOT EXISTS form
 CREATE INDEX IF NOT EXISTS idx_profiles_user_id ON profiles (user_id);
 CREATE INDEX IF NOT EXISTS idx_profile_links_user_id ON profile_links (user_id);
 CREATE INDEX IF NOT EXISTS idx_forum_posts_user_id ON forum_posts (user_id);
+CREATE INDEX IF NOT EXISTS idx_forum_announcements_user_id ON forum_announcements (user_id);
 CREATE INDEX IF NOT EXISTS idx_forum_comments_post_id ON forum_comments (post_id);
 CREATE INDEX IF NOT EXISTS idx_forum_comments_user_id ON forum_comments (user_id);
 CREATE INDEX IF NOT EXISTS idx_forum_post_media_post_id ON forum_post_media (post_id);
