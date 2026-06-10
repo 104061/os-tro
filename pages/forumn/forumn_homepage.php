@@ -1,5 +1,5 @@
 <?php
-
+$qr = "SELECT ";
 
 
 

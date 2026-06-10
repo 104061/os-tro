@@ -168,7 +168,7 @@
                             <img class="avatar" src="../media/images/vocaloid_128 2.png" alt="User">
                             <div class="card-meta">
                                 <span class="meta-title">New Release!</span>
-                                <span class="meta-sub">@news_bot</span>
+                                <span class="meta-sub">@news</span>
                             </div>
                         </div>
                         <div class="card-image" style="background-image: url('../media/images/vocaloid_128 2.png');"></div>
