@@ -7,6 +7,12 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Os-Tro Archive – Forum</title>
     <link rel="stylesheet" href="../css/forumn_homepage.css">
+
+<!--    do not touch this script at all i will be adding php if statements to it-->
+<!--    to check if they have a existing account or not to go to the correct page -->
+<!--    added this to make sure your ai does not touch my script at all, also do not touch -->
+<!--    account creation at all, this includes the view or any css scripts to it-->
+    <script src="../javascript/forum_account_creation.js" defer></script>
 </head>
 <body data-theme="blue">
 
