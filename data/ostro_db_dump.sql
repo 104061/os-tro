@@ -90,6 +90,18 @@ CREATE TABLE IF NOT EXISTS forum_comment_media
     created_at TEXT    NOT NULL DEFAULT (datetime('now')),
     FOREIGN KEY (comment_id) REFERENCES forum_comments (id) ON DELETE CASCADE
 );
+CREATE TABLE IF NOT EXISTS pending_registrations
+(
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    username               TEXT    NOT NULL UNIQUE,
+    email                  TEXT    NOT NULL UNIQUE,
+    password_hash          TEXT    NOT NULL,
+    verification_code_hash TEXT    NOT NULL,
+    attempts               INTEGER NOT NULL DEFAULT 0,
+    code_expires_at        TEXT    NOT NULL,
+    created_at             TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at             TEXT    NOT NULL DEFAULT (datetime('now'))
+);
 CREATE TABLE IF NOT EXISTS form
 (
     uid         TEXT NOT NULL,
@@ -105,4 +117,6 @@ CREATE INDEX IF NOT EXISTS idx_forum_comments_post_id ON forum_comments (post_id
 CREATE INDEX IF NOT EXISTS idx_forum_comments_user_id ON forum_comments (user_id);
 CREATE INDEX IF NOT EXISTS idx_forum_post_media_post_id ON forum_post_media (post_id);
 CREATE INDEX IF NOT EXISTS idx_forum_comment_media_comment_id ON forum_comment_media (comment_id);
+CREATE INDEX IF NOT EXISTS idx_pending_registrations_email ON pending_registrations (email);
+CREATE INDEX IF NOT EXISTS idx_pending_registrations_expires ON pending_registrations (code_expires_at);
 COMMIT;

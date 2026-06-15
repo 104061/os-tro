@@ -1,3 +1,12 @@
+<?php
+/** @var array<int, array<string, mixed>> $posts */
+/** @var string $notice */
+/** @var string $profileUrl */
+
+$postItems = isset($posts) && is_array($posts) ? $posts : [];
+$noticeText = isset($notice) ? (string) $notice : '';
+$profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_creation.php';
+?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,6 +16,11 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Os-Tro Archive – Posts</title>
     <link rel="stylesheet" href="../css/forumn_homepage.css">
+    <!--    do not touch this script at all i will be adding php if statements to it-->
+    <!--    to check if they have a existing account or not to go to the correct page -->
+    <!--    added this to make sure your ai does not touch my script at all, also do not touch -->
+    <!--    account creation at all, this includes the view or any css scripts to it-->
+    <script src="../javascript/forum_account_creation.js" defer></script>
 </head>
 <body data-theme="blue">
 
@@ -47,7 +61,7 @@
                     <button class="theme-option" onclick="setTheme('green')">🌳 Green</button>
                 </div>
             </div>
-            <div class="profile-pic" title="Profile Picture"></div>
+            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileTarget, ENT_QUOTES, 'UTF-8') ?>"></div>
         </div>
     </div>
 
@@ -64,15 +78,15 @@
 
         <div class="posts-panel">
             <div class="posts-banner">POSTS</div>
-            <?php if (!empty($notice)): ?>
+            <?php if ($noticeText !== ''): ?>
                 <div style="margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(185, 238, 198, 0.72); border: 1px solid rgba(72, 160, 92, 0.45); color: #1b5a29; font-size: 14px;">
-                    <?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?>
+                    <?= htmlspecialchars($noticeText, ENT_QUOTES, 'UTF-8') ?>
                 </div>
             <?php endif; ?>
 
             <div class="posts-grid-container">
                 <div class="posts-grid">
-                    <?php foreach ($posts as $post): ?>
+                    <?php foreach ($postItems as $post): ?>
                         <div class="post-card">
                             <div class="card-header-strip">
                                 <img class="avatar" src="../media/images/vocaloid_128%202.png" alt="User">

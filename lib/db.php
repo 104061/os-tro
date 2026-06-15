@@ -33,6 +33,7 @@ final class DB
             $pdo->exec('PRAGMA busy_timeout = 5000;');
             self::$pdo = $pdo;
             self::ensureSchemaInitialized($pdo, $dbFile);
+            self::ensureRuntimeSchema($pdo);
         } catch (\PDOException $e) {
             throw new \RuntimeException('Failed to open SQLite DB: ' . $e->getMessage(), 0, $e);
         }
@@ -67,6 +68,27 @@ final class DB
         }
 
         $pdo->exec($sql);
+    }
+
+    private static function ensureRuntimeSchema(\PDO $pdo): void
+    {
+        $pdo->exec(<<<'SQL'
+CREATE TABLE IF NOT EXISTS pending_registrations
+(
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    username               TEXT    NOT NULL UNIQUE,
+    email                  TEXT    NOT NULL UNIQUE,
+    password_hash          TEXT    NOT NULL,
+    verification_code_hash TEXT    NOT NULL,
+    attempts               INTEGER NOT NULL DEFAULT 0,
+    code_expires_at        TEXT    NOT NULL,
+    created_at             TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at             TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_pending_registrations_email ON pending_registrations (email);
+CREATE INDEX IF NOT EXISTS idx_pending_registrations_expires ON pending_registrations (code_expires_at);
+SQL);
     }
 
 
