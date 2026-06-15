@@ -51,6 +51,17 @@ document.addEventListener('DOMContentLoaded', function () {
     initDraggableWindows();
     updateClocks();
     setInterval(updateClocks, 1000);
+
+    setTimeout(() => {
+        const macView = document.getElementById('view-macosx') || document.getElementById('macOs-latest');
+        if (macView) {
+            const isVisible = window.getComputedStyle(macView).display !== 'none';
+            if (isVisible) {
+                showMacV1Dialog(osInfo.macos);
+            }
+        }
+    }, 1200);
+
 });
 
 // ─── Draggable Windows ────────────────────────────────────────────────────────
@@ -193,59 +204,72 @@ function showNotification(osName) {
 
 // ─── Classic Mac OS V1 Dialog (Adam → Tristan) ────────────────────────────────
 function showMacV1Dialog(info) {
-    const existing    = document.getElementById('mac-v1-dialog');
-    const existingOvl = document.getElementById('mac-v1-overlay');
-    if (existing)    existing.remove();
-    if (existingOvl) existingOvl.remove();
+    const existing = document.getElementById('mac-mint-update-popup');
+    if (existing) existing.remove();
 
-    const overlay = document.createElement('div');
-    overlay.id = 'mac-v1-overlay';
-    overlay.className = 'mac-v1-overlay';
-
-    const dialog = document.createElement('div');
-    dialog.id = 'mac-v1-dialog';
-    dialog.className = 'mac-v1-dialog';
-    dialog.innerHTML = `
-        <div class="mac-v1-titlebar" id="mac-v1-handle">
-            <span class="mac-v1-title-text">System Message</span>
+    const popup = document.createElement('div');
+    popup.id = 'mac-mint-update-popup';
+    popup.className = 'macosx-update-dialog visible';
+    popup.innerHTML = `
+        <div class="macosx-dialog-titlebar" id="mac-mint-popup-handle">
+            <div class="macosx-dialog-lights">
+                <div class="macosx-dialog-light red"></div>
+                <div class="macosx-dialog-light yellow"></div>
+                <div class="macosx-dialog-light green"></div>
+            </div>
+            <div class="macosx-dialog-title">Software Update</div>
         </div>
-        <div class="mac-v1-body">
-            <div class="mac-v1-icon">🍎</div>
-            <div class="mac-v1-text">
-                <div class="mac-v1-title">Upgrade Available</div>
-                <div class="mac-v1-msg">${info.message}</div>
+
+        <div class="macosx-dialog-body">
+            <div class="macosx-dialog-icon">🍃</div>
+            <div class="macosx-dialog-text">
+                <strong>Upgrade to Linux Mint</strong>
+                A new operating system upgrade is available.<br><br>
+                Your current Mac system can now be upgraded to <strong>Linux Mint</strong>.<br>
+                This will take you to the next OS in the timeline.
             </div>
         </div>
-        <div class="mac-v1-footer">
-            <button class="mac-v1-btn mac-v1-btn-cancel" onclick="closeMacV1Dialog()">Cancel</button>
-            <button class="mac-v1-btn mac-v1-btn-upgrade">Enter Linux World</button>
-        </div>`;
 
-    document.body.appendChild(overlay);
-    document.body.appendChild(dialog);
+        <div class="macosx-dialog-footer">
+            <button class="macosx-dialog-btn macosx-dialog-btn-later" id="mac-mint-later-btn">Later</button>
+            <button class="macosx-dialog-btn macosx-dialog-btn-install" id="mac-mint-upgrade-btn">Upgrade to Mint</button>
+        </div>
+    `;
 
-    // Make dialog draggable by its title bar
-    const handle = document.getElementById('mac-v1-handle');
-    if (handle) makeDraggable(dialog, handle);
+    document.body.appendChild(popup);
 
-    dialog.querySelector('.mac-v1-btn-upgrade').addEventListener('click', () => {
-        closeMacV1Dialog();
-        showTristanSectionAndScrollToTop();
-    });
-    overlay.addEventListener('click', closeMacV1Dialog);
+    const handle = popup.querySelector('#mac-mint-popup-handle');
+    if (handle) makeDraggable(popup, handle);
+
+    const laterBtn = popup.querySelector('#mac-mint-later-btn');
+    const upgradeBtn = popup.querySelector('#mac-mint-upgrade-btn');
+
+    if (laterBtn) {
+        laterBtn.addEventListener('click', () => {
+            popup.remove();
+        });
+    }
+
+    if (upgradeBtn) {
+        upgradeBtn.addEventListener('click', () => {
+            popup.remove();
+            showTristanSectionAndScrollToTop();
+        });
+    }
 }
+
 
 function closeMacV1Dialog() {
-    const d = document.getElementById('mac-v1-dialog');
-    const o = document.getElementById('mac-v1-overlay');
-    if (d) d.remove();
-    if (o) o.remove();
+    const popup = document.getElementById('mac-mint-update-popup');
+    if (popup) popup.remove();
 }
+
 
 // Expose so Ms-DosMenu.js can trigger the dialog on a timer
 window.showMacV1UpgradeDialog = function() {
-    if (osInfo.macos) showMacV1Dialog(osInfo.macos);
+    showMacV1Dialog(osInfo.macos);
 };
+
 
 // ── HTML builders ─────────────────────────────────────────────────────────────
 function buildCinnamonNotif(info) {
