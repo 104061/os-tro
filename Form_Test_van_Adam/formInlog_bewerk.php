@@ -4,7 +4,7 @@ require_once __DIR__ . '/../lib/db.php';
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Form</title></head><body>';
+    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>forum</title></head><body>';
     echo '<p>Gebruik het formulier om te versturen.</p>';
     echo '<p><a href="form.php">Terug</a></p>';
     echo '</body></html>';
@@ -28,7 +28,7 @@ if (strlen($password) < 8) {
 }
 
 if ($errors) {
-    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Form</title></head><body>';
+    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>forum</title></head><body>';
     echo '<ul>';
     foreach ($errors as $error) {
         echo '<li>' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . '</li>';
@@ -52,12 +52,12 @@ try {
         ':email' => $email,
     ]);
 
-    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Form</title></head><body>';
+    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>forum</title></head><body>';
     echo '<p>Gebruiker toegevoegd.</p>';
     echo '<p><a href="form.php">Terug</a></p>';
     echo '</body></html>';
 } catch (Exception $e) {
-    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>Form</title></head><body>';
+    echo '<!doctype html><html lang="en"><head><meta charset="UTF-8"><title>forum</title></head><body>';
     echo '<p>Database fout: ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</p>';
     echo '<p><a href="form.php">Terug</a></p>';
     echo '</body></html>';

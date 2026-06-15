@@ -12,7 +12,7 @@
   const progressLbl  = document.getElementById('progressLabel');
   const menuItems    = Array.from(document.querySelectorAll('.menu-item'));
 
-  const FORUM_URL = 'pages/forumn/forum_homepage.php';
+  const FORUM_URL = 'pages/forum/forum_homepage.php';
 
   const reduceMotion =
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;

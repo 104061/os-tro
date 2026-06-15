@@ -7,20 +7,7 @@
         content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
-    <link rel="stylesheet" href="pages/css/BootMenu_style.css">
-    <link rel="stylesheet" href="pages/css/UnixMenu_style.css">
-    <link rel="stylesheet" href="pages/css/ms-dos_style.css">
-    <link rel="stylesheet" href="pages/css/macOS_V1_style.css">
-    <link rel="stylesheet" href="pages/css/tristan.css">
-    <link rel="stylesheet" href="pages/css/mint.css">
-    <link rel="stylesheet" href="pages/css/debian.css">
-    <link rel="stylesheet" href="pages/css/legacy.css">
-    <link rel="stylesheet" href="pages/css/windows95.css">
-    <link rel="stylesheet" href="pages/css/windowsxp.css">
-    <link rel="stylesheet" href="pages/css/macosx.css">
-    <link rel="stylesheet" href="pages/css/archlinux.css">
-    <link rel="stylesheet" href="pages/css/ubuntu.css">
-    <link rel="stylesheet" href="pages/css/jessley.css">
+    <link rel="stylesheet" href="pages/css/index.css">
     <link href="https://fonts.cdnfonts.com/css/public-pixel" rel="stylesheet">
     <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
     <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
@@ -942,15 +929,15 @@ Drives:
             <!-- desktop icons -->
             <div class="desktop-icons">
                 <div class="desktop-icon">
-                    <img src="temp-indexpart-storage/media/windows7/recycle%20bin.png" alt="Recycle Bin">
+                    <img src="media/images/jvd/windows7/recycle%20bin.png" alt="Recycle Bin">
                     <span>Recycle Bin</span>
                 </div>
                 <div class="desktop-icon" onclick="openNotepad()">
-                    <img src="temp-indexpart-storage/media/windows7/notepad-icon.png" alt="Notepad">
+                    <img src="media/images/jvd/windows7/notepad-icon.png" alt="Notepad">
                     <span>Notepad</span>
                 </div>
                 <div class="desktop-icon" onclick="showUpgradePopup()" style="margin-top: 20px;">
-                    <img src="temp-indexpart-storage/media/windows7/file-explorer.png" style="filter: hue-rotate(90deg);" alt="Upgrade OS">
+                    <img src="media/images/jvd/windows7/file-explorer.png" style="filter: hue-rotate(90deg);" alt="Upgrade OS">
                     <span>Upgrade OS</span>
                 </div>
             </div>
@@ -961,29 +948,29 @@ Drives:
             <!-- taskbar -->
             <div class="taskbar">
                 <div class="start-btn">
-                    <img src="temp-indexpart-storage/media/windows7/windows-icon.png" alt="Start">
+                    <img src="media/images/jvd/windows7/windows-icon.png" alt="Start">
                 </div>
                 <div class="taskbar-items" id="taskbar-items">
                     <div class="taskbar-item" title="File Explorer">
-                        <img src="temp-indexpart-storage/media/windows7/file-explorer.png" alt="File Explorer">
+                        <img src="media/images/jvd/windows7/file-explorer.png" alt="File Explorer">
                     </div>
                     <div class="taskbar-item-wrapper" id="notepad-group" style="display:none;">
                         <div class="taskbar-item active" style="margin: 0; box-shadow: inset 0 0 10px rgba(255,255,255,0.8); background-color: rgba(255,255,255,0.5);">
-                            <img src="temp-indexpart-storage/media/windows7/notepad-icon.png" alt="Notepad">
+                            <img src="media/images/jvd/windows7/notepad-icon.png" alt="Notepad">
                         </div>
                         <div class="taskbar-peek" id="notepad-peek"></div>
                     </div>
                     <div class="taskbar-item" title="Windows Media Player">
-                        <img src="temp-indexpart-storage/media/windows7/media-player.png" alt="Media Player">
+                        <img src="media/images/jvd/windows7/media-player.png" alt="Media Player">
                     </div>
                     <div class="taskbar-item" title="Edge">
-                        <img src="temp-indexpart-storage/media/windows7/edge.png" alt="Edge">
+                        <img src="media/images/jvd/windows7/edge.png" alt="Edge">
                     </div>
                 </div>
                 <div class="system-tray">
-                    <img src="temp-indexpart-storage/media/windows7/dropdown.png" class="sys-icon dropdown-w7" alt="More">
-                    <img src="temp-indexpart-storage/media/windows7/ethernet.png" class="sys-icon" alt="Network">
-                    <img src="temp-indexpart-storage/media/windows7/sound.png" class="sys-icon" alt="Sound">
+                    <img src="media/images/jvd/windows7/dropdown.png" class="sys-icon dropdown-w7" alt="More">
+                    <img src="media/images/jvd/windows7/ethernet.png" class="sys-icon" alt="Network">
+                    <img src="media/images/jvd/windows7/sound.png" class="sys-icon" alt="Sound">
                     <div class="clock">
                         <span id="sys-time">16:20</span>
                         <span id="sys-date">29/07/2015</span>
@@ -1029,7 +1016,7 @@ Drives:
             <div class="mac-menubar">
                 <div class="mac-menu-left">
                     <span class="mac-apple-icon">
-                        <img class="mac-apple-img" src="temp-indexpart-storage/media/mac-os-latest/apple-logo.png" alt="Apple">
+                        <img class="mac-apple-img" src="media/images/jvd/mac-os-latest/apple-logo.png" alt="Apple">
                     </span>
                     <span class="mac-bold mac-menu-item">Notes</span>
                     <span class="mac-menu-item">File</span>
@@ -1054,7 +1041,7 @@ Drives:
             </div>
 
             <div class="mac-desktop-icon">
-                <img src="temp-indexpart-storage/media/mac-os-latest/macintosh-hdd.png" alt="Macintosh HD">
+                <img src="media/images/jvd/mac-os-latest/macintosh-hdd.png" alt="Macintosh HD">
                 <span>Macintosh HD</span>
             </div>
 
@@ -1071,13 +1058,13 @@ Drives:
                     <div class="mac-sidebar">
                         <div class="mac-sidebar-header">Folders</div>
                         <div class="mac-sidebar-item active">
-                            <img src="temp-indexpart-storage/media/mac-os-latest/notes.png" class="mac-sidebar-icon" alt=""> All iCloud
+                            <img src="media/images/jvd/mac-os-latest/notes.png" class="mac-sidebar-icon" alt=""> All iCloud
                         </div>
                         <div class="mac-sidebar-item">
-                            <img src="temp-indexpart-storage/media/mac-os-latest/notes.png" class="mac-sidebar-icon" alt=""> Notes
+                            <img src="media/images/jvd/mac-os-latest/notes.png" class="mac-sidebar-icon" alt=""> Notes
                         </div>
                         <div class="mac-sidebar-item">
-                            <img src="temp-indexpart-storage/media/mac-os-latest/trash.png" class="mac-sidebar-icon" alt=""> Recently Deleted
+                            <img src="media/images/jvd/mac-os-latest/trash.png" class="mac-sidebar-icon" alt=""> Recently Deleted
                         </div>
                     </div>
                     <div class="mac-notes-list">
@@ -1114,40 +1101,40 @@ Drives:
             <div class="mac-dock-container">
                 <div class="mac-dock">
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/finder.png" alt="Finder">
+                        <img src="media/images/jvd/mac-os-latest/finder.png" alt="Finder">
                         <div class="mac-dock-dot active"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/app-launcher.png" alt="Launchpad">
+                        <img src="media/images/jvd/mac-os-latest/app-launcher.png" alt="Launchpad">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/safari.png" alt="Safari">
+                        <img src="media/images/jvd/mac-os-latest/safari.png" alt="Safari">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-item" onclick="openMacNotes()">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/notes.png" alt="Notes">
+                        <img src="media/images/jvd/mac-os-latest/notes.png" alt="Notes">
                         <div id="dock-dot-notes" class="mac-dock-dot active"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/apple-music.png" alt="Music">
+                        <img src="media/images/jvd/mac-os-latest/apple-music.png" alt="Music">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/gallery.png" alt="Photos">
+                        <img src="media/images/jvd/mac-os-latest/gallery.png" alt="Photos">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/settings.png" alt="System Settings">
+                        <img src="media/images/jvd/mac-os-latest/settings.png" alt="System Settings">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-divider"></div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/downloads.png" alt="Downloads">
+                        <img src="media/images/jvd/mac-os-latest/downloads.png" alt="Downloads">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/trash.png" alt="Trash">
+                        <img src="media/images/jvd/mac-os-latest/trash.png" alt="Trash">
                         <div class="mac-dock-dot"></div>
                     </div>
                 </div>
@@ -1157,15 +1144,15 @@ Drives:
         <section id="windows10" style="display:none;">
             <div class="desktop-icons10">
                 <div class="desktop-icon10">
-                    <img src="temp-indexpart-storage/media/windows10/bin.png" alt="Recycle Bin">
+                    <img src="media/images/jvd/windows10/bin.png" alt="Recycle Bin">
                     <span>Recycle Bin</span>
                 </div>
                 <div class="desktop-icon10" onclick="openNotepad10()">
-                    <img src="temp-indexpart-storage/media/windows10/notepad.png" alt="Notepad">
+                    <img src="media/images/jvd/windows10/notepad.png" alt="Notepad">
                     <span>Notepad</span>
                 </div>
                 <div class="desktop-icon10" onclick="showUpgradePopup10()" style="margin-top: 20px;">
-                    <img src="temp-indexpart-storage/media/windows10/file-explorer.png" style="filter: hue-rotate(90deg);" alt="Upgrade OS">
+                    <img src="media/images/jvd/windows10/file-explorer.png" style="filter: hue-rotate(90deg);" alt="Upgrade OS">
                     <span>Upgrade OS</span>
                 </div>
             </div>
@@ -1174,35 +1161,35 @@ Drives:
 
             <div class="taskbar10">
                 <div class="start-btn10">
-                    <img src="temp-indexpart-storage/media/windows10/windows.png" alt="Start">
+                    <img src="media/images/jvd/windows10/windows.png" alt="Start">
                 </div>
                 <div class="taskbar-items10" id="taskbar-items10">
                     <div class="taskbar-item10" title="Cortana">
-                        <img src="temp-indexpart-storage/media/windows10/cortana.png" alt="Cortana">
+                        <img src="media/images/jvd/windows10/cortana.png" alt="Cortana">
                     </div>
                     <div class="taskbar-item10" title="Edge">
-                        <img src="temp-indexpart-storage/media/windows10/edge.png" alt="Edge">
+                        <img src="media/images/jvd/windows10/edge.png" alt="Edge">
                     </div>
                     <div class="taskbar-item10" title="File Explorer">
-                        <img src="temp-indexpart-storage/media/windows10/file-explorer.png" alt="File Explorer">
+                        <img src="media/images/jvd/windows10/file-explorer.png" alt="File Explorer">
                     </div>
                     <div class="taskbar-item10" title="Store">
-                        <img src="temp-indexpart-storage/media/windows10/store.png" alt="Store">
+                        <img src="media/images/jvd/windows10/store.png" alt="Store">
                     </div>
                     <div class="taskbar-item10" title="Google">
-                        <img src="temp-indexpart-storage/media/windows10/google.png" alt="Google">
+                        <img src="media/images/jvd/windows10/google.png" alt="Google">
                     </div>
                     <div class="taskbar-item-wrapper10" id="notepad-group10" style="display:none;">
                         <div class="taskbar-item10 active">
-                            <img src="temp-indexpart-storage/media/windows10/notepad.png" alt="Notepad">
+                            <img src="media/images/jvd/windows10/notepad.png" alt="Notepad">
                         </div>
                         <div class="taskbar-peek10" id="notepad-peek10"></div>
                     </div>
                 </div>
                 <div class="system-tray">
-                    <img src="temp-indexpart-storage/media/windows10/dropdown.png" class="sys-icon dropdown-w10" alt="More">
-                    <img src="temp-indexpart-storage/media/windows7/ethernet.png" class="sys-icon" alt="Network">
-                    <img src="temp-indexpart-storage/media/windows10/sound.png" class="sys-icon" alt="Sound">
+                    <img src="media/images/jvd/windows10/dropdown.png" class="sys-icon dropdown-w10" alt="More">
+                    <img src="media/images/jvd/windows7/ethernet.png" class="sys-icon" alt="Network">
+                    <img src="media/images/jvd/windows10/sound.png" class="sys-icon" alt="Sound">
                     <div class="clock">
                         <span id="sys-time10">16:20</span>
                         <span id="sys-date10">29/07/2015</span>
@@ -1241,7 +1228,7 @@ Drives:
             <div class="bsod-progress"><span id="bsod-percent">0</span>% complete</div>
             <div class="bsod-footer">
                 <p>For more information about this issue and possible fixes, visit</p>
-                <a class="bsod-url" id="bsod-forum-url" href="pages/forumn/forum_homepage.php">pages/forumn/forum_homepage.php</a>
+                <a class="bsod-url" id="bsod-forum-url" href="pages/forum/forum_homepage.php">pages/forumn/forum_homepage.php</a>
                 <p class="bsod-stop-code">Stop code: &nbsp;<strong>CRITICAL_PROCESS_DIED</strong></p>
             </div>
         </div>

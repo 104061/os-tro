@@ -19,8 +19,8 @@ $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser 
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Os-Tro Archive – Create Post</title>
-    <link rel="stylesheet" href="../css/forumn_homepage.css">
-    <link rel="stylesheet" href="../css/forum_post_create.css">
+    <link rel="stylesheet" href="../css/forum/forum.css">
+    <link rel="stylesheet" href="../css/forum/forum_post_create.css">
     <!--    do not touch this script at all i will be adding php if statements to it-->
     <!--    to check if they have a existing account or not to go to the correct page -->
     <!--    added this to make sure your ai does not touch my script at all, also do not touch -->
@@ -61,9 +61,27 @@ $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser 
             <div class="theme-dropdown">
                 <button class="theme-btn" id="themeBtn" onclick="toggleThemeMenu(event)">🎨 Theme ▾</button>
                 <div class="theme-menu" id="themeMenu">
-                    <button class="theme-option" onclick="setTheme('blue')">🌿 Blue</button>
-                    <button class="theme-option" onclick="setTheme('ocean')">🌊 Ocean</button>
-                    <button class="theme-option" onclick="setTheme('green')">🌳 Green</button>
+                    <button class="theme-option" onclick="setTheme('aero')">
+                        🌿 Frutiger Aero
+                    </button>
+                    <button class="theme-option" onclick="setTheme('eco')">
+                        🌳 Frutiger Eco
+                    </button>
+                    <button class="theme-option" onclick="setTheme('aqua')">
+                        🌊 Frutiger Aqua
+                    </button>
+                    <button class="theme-option" onclick="setTheme('miku')">
+                        🎶 Hatsune Miku
+                    </button>
+                    <button class="theme-option" onclick="setTheme('teto')">
+                        🥖 Kasane Teto
+                    </button>
+                    <button class="theme-option" onclick="setTheme('neru')">
+                        🤳 Akita Neru
+                    </button>
+                    <button class="theme-option" onclick="setTheme('ussr')">
+                        ☭ Communism
+                    </button>
                 </div>
             </div>
             <div class="profile-pic" title="Profile Picture" data-profile-url="forum_profile.php"></div>

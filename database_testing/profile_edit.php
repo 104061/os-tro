@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$defaultAvatar = asset_url('media/images/Form/defaltProfile.png');
+$defaultAvatar = asset_url('media/images/forum/defaltProfile.png');
 $avatarUrl = $profile && $profile['avatar_path'] ? asset_url($profile['avatar_path']) : $defaultAvatar;
 $bannerUrl = $profile && $profile['banner_path'] ? asset_url($profile['banner_path']) : null;
 

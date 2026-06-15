@@ -1,14 +1,7 @@
 <?php
-/** @var string $csrfToken */
-/** @var array<int, string> $errors */
+/** @var array<string, mixed> $currentUser */
+/** @var string $profileUrl */
 /** @var string $notice */
-/** @var array<string, string> $form */
-/** @var array<string, mixed>|null $currentUser */
-
-$errors = $errors ?? [];
-$notice = $notice ?? '';
-$form = $form ?? ['email' => ''];
-$currentUser = $currentUser ?? null;
 ?>
 <!doctype html>
 <html lang="en">
@@ -17,9 +10,9 @@ $currentUser = $currentUser ?? null;
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Os-Tro Archive – Login</title>
-    <link rel="stylesheet" href="../css/forumn_homepage.css">
-    <link rel="stylesheet" href="../css/forum_account_creation.css">
+    <title>Os-Tro Archive – Profile</title>
+    <link rel="stylesheet" href="../css/forum/forum.css">
+    <link rel="stylesheet" href="../css/forum/forum_account_creation.css">
     <script src="../javascript/forum_account_creation.js" defer></script>
 </head>
 <body data-theme="blue">
@@ -49,19 +42,37 @@ $currentUser = $currentUser ?? null;
 
         <div class="header-text">
             <h1>Os-Tro Archive</h1>
-            <p>sign in to your forum account</p>
+            <p>profile placeholder</p>
         </div>
 
         <div class="header-right">
             <div class="theme-dropdown">
                 <button class="theme-btn" id="themeBtn" onclick="toggleThemeMenu(event)">🎨 Theme ▾</button>
                 <div class="theme-menu" id="themeMenu">
-                    <button class="theme-option" onclick="setTheme('blue')">🌿 Blue</button>
-                    <button class="theme-option" onclick="setTheme('ocean')">🌊 Ocean</button>
-                    <button class="theme-option" onclick="setTheme('green')">🌳 Green</button>
+                    <button class="theme-option" onclick="setTheme('aero')">
+                        🌿 Frutiger Aero
+                    </button>
+                    <button class="theme-option" onclick="setTheme('eco')">
+                        🌳 Frutiger Eco
+                    </button>
+                    <button class="theme-option" onclick="setTheme('aqua')">
+                        🌊 Frutiger Aqua
+                    </button>
+                    <button class="theme-option" onclick="setTheme('miku')">
+                        🎶 Hatsune Miku
+                    </button>
+                    <button class="theme-option" onclick="setTheme('teto')">
+                        🥖 Kasane Teto
+                    </button>
+                    <button class="theme-option" onclick="setTheme('neru')">
+                        🤳 Akita Neru
+                    </button>
+                    <button class="theme-option" onclick="setTheme('ussr')">
+                        ☭ Communism
+                    </button>
                 </div>
             </div>
-            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($currentUser !== null ? 'forum_profile.php' : 'forum_account_creation.php', ENT_QUOTES, 'UTF-8') ?>"></div>
+            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileUrl, ENT_QUOTES, 'UTF-8') ?>"></div>
         </div>
     </div>
 
@@ -81,57 +92,36 @@ $currentUser = $currentUser ?? null;
                 <div class="account-holder account-holder--narrow">
                     <div class="account-card">
                         <div class="account-card-header">
-                            <p class="account-eyebrow">Sign in</p>
-                            <h2>Welcome back</h2>
-                            <p class="account-description">Use your forum account to create posts, upload content, and take part in the community.</p>
+                            <p class="account-eyebrow">Profile</p>
+                            <h2>@<?= htmlspecialchars((string) $currentUser['username'], ENT_QUOTES, 'UTF-8') ?></h2>
+                            <p class="account-description">Placeholder profile page for redirect testing.</p>
                         </div>
 
-                        <form action="" method="post" class="account-credentials">
-                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
-
-                            <?php if (!empty($notice)): ?>
-                                <div class="account-notice" role="status">
-                                    <?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?>
-                                </div>
-                            <?php endif; ?>
-
-                            <?php if (!empty($errors)): ?>
-                                <div class="account-error" role="alert">
-                                    <strong>Please fix the following:</strong>
-                                    <ul>
-                                        <?php foreach ($errors as $error): ?>
-                                            <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
-                                        <?php endforeach; ?>
-                                    </ul>
-                                </div>
-                            <?php endif; ?>
-
-                            <div class="form-row">
-                                <label for="email">Email address</label>
-                                <input id="email" type="email" name="email" placeholder="Email" maxlength="190" required value="<?= htmlspecialchars($form['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>" <?= $currentUser !== null ? 'disabled' : '' ?>>
+                        <div class="account-credentials">
+                            <div class="account-notice" role="status">
+                                <?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?>
                             </div>
 
                             <div class="form-row">
-                                <label for="password">Password</label>
-                                <input id="password" type="password" name="password" placeholder="Password" required <?= $currentUser !== null ? 'disabled' : '' ?>>
+                                <label for="profile_username">Username</label>
+                                <input id="profile_username" type="text" value="<?= htmlspecialchars((string) $currentUser['username'], ENT_QUOTES, 'UTF-8') ?>" readonly>
                             </div>
 
-                            <div class="account-actions">
-                                <?php if ($currentUser !== null): ?>
-                                    <a class="account-link account-link--button" href="forum_post_create.php">Create a post</a>
-                                <?php else: ?>
-                                    <button type="submit" class="account-submit">Sign in</button>
-                                <?php endif; ?>
+                            <div class="form-row">
+                                <label for="profile_email">Email</label>
+                                <input id="profile_email" type="text" value="<?= htmlspecialchars((string) $currentUser['email'], ENT_QUOTES, 'UTF-8') ?>" readonly>
+                            </div>
+
+                            <div class="form-row">
+                                <label for="profile_display_name">Display name</label>
+                                <input id="profile_display_name" type="text" value="<?= htmlspecialchars((string) ($currentUser['display_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" readonly>
                             </div>
 
                             <div class="account-links">
-                                <?php if ($currentUser === null): ?>
-                                    <a class="account-link" href="forum_account_creation.php">Need an account? Register here</a>
-                                <?php else: ?>
-                                    <a class="account-link" href="forum_logout.php">Sign out</a>
-                                <?php endif; ?>
+                                <a class="account-link account-link--button" href="forum_post_create.php">Create a post</a>
+                                <a class="account-link" href="forum_logout.php">Sign out</a>
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>
