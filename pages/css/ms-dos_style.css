@@ -1,101 +1,216 @@
-[ms-dosMenu] {
-    display: none;
+/* ===== FONT ===== */
+/* Authentic VGA/MS-DOS bitmap font. Drop the .woff2 next to this file
+   or swap the @font-face src for a CDN host of "Perfect DOS VGA 437". */
+@font-face {
+    font-family: "DOSVGA";
+    src: url("PerfectDOSVGA437.woff2") format("woff2");
+    font-display: swap;
 }
-.ms-dosMenuContainer{
-     background-color: rgb(0, 0, 0);
+
+/* Fallback stack mirrors the look if the bitmap font isn't present */
+:root {
+    --dos-font: "DOSVGA", "IBM Plex Mono", "Consolas", monospace;
+    --dos-green: #c0c0c0;        /* classic light-gray text */
+    --dos-bright: #ffffff;
+    --dos-amber: #ffd866;
+    --dos-bg: #000000;
+}
+
+/* ===== CONTAINER ===== */
+.ms-dosMenuContainer {
     position: absolute;
-    top: 0%;
-    left: 0%;
+    inset: 0;
     width: 100%;
     height: 100%;
-
-    
-}
-.ms-dosMenu_Border{
-    border: #C4C4C4 10px solid;
-    height: 100%;
-    width: 100%;
-    box-sizing:border-box;
+    background-color: var(--dos-bg);
+    overflow: hidden;
+    font-family: var(--dos-font);
+    font-smooth: never;
+    -webkit-font-smoothing: none;
+    image-rendering: pixelated;
 }
 
-.ms-dosText{
-    top: 15%;
-      left: 1%;
-    font-size: 1vw;
+/* ===== SCREEN ===== */
+.ms-dos_Screen {
     position: absolute;
- 
-    color: #ffffff;
-}
-.ms-dos_Header{
-    position:absolute;
-
-    top:0;
-    left:0;
-
-    width:calc(100%);
-    height:15%;
-
-    box-sizing:border-box;
-}
-.ms-dos_Header_Blue{
-    background-color: #00129C;
-
-    width:100%;
-    height:55%;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-
-    padding:0 1vw;
-
-    box-sizing:border-box;
-}
-.ms-dos_Header_Gray{
-    position:absolute;
-    background-color:#C4C4C4;
-
-    top:55%;
-    left:0%;
-
-    width:100%;
-    height:45%;
-
-    display:flex;
-    align-items:center;
-
-    gap:50px;
-
-    padding:0 6px;
-
-    box-sizing:border-box;
-}
-
-.ms-dos_Header_RightButtons{
-    display:flex;
-    align-items:center;
-    height: 100%;
-    gap:0.9vw;
-}
-.ms-dos_Header_LeftSide{
+    inset: 0;
+    padding: 2.5vh 2vw;
+    box-sizing: border-box;
+    color: var(--dos-green);
+    font-size: clamp(13px, 1.4vw, 22px);
+    line-height: 1.35;
+    letter-spacing: 0.04em;
     display: flex;
-    gap: 1vw;
-    height: 100%;
-    align-items: center;
+    flex-direction: column;
+    /* subtle phosphor glow */
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
-.ms-dos_Logo{
-    height:80%;
-}
-.ms-dos_Title{
-    font-size: 4vw;
-    color: white;
+.ms-dos_BootHeader {
+    flex: 0 0 auto;
 }
 
-.ms-dos_window_Buttons{
-    height:80%;
+.ms-dos_Brand {
+    margin: 0;
+    font-family: var(--dos-font);
+    color: var(--dos-green);
+    white-space: pre-wrap;
 }
 
-.ms-dos_X_button{
-    height:80%;
+.ms-dos_Body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.6em;
+    overflow: hidden;
+}
+
+.ms-dos_Output {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.ms-dos_Output::-webkit-scrollbar { display: none; }
+
+.ms-dos_Output p {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.dos-hl { color: var(--dos-bright); }
+.dos-err { color: var(--dos-amber); }
+
+/* ===== PROMPT ===== */
+.ms-dos_Prompt {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    padding-top: 0.3em;
+}
+
+.ms-dos_PromptLabel {
+    color: var(--dos-green);
+    white-space: nowrap;
+}
+
+.ms-dos_InputWrap {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    flex: 1 1 auto;
+}
+
+.ms-dos_Input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--dos-green);
+    font-family: var(--dos-font);
+    font-size: inherit;
+    letter-spacing: inherit;
+    caret-color: transparent; /* we draw our own block caret */
+    width: 100%;
+    padding: 0;
+    text-shadow: inherit;
+}
+
+.ms-dos_Caret {
+    position: absolute;
+    left: 0; /* repositioned by JS to follow text */
+    color: var(--dos-green);
+    pointer-events: none;
+    animation: dosBlink 1s steps(1) infinite;
+}
+
+@keyframes dosBlink {
+    0%, 50%   { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+}
+
+/* ===== CRT EFFECT ===== */
+.crt-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    /* screen curvature + slight overscan darkening */
+    border-radius: 12px;
+    box-shadow: inset 0 0 8vw rgba(0, 0, 0, 0.9);
+}
+
+/* horizontal scanlines */
+.crt-scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0) 0px,
+            rgba(0, 0, 0, 0) 2px,
+            rgba(0, 0, 0, 0.28) 3px,
+            rgba(0, 0, 0, 0.28) 4px
+    );
+    mix-blend-mode: multiply;
+    animation: crtRoll 8s linear infinite;
+}
+
+@keyframes crtRoll {
+    0%   { background-position-y: 0; }
+    100% { background-position-y: 4px; }
+}
+
+/* faint global flicker */
+.crt-flicker {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.02);
+    animation: crtFlicker 0.12s steps(2) infinite;
+}
+
+@keyframes crtFlicker {
+    0%   { opacity: 0.10; }
+    50%  { opacity: 0.04; }
+    100% { opacity: 0.08; }
+}
+
+/* darkened corners (vignette) */
+.crt-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+            ellipse at center,
+            rgba(0, 0, 0, 0) 55%,
+            rgba(0, 0, 0, 0.55) 100%
+    );
+}
+
+/* subtle moving glow band to mimic CRT refresh */
+.crt-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.04) 50%,
+            rgba(255, 255, 255, 0) 100%
+    );
+    height: 30%;
+    animation: crtSweep 6s linear infinite;
+}
+
+@keyframes crtSweep {
+    0%   { transform: translateY(-100%); }
+    100% { transform: translateY(400%); }
+}
+
+/* respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .crt-scanlines,
+    .crt-flicker,
+    .crt-overlay::after,
+    .ms-dos_Caret {
+        animation: none;
+    }
 }
