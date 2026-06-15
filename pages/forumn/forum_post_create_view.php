@@ -1,3 +1,16 @@
+<?php
+/** @var array<int, string> $errors */
+/** @var string $title */
+/** @var string $bodyHtml */
+/** @var int $isPublished */
+/** @var array<string, mixed> $currentUser */
+
+$viewErrors = isset($errors) && is_array($errors) ? $errors : [];
+$viewTitle = isset($title) ? (string) $title : '';
+$viewBodyHtml = isset($bodyHtml) ? (string) $bodyHtml : '';
+$viewIsPublished = isset($isPublished) ? (int) $isPublished : 1;
+$viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser : ['username' => ''];
+?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,6 +21,11 @@
     <title>Os-Tro Archive – Create Post</title>
     <link rel="stylesheet" href="../css/forumn_homepage.css">
     <link rel="stylesheet" href="../css/forum_post_create.css">
+    <!--    do not touch this script at all i will be adding php if statements to it-->
+    <!--    to check if they have a existing account or not to go to the correct page -->
+    <!--    added this to make sure your ai does not touch my script at all, also do not touch -->
+    <!--    account creation at all, this includes the view or any css scripts to it-->
+    <script src="../javascript/forum_account_creation.js" defer></script>
 </head>
 <body data-theme="blue">
 
@@ -48,7 +66,7 @@
                     <button class="theme-option" onclick="setTheme('green')">🌳 Green</button>
                 </div>
             </div>
-            <div class="profile-pic" title="Profile Picture"></div>
+            <div class="profile-pic" title="Profile Picture" data-profile-url="forum_profile.php"></div>
         </div>
     </div>
 
@@ -82,11 +100,11 @@
                 <section class="compose-card">
                     <h2>Create post</h2>
 
-                    <?php if ($errors): ?>
+                    <?php if ($viewErrors): ?>
                         <div class="error-box">
                             <strong>Please fix the following:</strong>
                             <ul>
-                                <?php foreach ($errors as $error): ?>
+                                <?php foreach ($viewErrors as $error): ?>
                                     <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
                                 <?php endforeach; ?>
                             </ul>
@@ -97,18 +115,12 @@
                         <div class="meta-grid">
                             <div class="form-row">
                                 <label for="title">Title</label>
-                                <input id="title" name="title" type="text" maxlength="160" required value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>">
+                                <input id="title" name="title" type="text" maxlength="160" required value="<?= htmlspecialchars($viewTitle, ENT_QUOTES, 'UTF-8') ?>">
                             </div>
 
                             <div class="form-row">
-                                <label for="user_id">Post as</label>
-                                <select id="user_id" name="user_id" required>
-                                    <?php foreach ($users as $user): ?>
-                                        <option value="<?= (int) $user['id'] ?>" <?= (int) $user['id'] === (int) $selectedUserId ? 'selected' : '' ?>>
-                                            <?= htmlspecialchars($user['username'], ENT_QUOTES, 'UTF-8') ?>
-                                        </option>
-                                    <?php endforeach; ?>
-                                </select>
+                                <label for="post_author">Post as</label>
+                                <input id="post_author" type="text" value="<?= htmlspecialchars((string) ($viewCurrentUser['username'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" readonly>
                             </div>
                         </div>
 
@@ -129,11 +141,11 @@
                             <p class="helper-text">Tip: paste or drag an image directly into the editor to embed it inline. Code blocks automatically leave a blank line underneath so you can keep typing below them.</p>
                         </div>
 
-                        <input id="bodyHtml" name="body_html" type="hidden" value="<?= htmlspecialchars($bodyHtml, ENT_QUOTES, 'UTF-8') ?>">
+                        <input id="bodyHtml" name="body_html" type="hidden" value="<?= htmlspecialchars($viewBodyHtml, ENT_QUOTES, 'UTF-8') ?>">
 
                         <div class="form-row">
                             <label>
-                                <input name="is_published" type="checkbox" checked>
+                                <input name="is_published" type="checkbox" <?= $viewIsPublished === 1 ? 'checked' : '' ?>>
                                 Publish now
                             </label>
                         </div>

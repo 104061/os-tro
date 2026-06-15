@@ -1,3 +1,19 @@
+<?php
+/** @var string $csrfToken */
+/** @var array<int, string> $errors */
+/** @var string $notice */
+/** @var array<string, string> $form */
+/** @var array<string, mixed>|null $currentUser */
+/** @var bool $isVerificationMode */
+/** @var string $profileUrl */
+
+$errors = $errors ?? [];
+$notice = $notice ?? '';
+$form = $form ?? ['username' => '', 'email' => '', 'verification_code' => ''];
+$currentUser = $currentUser ?? null;
+$isVerificationMode = $isVerificationMode ?? false;
+$profileUrl = $profileUrl ?? 'forum_account_creation.php';
+?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -49,7 +65,7 @@
                     <button class="theme-option" onclick="setTheme('green')">🌳 Green</button>
                 </div>
             </div>
-            <div class="profile-pic" title="Profile Picture"></div>
+            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileUrl ?? 'forum_account_creation.php', ENT_QUOTES, 'UTF-8') ?>"></div>
         </div>
     </div>
 
@@ -67,23 +83,76 @@
         <div class="posts-panel">
             <div class="main-creation">
                 <div class="account-holder">
-                    <form action="<?php   ?>" method="post" class="account-credentials">
-                        <div class="user-display">
+                    <div class="account-card">
+                        <div class="account-card-header">
+                            <p class="account-eyebrow">Register</p>
+                            <h2>Create a forum account</h2>
+                            <p class="account-description">Create your account to post, upload media, and use the forum features.</p>
+                        </div>
 
-                        </div>
-                        <div class="user-name">
-                            work in progres!!!!!
-                        </div>
-                        <div class="user-mail">
+                        <form action="" method="post" class="account-credentials">
+                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? '', ENT_QUOTES, 'UTF-8') ?>">
 
-                        </div>
-                        <div class="user-password">
+                            <?php if (!empty($notice)): ?>
+                                <div class="account-notice" role="status">
+                                    <?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?>
+                                </div>
+                            <?php endif; ?>
 
-                        </div>
-                        <div class="user-verification">
+                            <?php if (!empty($errors)): ?>
+                                <div class="account-error" role="alert">
+                                    <strong>Please fix the following:</strong>
+                                    <ul>
+                                        <?php foreach ($errors as $error): ?>
+                                            <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            <?php endif; ?>
 
-                        </div>
-                    </form>
+                            <div class="user-display form-row">
+                                <label for="username">Username</label>
+                                <input id="username" type="text" name="username" placeholder="Username" maxlength="32" <?= !empty($isVerificationMode) ? 'readonly' : 'required' ?> value="<?= htmlspecialchars($form['username'] ?? '', ENT_QUOTES, 'UTF-8') ?>" <?= $currentUser !== null ? 'disabled' : '' ?>>
+                            </div>
+
+                            <div class="user-mail form-row">
+                                <label for="email">Email address</label>
+                                <input id="email" type="email" name="email" placeholder="Email" maxlength="190" <?= !empty($isVerificationMode) ? 'readonly' : 'required' ?> value="<?= htmlspecialchars($form['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>" <?= $currentUser !== null ? 'disabled' : '' ?>>
+                            </div>
+
+                            <div class="user-password form-row">
+                                <label for="password">Password</label>
+                                <input id="password" type="password" name="password" placeholder="<?= !empty($isVerificationMode) ? 'Password already saved for verification' : 'Password' ?>" minlength="8" <?= empty($isVerificationMode) ? 'required' : '' ?> <?= $currentUser !== null ? 'disabled' : '' ?>>
+                            </div>
+
+                            <div class="user-password-verify form-row">
+                                <label for="confirm_password">Confirm password</label>
+                                <input id="confirm_password" type="password" name="confirm_password" placeholder="<?= !empty($isVerificationMode) ? 'Confirmation not needed again unless you change the password' : 'Confirm Password' ?>" minlength="8" <?= empty($isVerificationMode) ? 'required' : '' ?> <?= $currentUser !== null ? 'disabled' : '' ?>>
+                            </div>
+
+                            <div class="mail-verify form-row">
+                                <label for="verification_code">Verification code</label>
+                                <input id="verification_code" type="text" name="verification_code" placeholder="Enter the 6-digit code after it arrives by email" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" value="<?= htmlspecialchars($form['verification_code'] ?? '', ENT_QUOTES, 'UTF-8') ?>" <?= $currentUser !== null ? 'disabled' : '' ?>>
+                                <p class="form-help"><?= !empty($isVerificationMode) ? 'Enter the 6-digit verification code from your email. You do not need to type your password again unless you want to change it.' : 'Leave this blank the first time you submit. We will email you a 6-digit verification code.' ?></p>
+                            </div>
+
+                            <div class="account-actions">
+                                <?php if ($currentUser !== null): ?>
+                                    <a class="account-link account-link--button" href="forum_post_create.php">Create a post</a>
+                                <?php else: ?>
+                                    <button type="submit" class="account-submit" <?= $currentUser !== null ? 'disabled' : '' ?>><?= !empty($form['verification_code']) ? 'Verify and create account' : 'Send verification code' ?></button>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="account-links">
+                                <?php if ($currentUser === null): ?>
+                                    <a class="account-link" href="forum_login.php">Already have an account? Sign in</a>
+                                <?php else: ?>
+                                    <a class="account-link" href="forum_logout.php">Sign out</a>
+                                <?php endif; ?>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
