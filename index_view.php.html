@@ -22,51 +22,161 @@
     <link rel="stylesheet" href="pages/css/ubuntu.css">
     <link rel="stylesheet" href="pages/css/jessley.css">
     <link href="https://fonts.cdnfonts.com/css/public-pixel" rel="stylesheet">
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap)" rel="stylesheet" />
+
 
 </head>
 
 <body>
+<svg class="crt-filters" aria-hidden="true" focusable="false">
+    <defs>
+        <!-- Barrel / pincushion curvature -->
+        <filter id="barrel">
+            <feImage
+                    result="map"
+                    xlink:href="data:image/svg+xml;utf8,
+          %3Csvg xmlns='[w3.org](http://www.w3.org/2000/svg)' width='100' height='100'%3E
+          %3CradialGradient id='g' cx='50%25' cy='50%25' r='65%25'%3E
+          %3Cstop offset='0%25' stop-color='%23808080'/%3E
+          %3Cstop offset='100%25' stop-color='%23000000'/%3E
+          %3C/radialGradient%3E
+          %3Crect width='100' height='100' fill='url(%23g)'/%3E%3C/svg%3E"/>
+            <feDisplacementMap
+                    in="SourceGraphic" in2="map"
+                    scale="14"
+                    xChannelSelector="R" yChannelSelector="R"/>
+        </filter>
+        <!-- Chromatic aberration: split R/B channels a hair apart -->
+        <filter id="aberration" x="-5%" y="-5%" width="110%" height="110%">
+            <feOffset in="SourceGraphic" dx="0.7" dy="0" result="r"/>
+            <feOffset in="SourceGraphic" dx="-0.7" dy="0" result="b"/>
+            <feComponentTransfer in="r" result="rr">
+                <feFuncR type="identity"/><feFuncG type="discrete" tableValues="0"/><feFuncB type="discrete" tableValues="0"/>
+            </feComponentTransfer>
+            <feComponentTransfer in="b" result="bb">
+                <feFuncR type="discrete" tableValues="0"/><feFuncG type="discrete" tableValues="0"/><feFuncB type="identity"/>
+            </feComponentTransfer>
+            <feBlend in="rr" in2="bb" mode="screen" result="rb"/>
+            <feBlend in="SourceGraphic" in2="rb" mode="screen"/>
+        </filter>
+        <!-- Subtle wobble distortion driven by animated turbulence -->
+        <filter id="crt-distort">
+            <feTurbulence type="fractalNoise" baseFrequency="0 0.0009"
+                          numOctaves="1" seed="3" result="noise">
+                <animate attributeName="baseFrequency"
+                         dur="9s" values="0 0.0008;0 0.0011;0 0.0008"
+                         repeatCount="indefinite"/>
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="noise"
+                               scale="2" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </defs>
+</svg>
 
     <section class="adam">
 
-        <section BootMenu>
-    <div class="bootMenuContainer">
-        <h1 class="BootText">
-
-
-            We are going to take you on <br>
-            an interactive experinece <br>
-            try vriew test. <br>
-            test succesfull <br>
-            test memmory output shortage. <br>
-            test sucesfull. <br>
-            error. card reciever function incompatible <br>
-            <br>
-            <br>
-            <br>
-            booting from sata 1 . . . <br>
-            <br><br><br><br><br><br><br><br><br><br>
-
-
-
-
-
-            <div class="Boot_loading-bar">
-                <div class="Boot_loading-fill"></div>
-            </div>
-
-
-
-
-
-
-
-        </h1>
-
-    </div>
-
+        <section bootMenu id="bootMenu">
+            <!--
+            SVG filters live once in the DOM and are referenced by CSS `filter`.
+            - #barrel : displacement map = subtle barrel distortion (screen curvature)
+            - #aberration : offsets R/B channels for chromatic fringing
+          -->
+            <svg class="crt-filters" aria-hidden="true">
+                <defs>
+                    <!-- BARREL DISTORTION: a radial gradient drives a displacement map.
+                         Increase `scale` for more bulge. -->
+                    <filter id="barrel">
+                        <feImage
+                                href="data:image/svg+xml,%3Csvg xmlns='[w3.org](http://www.w3.org/2000/svg)' width='100' height='100'%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23ffffff'/%3E%3C/radialGradient%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3C/svg%3E"
+                                result="map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" />
+                        <feDisplacementMap in="SourceGraphic" in2="map" scale="14"
+                                           xChannelSelector="R" yChannelSelector="G" />
+                    </filter>
+                    <!-- CHROMATIC ABERRATION: split RGB, nudge R left and B right, recombine.
+                         Tune the dx values for stronger fringing. -->
+                    <filter id="aberration" x="-5%" y="-5%" width="110%" height="110%">
+                        <feColorMatrix type="matrix" result="red"
+                                       values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" in="SourceGraphic" />
+                        <feOffset in="red" dx="-1.2" dy="0" result="redS" />
+                        <feColorMatrix type="matrix" result="blue"
+                                       values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" in="SourceGraphic" />
+                        <feOffset in="blue" dx="1.2" dy="0" result="blueS" />
+                        <feColorMatrix type="matrix" result="green"
+                                       values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" in="SourceGraphic" />
+                        <feBlend in="redS" in2="green" mode="screen" result="rg" />
+                        <feBlend in="rg" in2="blueS" mode="screen" />
+                    </filter>
+                </defs>
+            </svg>
+            <!--
+              .crt-screen : the curved tube content (barrel filter applied here)
+              .crt-overlay : scanlines + flicker + vignette + noise (sits above content)
+            -->
+            <div class="crt-power" id="crtPower">
+                <div class="crt-screen">
+                    <div class="crt-content">
+                        <!-- ===================== BOOT MENU ===================== -->
+                        <section bootMenu class="screen boot-screen" id="bootScreen">
+          <pre class="banner">
+ ██████╗ ███████╗   ██╗  ██╗██╗███████╗████████╗ ██████╗ ██████╗ ██╗   ██╗
+██╔═══██╗██╔════╝   ██║  ██║██║██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗╚██╗ ██╔╝
+██║   ██║███████╗   ███████║██║███████╗   ██║   ██║   ██║██████╔╝ ╚████╔╝
+██║   ██║╚════██║   ██╔══██║██║╚════██║   ██║   ██║   ██║██╔══██╗  ╚██╔╝
+╚██████╔╝███████║   ██║  ██║██║███████║   ██║   ╚██████╔╝██║  ██║   ██║
+ ╚═════╝ ╚══════╝   ╚═╝  ╚═╝╚═╝╚══════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝
+          </pre>
+                            <div class="post-block">
+                                <p class="line">PHOENIX BIOS v4.51 — OS HISTORY TERMINAL</p>
+                                <p class="line">Copyright (C) 1985-1998. All rights reserved.</p>
+                                <hr />
+                                <table class="post-table">
+                                    <tr><td>CPU</td><td>Intel 80486DX2 @ 66 MHz</td><td class="ok">[ OK ]</td></tr>
+                                    <tr><td>Memory Test</td><td>16384 KB</td><td class="ok">[ OK ]</td></tr>
+                                    <tr><td>Storage</td><td>Conner CFA540A — 540 MB IDE</td><td class="ok">[ OK ]</td></tr>
+                                    <tr><td>Display</td><td>Trident TVGA9000 1 MB VGA</td><td class="ok">[ OK ]</td></tr>
+                                    <tr><td>Floppy</td><td>3.5" 1.44 MB (A:)</td><td class="ok">[ OK ]</td></tr>
+                                </table>
+                                <hr />
+                                <p class="line">Detecting boot devices... done.</p>
+                            </div>
+                            <nav class="menu" id="bootMenuNav" role="menu" aria-label="Boot options">
+                                <button class="menu-item" data-action="boot" role="menuitem">
+                                    &gt; Continue Booting
+                                </button>
+                                <button class="menu-item" data-action="forum" role="menuitem">
+                                    &gt; Go to Forum
+                                </button>
+                            </nav>
+                            <p class="hint">Use ↑ ↓ to select · ENTER to confirm</p>
+                        </section>
+                        <!-- =================== BOOT SEQUENCE =================== -->
+                        <section class="screen boot-sequence" id="bootSequence" hidden>
+                            <div class="seq-log" id="seqLog"></div>
+                            <div class="progress">
+                                <span class="progress-label" id="progressLabel">LOADING</span>
+                                <span class="progress-bar"><span id="progressFill"></span></span>
+                            </div>
+                        </section>
+                        <!-- ===================== UNIX SCREEN ===================== -->
+                        <section unixMenu class="screen unix-screen" id="unixScreen" style="display:none;">
+                            <pre class="line">UNIX System V Release — OS History Terminal</pre>
+                            <pre class="line">login: <span class="user">guest</span> (auto)</pre>
+                            <pre class="line">Last login: Mon Jun 15 on tty1</pre>
+                            <pre class="line">&nbsp;</pre>
+                            <pre class="line">Type <span class="user">/help</span> for available commands.</pre>
+                            <pre class="prompt">user@unix:~$ <span class="cursor">█</span></pre>
+                        </section>
+                    </div>
+                </div>
+                <!-- OVERLAY LAYERS: scanlines, flicker, vignette, grain. Pointer-events off. -->
+                <div class="crt-overlay scanlines"  aria-hidden="true"></div>
+                <div class="crt-overlay flicker"    aria-hidden="true"></div>
+                <div class="crt-overlay vignette"   aria-hidden="true"></div>
+                <div class="crt-overlay grain"      aria-hidden="true"></div>
         </section>
-        <section unixMenu>
+        <section unixMenu id="unixMenu">
 
 
     <div class="UnixMenuContainer">
