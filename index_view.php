@@ -299,10 +299,11 @@ Microsoft(R) MS-DOS(R)  Version 6.22
 
                 <!-- ── Mint Desktop App Icons (top-left) ── -->
                 <div class="mint-desktop-icons">
-                    <div class="os-desktop-icon upgrade-btn" data-os="mint">
+                    <div class="os-desktop-icon upgrade-btn tristan-upgrade-icon" data-os="mint">
                         <div class="os-desktop-icon-glyph">🔄</div>
                         <span class="os-desktop-icon-label">Update Manager</span>
                     </div>
+
                 </div>
 
                 <!-- ── Gedit Window 1 ── -->
@@ -473,7 +474,7 @@ on top of GNOME technologies.
 
                 <!-- ── KDE Desktop App Icons (top-left) ── -->
                 <div class="kde-desktop-icons">
-                    <div class="os-desktop-icon upgrade-btn" data-os="debian">
+                    <div class="os-desktop-icon upgrade-btn tristan-upgrade-icon" data-os="debian">
                         <div class="os-desktop-icon-glyph">🔧</div>
                         <span class="os-desktop-icon-label">Software Updater</span>
                     </div>
@@ -617,10 +618,11 @@ user@debian:~$ _</div>
 
                 <!-- ── XFCE Desktop App Icons (top-left) ── -->
                 <div class="xfce-desktop-icons">
-                    <div class="os-desktop-icon upgrade-btn" data-os="andere">
+                    <div class="os-desktop-icon upgrade-btn tristan-upgrade-icon" data-os="andere">
                         <div class="os-desktop-icon-glyph">📦</div>
                         <span class="os-desktop-icon-label">Update Manager</span>
                     </div>
+
                 </div>
 
                 <!-- ── Mousepad Text Editor ── -->
@@ -772,10 +774,11 @@ user@legacy:~$ _</div>
                         <div class="win95-icon-glyph">🗑️</div>
                         <span class="win95-icon-label">Recycle Bin</span>
                     </div>
-                    <div class="win95-icon upgrade-btn" data-os="windows95">
+                    <div class="win95-icon upgrade-btn tristan-upgrade-icon" data-os="windows95">
                         <div class="win95-icon-glyph">⊞</div>
                         <span class="win95-icon-label">Windows Update</span>
                     </div>
+
                 </div>
 
                 <!-- ── Notepad Window 1 ── -->
@@ -1228,7 +1231,7 @@ Drives:
             <div class="bsod-progress"><span id="bsod-percent">0</span>% complete</div>
             <div class="bsod-footer">
                 <p>For more information about this issue and possible fixes, visit</p>
-                <a class="bsod-url" id="bsod-forum-url" href="pages/forum/forum_homepage.php">pages/forumn/forum_homepage.php</a>
+                <a class="bsod-url" id="bsod-forum-url" href="pages/forum/forum_homepage.php">#forum</a>
                 <p class="bsod-stop-code">Stop code: &nbsp;<strong>CRITICAL_PROCESS_DIED</strong></p>
             </div>
         </div>

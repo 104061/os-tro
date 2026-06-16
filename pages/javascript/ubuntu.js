@@ -56,29 +56,47 @@ function handleUbuntuClick(e) {
     if (e.target.closest('#ubuntu-updater-close') || e.target.closest('#ubuntu-updater-later')) {
         dismissUbuntuPrompt();
         scheduleUbuntuPrompt(20000);
+        return;
     }
-    
+
     if (e.target.closest('#ubuntu-updater-install')) {
         dismissUbuntuPrompt();
-        // Transition from natan section to jessley section (Windows 7)
+
         const natanSection = document.getElementById('natan-section');
-        if (natanSection) natanSection.classList.remove('active');
+        if (natanSection) {
+            natanSection.classList.remove('active');
+            natanSection.style.display = 'none';
+        }
+
         const jessleySection = document.getElementById('jessley-section');
-        if (jessleySection) jessleySection.style.display = 'block';
+        if (jessleySection) {
+            jessleySection.style.display = 'block';
+        }
+
+        const windows7 = document.getElementById('windows-7');
+        if (windows7) {
+            windows7.style.display = 'block';
+        }
+
+        return;
     }
-    
-    // Bring Ubuntu windows to front
+
     const ubuntuWin = e.target.closest('.ubuntu-window, .ubuntu-updater-dialog');
     if (ubuntuWin) {
-        document.querySelectorAll('.ubuntu-window, .ubuntu-updater-dialog').forEach(w => { 
-            if (w.classList.contains('ubuntu-updater-dialog')) w.style.zIndex = 1000;
-            else w.style.zIndex = 10; 
+        document.querySelectorAll('.ubuntu-window, .ubuntu-updater-dialog').forEach(w => {
+            if (w.classList.contains('ubuntu-updater-dialog')) {
+                w.style.zIndex = 1000;
+            } else {
+                w.style.zIndex = 10;
+            }
         });
+
         if (!ubuntuWin.classList.contains('ubuntu-updater-dialog')) {
             ubuntuWin.style.zIndex = 20;
         }
     }
 }
+
 
 function updateUbuntuClock() {
     const now = new Date();
