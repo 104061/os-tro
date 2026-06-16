@@ -2,13 +2,12 @@
 /** @var array<int, string> $errors */
 /** @var string $title */
 /** @var string $bodyHtml */
-/** @var int $isPublished */
 /** @var array<string, mixed> $currentUser */
+/** @var string $headerAvatarUrl */
 
 $viewErrors = isset($errors) && is_array($errors) ? $errors : [];
 $viewTitle = isset($title) ? (string) $title : '';
 $viewBodyHtml = isset($bodyHtml) ? (string) $bodyHtml : '';
-$viewIsPublished = isset($isPublished) ? (int) $isPublished : 1;
 $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser : ['username' => ''];
 ?>
 <!doctype html>
@@ -20,7 +19,6 @@ $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser 
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Os-Tro Archive – Create Post</title>
     <link rel="stylesheet" href="../css/forum/forum.css">
-    <link rel="stylesheet" href="../css/forum/forum_post_create.css">
     <!--    do not touch this script at all i will be adding php if statements to it-->
     <!--    to check if they have a existing account or not to go to the correct page -->
     <!--    added this to make sure your ai does not touch my script at all, also do not touch -->
@@ -84,7 +82,7 @@ $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser 
                     </button>
                 </div>
             </div>
-            <div class="profile-pic" title="Profile Picture" data-profile-url="forum_profile.php"></div>
+            <div class="profile-pic" title="Profile Picture" data-profile-url="forum_profile.php" data-avatar-url="<?= htmlspecialchars($headerAvatarUrl ?? '../../media/images/Form/defaltProfile.png', ENT_QUOTES, 'UTF-8') ?>"></div>
         </div>
     </div>
 
@@ -161,12 +159,6 @@ $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser 
 
                         <input id="bodyHtml" name="body_html" type="hidden" value="<?= htmlspecialchars($viewBodyHtml, ENT_QUOTES, 'UTF-8') ?>">
 
-                        <div class="form-row">
-                            <label>
-                                <input name="is_published" type="checkbox" <?= $viewIsPublished === 1 ? 'checked' : '' ?>>
-                                Publish now
-                            </label>
-                        </div>
 
                         <div class="action-row">
                             <button class="submit-button" type="submit">Create post</button>

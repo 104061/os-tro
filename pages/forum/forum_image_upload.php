@@ -1,12 +1,24 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/../../lib/db.php';
+require_once __DIR__ . '/../../lib/ForumAuth.php';
+require_once __DIR__ . '/../../lib/ForumMediaPaths.php';
+
 header('Content-Type: application/json');
 
 // Only accept POST requests
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['error' => 'Method not allowed']);
+    exit;
+}
+
+$pdo = DB::getConnection();
+ForumAuth::startSession();
+if (ForumAuth::currentUser($pdo) === null) {
+    http_response_code(401);
+    echo json_encode(['error' => 'You must be logged in to upload images.']);
     exit;
 }
 
@@ -18,7 +30,8 @@ if (!isset($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
 }
 
 $file = $_FILES['image'];
-$mimeType = $file['type'];
+$fileInfo = new finfo(FILEINFO_MIME_TYPE);
+$mimeType = (string) $fileInfo->file($file['tmp_name']);
 
 // Validate file is an image
 $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
@@ -37,10 +50,8 @@ if ($file['size'] > $maxSize) {
 }
 
 // Create upload directory path
-$uploadDir = __DIR__ . '/../../media/uploads/forum_posts';
-if (!is_dir($uploadDir)) {
-    mkdir($uploadDir, 0755, true);
-}
+ForumMediaPaths::ensureDirectories();
+$uploadDir = ForumMediaPaths::absoluteDir(ForumMediaPaths::TYPE_POST);
 
 // Generate unique filename to avoid conflicts
 $ext = pathinfo($file['name'], PATHINFO_EXTENSION);
@@ -55,9 +66,11 @@ if (!move_uploaded_file($file['tmp_name'], $filePath)) {
 }
 
 // Return relative path for web access
-$webPath = '/media/uploads/forum_posts/' . $uniqueName;
+$storedPath = ForumMediaPaths::storedPath(ForumMediaPaths::TYPE_POST, $uniqueName);
+$webPath = ForumMediaPaths::forumPagePathFromStored($storedPath);
 echo json_encode([
     'success' => true,
+    'stored_path' => $storedPath,
     'path' => $webPath,
     'filename' => $uniqueName,
 ]);

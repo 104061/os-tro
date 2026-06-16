@@ -6,6 +6,7 @@
 /** @var array<string, mixed>|null $currentUser */
 /** @var bool $isVerificationMode */
 /** @var string $profileUrl */
+/** @var string $headerAvatarUrl */
 
 $errors = $errors ?? [];
 $notice = $notice ?? '';
@@ -23,7 +24,6 @@ $profileUrl = $profileUrl ?? 'forum_account_creation.php';
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Os-Tro Archive – Forum</title>
     <link rel="stylesheet" href="../css/forum/forum.css">
-    <link rel="stylesheet" href="../css/forum/forum_account_creation.css">
     <script src="../javascript/forum_account_creation.js" defer></script>
 </head>
 <body data-theme="blue">
@@ -65,7 +65,7 @@ $profileUrl = $profileUrl ?? 'forum_account_creation.php';
                     <button class="theme-option" onclick="setTheme('green')">🌳 Green</button>
                 </div>
             </div>
-            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileUrl ?? 'forum_account_creation.php', ENT_QUOTES, 'UTF-8') ?>"></div>
+            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileUrl ?? 'forum_account_creation.php', ENT_QUOTES, 'UTF-8') ?>" data-avatar-url="<?= htmlspecialchars($headerAvatarUrl ?? '../../media/images/Form/defaltProfile.png', ENT_QUOTES, 'UTF-8') ?>"></div>
         </div>
     </div>
 

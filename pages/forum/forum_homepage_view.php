@@ -1,6 +1,7 @@
 <?php
 /** @var array<int, array<string, mixed>> $announcements */
 /** @var string $profileUrl */
+/** @var string $headerAvatarUrl */
 
 $announcements = $announcements ?? [];
 $profileUrl = $profileUrl ?? 'forum_account_creation.php';
@@ -78,7 +79,7 @@ $profileUrl = $profileUrl ?? 'forum_account_creation.php';
                     </button>
                 </div>
             </div>
-            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileUrl ?? 'forum_account_creation.php', ENT_QUOTES, 'UTF-8') ?>"></div>
+            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileUrl ?? 'forum_account_creation.php', ENT_QUOTES, 'UTF-8') ?>" data-avatar-url="<?= htmlspecialchars($headerAvatarUrl ?? '../../media/images/Form/defaltProfile.png', ENT_QUOTES, 'UTF-8') ?>"></div>
         </div>
     </div>
 

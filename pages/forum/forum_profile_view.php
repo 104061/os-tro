@@ -2,6 +2,10 @@
 /** @var array<string, mixed> $currentUser */
 /** @var string $profileUrl */
 /** @var string $notice */
+/** @var array<int, string> $errors */
+/** @var string $csrfToken */
+/** @var string $avatarUrl */
+/** @var string $headerAvatarUrl */
 ?>
 <!doctype html>
 <html lang="en">
@@ -12,7 +16,6 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Os-Tro Archive – Profile</title>
     <link rel="stylesheet" href="../css/forum/forum.css">
-    <link rel="stylesheet" href="../css/forum/forum_account_creation.css">
     <script src="../javascript/forum_account_creation.js" defer></script>
 </head>
 <body data-theme="blue">
@@ -72,7 +75,7 @@
                     </button>
                 </div>
             </div>
-            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileUrl, ENT_QUOTES, 'UTF-8') ?>"></div>
+            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileUrl, ENT_QUOTES, 'UTF-8') ?>" data-avatar-url="<?= htmlspecialchars($headerAvatarUrl ?? '../../media/images/Form/defaltProfile.png', ENT_QUOTES, 'UTF-8') ?>"></div>
         </div>
     </div>
 
@@ -101,6 +104,40 @@
                             <div class="account-notice" role="status">
                                 <?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?>
                             </div>
+
+                            <?php if (!empty($errors)): ?>
+                                <div class="error-box" style="margin-bottom: 12px;">
+                                    <ul>
+                                        <?php foreach ($errors as $error): ?>
+                                            <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+                            <?php endif; ?>
+
+                            <div class="form-row" style="text-align:center;">
+                                <label>Current profile picture</label>
+                                <img
+                                    src="<?= htmlspecialchars($avatarUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                    alt="Profile picture"
+                                    style="width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid rgba(0,0,0,0.15);display:block;margin:8px auto 0;"
+                                >
+                            </div>
+
+                            <form method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                <input type="hidden" name="upload_avatar" value="1">
+
+                                <div class="form-row">
+                                    <label for="avatar">Upload new profile picture</label>
+                                    <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required>
+                                    <small class="helper-text">Allowed: JPG, PNG, GIF, WEBP. Max 5MB.</small>
+                                </div>
+
+                                <div class="action-row" style="margin-top: 10px;">
+                                    <button class="submit-button" type="submit">Save profile picture</button>
+                                </div>
+                            </form>
 
                             <div class="form-row">
                                 <label for="profile_username">Username</label>

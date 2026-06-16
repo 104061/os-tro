@@ -129,13 +129,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: formData,
             });
 
+            const data = await response.json().catch(() => ({ error: 'Invalid upload response.' }));
+
             if (!response.ok) {
-                const errorData = await response.json();
-                alert(`Upload failed: ${errorData.error || 'Unknown error'}`);
+                alert(`Upload failed: ${data.error || 'Unknown error'}`);
                 return;
             }
 
-            const data = await response.json();
             if (data.success) {
                 insertHtml(`<img src="${data.path}" alt="uploaded image">`);
             } else {

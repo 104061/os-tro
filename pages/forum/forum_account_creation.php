@@ -3,12 +3,14 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../lib/db.php';
 require_once __DIR__ . '/../../lib/ForumAuth.php';
+require_once __DIR__ . '/../../lib/ForumMediaPaths.php';
 
 $pdo = DB::getConnection();
 ForumAuth::startSession();
 $currentUser = ForumAuth::currentUser($pdo);
 $csrfToken = getOrCreateCsrfToken();
 $profileUrl = $currentUser !== null ? 'forum_profile.php' : 'forum_account_creation.php';
+$headerAvatarUrl = ForumMediaPaths::forumHeaderAvatarUrl($currentUser);
 
 $errors = [];
 $notice = '';
