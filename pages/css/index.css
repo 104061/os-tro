@@ -635,100 +635,241 @@ html, body {
 @import url('https://fonts.cdnfonts.com/css/public-pixel');
 
 
-.macOS_V1_Container{
+/* ===== mac os — System 1 (1984) recreation ===== */
 
+[macOS_V1] { display: none; }   /* keep hidden exactly as before */
 
-    background-repeat: no-repeat;
+#macOS_V1 {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    font-family: 'Chicago', 'Geneva', 'VT323', 'Courier New', monospace;
+    overflow: hidden;
+}
 
+/* CRT shell */
+.mac1-crt {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #1a1a1a 0%, #000 100%);
+    overflow: hidden;
+}
+.mac1-screen {
+    position: absolute;
+    inset: 0;
+    filter: url(#mac1-barrel);
+    transform: scale(1.01);
+    overflow: hidden;
+}
+.mac1-content {
+    position: absolute;
+    inset: 0;
+    background: #bdbdbd;                 /* classic 50% gray desktop */
+    background-image:
+            repeating-conic-gradient(#b0b0b0 0 25%, #c4c4c4 0 50%);
+    background-size: 4px 4px;            /* dithered desktop pattern */
     image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    background-size: cover;
-    position: absolute;
-    top: 0%;
-
-    left: 0%;
-    width: 100%;
-    height: 100%;
-    background-color: #8a8a8a;
-    border: black 3px solid;
-
+    color: #000;
+    overflow: hidden;
 }
 
-.macOS_V1_rightSide{
-    position: absolute;
-    background-color: rgba(255, 0, 0, 0);
-    left: 100%;
-    top: 5%;
-    transform : translateX(-100%);
+/* CRT overlays */
+.mac1-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+.mac1-scanlines {
+    background: repeating-linear-gradient(
+            to bottom,
+            rgba(0,0,0,0) 0,
+            rgba(0,0,0,0) 2px,
+            rgba(0,0,0,0.10) 3px,
+            rgba(0,0,0,0.10) 4px
+    );
+    mix-blend-mode: multiply;
+    animation: mac1Roll 8s linear infinite;
 }
-.macOS_V1_AppsContainer{
-    display:grid;
-    justify-items: center;
-    gap: 1px;
+@keyframes mac1Roll { 0% { background-position-y: 0; } 100% { background-position-y: 4px; } }
+.mac1-vignette {
+    background: radial-gradient(ellipse at center,
+    rgba(0,0,0,0) 60%, rgba(0,0,0,0.45) 100%);
+    border-radius: 14px;
+    box-shadow: inset 0 0 6vw rgba(0,0,0,0.7);
 }
-.macOS_V1_NotePadTitle{
-
-    width: 100%;
-    height: 100%;
-    text-align: center;
-    font-family: 'Public Pixel', sans-serif;
+@media (prefers-reduced-motion: reduce) {
+    .mac1-scanlines { animation: none; }
 }
 
-.macOS_V1_NotePadUpper {
-    position: absolute;
-    top: -1%;
-    left: -1%;
-
-    width: 400px;
-    height: 50px;
-
-    background: white;
-    border: 4px solid black;
-    cursor: grab;
-
-    /* Center the title */
+/* Menu bar */
+.mac1-menubar {
+    position: relative;
+    z-index: 20;
+    height: 22px;
+    background: #fff;
+    border-bottom: 1px solid #000;
     display: flex;
-    align-items: center;   /* Vertical centering */
-    justify-content: center; /* Horizontal centering */
-    font-weight: bold;     /* Optional: make the title stand out */
+    align-items: center;
+    gap: 18px;
+    padding: 0 12px;
+    font-size: 13px;
+    user-select: none;
 }
-.macOS_V1_NotePad {
+.mac1-apple { width: 14px; height: 14px; display: inline-block; }
+.mac1-apple::before { content: ""; }
+.mac1-menu-item { cursor: default; }
+.mac1-menu-item:hover,
+.mac1-apple:hover { background: #000; color: #fff; padding: 0 4px; }
+.mac1-clock { margin-left: auto; font-size: 12px; }
+
+/* Desktop */
+.mac1-desktop {
     position: absolute;
-    left: 100px;
-    top: 100px;
-
-    width: 400px;
-    height: 500px;
-
-    background: white;
-    border: 4px solid black;
-    cursor: grab;
+    top: 22px; left: 0; right: 0; bottom: 0;
+    overflow: hidden;
 }
 
-.macOS_V1_Header{
+/* Disk / app icons */
+.mac1-disk-icons {
     position: absolute;
-    top: 0%;
-    left: 0%;
-    width: 100%;
-    height: 3%;
-    background-color: rgb(255, 255, 255);
-    display:flex;
-    align-items:center;
-    padding-left: 1vw;
-    box-sizing:border-box;
-    gap: 2vw;
-    border: black 3px solid;
+    top: 12px; right: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    z-index: 5;
 }
-.macOS_V1_AppleLogo{
+.mac1-icon {
+    width: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+}
+.mac1-icon-glyph {
+    width: 34px; height: 32px;
+    background: #fff;
+    border: 1.5px solid #000;
+    margin-bottom: 3px;
+    position: relative;
+    image-rendering: pixelated;
+}
+.mac1-glyph-disk::after  { content:"▭"; }
+.mac1-glyph-note::before { content:""; position:absolute; inset:5px; border-top:2px solid #000;
+    box-shadow:0 6px 0 -1px #000, 0 12px 0 -1px #000, 0 18px 0 -1px #000; }
+.mac1-glyph-paint::before{ content:"✎"; font-size:20px; position:absolute; inset:2px;
+    display:flex; align-items:center; justify-content:center; }
+.mac1-glyph-upgrade::before{ content:"⤓"; font-size:22px; position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center; }
+.mac1-glyph-trash {
+    width: 26px; height: 30px;
+    border-radius: 0 0 6px 6px;
+}
+.mac1-icon-label {
+    font-size: 11px;
+    background: #fff;
+    padding: 0 3px;
+    line-height: 1.3;
+}
+.mac1-icon:focus .mac1-icon-label,
+.mac1-icon:active .mac1-icon-label {
+    background: #000; color: #fff;
+}
+.mac1-icon:focus .mac1-icon-glyph,
+.mac1-icon:active .mac1-icon-glyph {
+    filter: invert(1);
+}
 
+/* Windows */
+.mac1-window {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #000;
+    box-shadow: 1px 1px 0 #000;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    max-width: calc(100% - 24px);
+}
+.mac1-window.mac1-front { z-index: 30; }
 
-    height: 100%;
+/* Title bar with the iconic horizontal "racing stripes" */
+.mac1-titlebar {
+    height: 18px;
+    border-bottom: 1px solid #000;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px;
+    cursor: move;
+    user-select: none;
+    background:
+            repeating-linear-gradient(
+                    to bottom,
+                    #000 0, #000 1px,
+                    #fff 1px, #fff 2px
+            );
 }
-.macOS_V1_HeaderText{
-    font-family: 'Public Pixel', sans-serif;
-    font-size: 1vw;
-    color: black;
+.mac1-title-lines { flex: 1; height: 100%; }
+.mac1-title-text {
+    background: #fff;
+    padding: 0 8px;
+    font-size: 12px;
+    white-space: nowrap;
 }
+.mac1-close {
+    width: 11px; height: 11px;
+    background: #fff;
+    border: 1px solid #000;
+    box-shadow: inset 0 0 0 1px #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.mac1-close:hover { background: #000; }
+
+/* Notepad body */
+.mac1-note-body {
+    padding: 10px 14px;
+    background: #fff;
+    font-family: 'Geneva', 'VT323', monospace;
+    font-size: 13px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    max-height: 320px;
+}
+.mac1-note-body::-webkit-scrollbar { width: 14px; }
+.mac1-note-body::-webkit-scrollbar-thumb { background: #000; border: 3px solid #fff; }
+.mac1-h    { font-weight: bold; }
+.mac1-rule { color: #000; }
+
+/* MacPaint */
+.mac1-paint-area { display: flex; background: #fff; }
+.mac1-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    border-right: 1px solid #000;
+    background: #fff;
+}
+.mac1-tool {
+    width: 28px; height: 28px;
+    border: 1px solid #000;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mac1-tool.selected { background: #000; color: #fff; }
+.mac1-canvas {
+    background: #fff;
+    cursor: crosshair;
+    image-rendering: pixelated;
+    touch-action: none;
+}
+
 
 
 /* mint */

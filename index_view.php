@@ -228,66 +228,139 @@ Microsoft(R) MS-DOS(R)  Version 6.22
                 </div>
             </section>
         <section macOS_V1 id="macOS_V1">
+            <!-- CRT filter defs (same approach as the unix/boot screens) -->
+            <svg class="crt-filters" aria-hidden="true">
+                <defs>
+                    <filter id="mac1-barrel">
+                        <feImage
+                                href="data:image/svg+xml,%3Csvg xmlns='[w3.org](http://www.w3.org/2000/svg)' width='100' height='100'%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23ffffff'/%3E%3C/radialGradient%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3C/svg%3E"
+                                result="map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" />
+                        <feDisplacementMap in="SourceGraphic" in2="map" scale="8"
+                                           xChannelSelector="R" yChannelSelector="G" />
+                    </filter>
+                </defs>
+            </svg>
 
-      <div class="macOS_V1_Container">
+            <div class="mac1-crt">
+                <div class="mac1-screen">
+                    <div class="mac1-content">
 
+                        <!-- ===== Menu bar ===== -->
+                        <div class="mac1-menubar">
+                            <span class="mac1-apple"></span>
+                            <span class="mac1-menu-item">File</span>
+                            <span class="mac1-menu-item">Edit</span>
+                            <span class="mac1-menu-item">View</span>
+                            <span class="mac1-menu-item">Special</span>
+                            <span class="mac1-clock" id="mac1Clock"></span>
+                        </div>
 
+                        <!-- ===== Desktop ===== -->
+                        <div class="mac1-desktop" id="mac1Desktop">
 
+                            <!-- Disk / app icons (top-right, like real System 1) -->
+                            <div class="mac1-disk-icons">
+                                <div class="mac1-icon" data-open="about" tabindex="0">
+                                    <div class="mac1-icon-glyph mac1-glyph-disk"></div>
+                                    <span class="mac1-icon-label">Macintosh HD</span>
+                                </div>
+                                <div class="mac1-icon" data-open="notes" tabindex="0">
+                                    <div class="mac1-icon-glyph mac1-glyph-note"></div>
+                                    <span class="mac1-icon-label">About.txt</span>
+                                </div>
+                                <div class="mac1-icon" data-open="paint" tabindex="0">
+                                    <div class="mac1-icon-glyph mac1-glyph-paint"></div>
+                                    <span class="mac1-icon-label">MacPaint</span>
+                                </div>
 
-        <div class="macOS_V1_Header">
+                                <!-- Upgrade icon — keeps upgrade-btn hook for the existing system -->
+                                <div class="mac1-icon upgrade-btn mac1-upgrade" data-os="macos1" tabindex="0">
+                                    <div class="mac1-icon-glyph mac1-glyph-upgrade"></div>
+                                    <span class="mac1-icon-label">Upgrade…</span>
+                                </div>
 
-            <img class="macOS_V1_AppleLogo" src="media/images/macOS_V1/appleLogo.png" alt="">
-            <h1 class="macOS_V1_HeaderText">FILE</h1>
-            <h1 class="macOS_V1_HeaderText">EDIT</h1>
-            <h1 class="macOS_V1_HeaderText">VIEW</h1>
-            <h1 class="macOS_V1_HeaderText">LABEL</h1>
-            <h1 class="macOS_V1_HeaderText">SPECIAL</h1>
-        </div>
-          
-          <div><img src="" alt=""></div>
-        
-        <div class="macOS_V1_LowerHalf">
+                                <div class="mac1-icon mac1-trash" data-open="trash" tabindex="0">
+                                    <div class="mac1-icon-glyph mac1-glyph-trash"></div>
+                                    <span class="mac1-icon-label">Trash</span>
+                                </div>
+                            </div>
 
+                            <!-- ===== Notepad window (auto-open, draggable) ===== -->
+                            <div class="mac1-window" id="mac1NotesWin"
+                                 style="left:40px; top:60px; width:380px;">
+                                <div class="mac1-titlebar" data-drag="mac1NotesWin">
+                                    <span class="mac1-close" data-close="mac1NotesWin"></span>
+                                    <span class="mac1-title-lines"></span>
+                                    <span class="mac1-title-text">About This Macintosh</span>
+                                    <span class="mac1-title-lines"></span>
+                                </div>
+                                <div class="mac1-note-body">
+                                    <span class="mac1-h">Macintosh System Software 1.0</span>
+                                    <span class="mac1-rule">════════════════════════════════</span>
 
-            <div class="macOS_V1_rightSide">
-                <div class="macOS_V1_AppsContainer">
-                    <img class="macOS_V1_App" src="pages/media/images/mac-os_v1/calculator.09.25%E2%80%AFPM.png" alt=""> <h1>mac</h1>
-                    <img class="macOS_V1_App" src="pages/media/images/mac-os_v1/draw.08.56%E2%80%AFPM.png" alt=""> <h1>mac</h1>
-                    <img class="macOS_V1_App" src="pages/media/images/mac-os_v1/mac-HD.09.38%E2%80%AFPM.png" alt=""> <h1>mac</h1>
-                    <img class="macOS_V1_App" src="pages/media/images/mac-os_v1/puzzle.08.47%E2%80%AFPM.png" alt=""> <h1>mac</h1>
-                    <img class="macOS_V1_App" src="pages/media/images/mac-os_v1/simpleText.09.30%E2%80%AFPM.png" alt=""> <h1>mac</h1>
+                                    Released: January 24, 1984
+                                    Maker:    Apple Computer, Inc.
 
-                </div>
+                                    The first Macintosh shipped with a
+                                    graphical user interface, a mouse,
+                                    and the "desktop metaphor" — folders,
+                                    icons, windows, and a trash can.
 
+                                    <span class="mac1-h">Highlights</span>
+                                    • Bitmapped black & white display
+                                    (512 × 342, 1-bit)
+                                    • Mouse-driven point-and-click UI
+                                    • Pull-down menus & overlapping
+                                    windows
+                                    • MacPaint & MacWrite bundled
+                                    • 128 KB of RAM, 400 KB floppy
+
+                                    <span class="mac1-h">The Machine</span>
+                                    CPU   :  Motorola 68000 @ 7.83 MHz
+                                    RAM   :  128 KB
+                                    Disk  :  400 KB 3.5" floppy
+                                    Screen:  9" CRT, 512 × 342
+
+                                    Double-click MacPaint to draw.
+                                </div>
+                            </div>
+
+                            <!-- ===== MacPaint window (draggable) ===== -->
+                            <div class="mac1-window mac1-paint-win" id="mac1PaintWin"
+                                 style="left:300px; top:150px; width:360px;">
+                                <div class="mac1-titlebar" data-drag="mac1PaintWin">
+                                    <span class="mac1-close" data-close="mac1PaintWin"></span>
+                                    <span class="mac1-title-lines"></span>
+                                    <span class="mac1-title-text">untitled — MacPaint</span>
+                                    <span class="mac1-title-lines"></span>
+                                </div>
+                                <div class="mac1-paint-area">
+                                    <div class="mac1-tools">
+                                        <button class="mac1-tool selected" data-tool="pen"
+                                                title="Pencil">✎</button>
+                                        <button class="mac1-tool" data-tool="brush"
+                                                title="Brush">●</button>
+                                        <button class="mac1-tool" data-tool="erase"
+                                                title="Eraser">▢</button>
+                                        <button class="mac1-tool" data-clear
+                                                title="Clear">✕</button>
+                                    </div>
+                                    <canvas id="mac1Canvas" class="mac1-canvas"
+                                            width="300" height="220"></canvas>
+                                </div>
+                            </div>
+
+                        </div><!-- /desktop -->
+                    </div><!-- /content -->
+                </div><!-- /screen -->
+
+                <!-- CRT overlays (scanlines, vignette) -->
+                <div class="mac1-overlay mac1-scanlines" aria-hidden="true"></div>
+                <div class="mac1-overlay mac1-vignette" aria-hidden="true"></div>
             </div>
+        </section>
 
-
-
-            <div class="macOS_V1_NotePad">
-
-                    <div class="macOS_V1_NotePadUpper">
-                    <h1 class="macOS_V1_NotePadTitle">notebook</h1>
-
-                </div>
-
-
-
-            </div>
         </div>
-
-    </section>
-      
-
-       
-           
-
-
-
-
-
-
-       
-    </div>
     </section>
 
     <section class="tristan" id="tristan-section">

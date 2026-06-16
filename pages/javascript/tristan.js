@@ -1,12 +1,6 @@
 ﻿// ===== Tristan OS Upgrade System =====
 
 const osInfo = {
-    macos: {
-        name: 'macOS',
-        upgradeTitle: 'System Upgrade',
-        message: 'System upgrade detected! Ready to step into the Linux world?',
-        nextOS: 'mint'
-    },
     mint: {
         name: 'Linux Mint',
         upgradeTitle: 'Software Update Available',
@@ -33,7 +27,7 @@ const osInfo = {
     }
 };
 
-let currentOS = 'macos';
+let currentOS = 'mint';
 let _zIdx = 20;
 
 function nextZ() {
@@ -78,23 +72,6 @@ function initApp() {
         clearInterval(window.__tristanClockInterval);
     }
     window.__tristanClockInterval = setInterval(updateClocks, 1000);
-
-    setTimeout(() => {
-        const macView =
-            document.getElementById('view-macosx') ||
-            document.getElementById('macOs-latest');
-
-        if (!macView) return;
-
-        const styles = window.getComputedStyle(macView);
-        const isVisible =
-            styles.display !== 'none' &&
-            styles.visibility !== 'hidden';
-
-        if (isVisible) {
-            showMacV1Dialog(osInfo.macos);
-        }
-    }, 1200);
 }
 
 // -----------------------------------------------------------------------------
@@ -234,6 +211,7 @@ function handleDocumentClick(event) {
         }
         return;
     }
+
     if (
         !target.closest('.mint-taskbar, .debian-taskbar, .legacy-taskbar, .win95-taskbar') &&
         !target.closest('.os-notification') &&
@@ -357,17 +335,11 @@ function showNotification(osName) {
         return;
     }
 
-    if (osName === 'macos') {
-        showMacV1Dialog(info);
-        return;
-    }
-
     const container = document.getElementById('notification-container');
     if (!container && osName !== 'debian') {
         console.warn('Notification container not found.');
         return;
     }
-
 
     const notif = document.createElement('div');
 
@@ -397,81 +369,6 @@ function showNotification(osName) {
         clearTimeout(timer);
     });
 }
-
-// -----------------------------------------------------------------------------
-// Classic Mac OS V1 Dialog
-// -----------------------------------------------------------------------------
-function showMacV1Dialog(info) {
-    const existing = document.getElementById('mac-mint-update-popup');
-    if (existing) {
-        existing.remove();
-    }
-
-    const popup = document.createElement('div');
-    popup.id = 'mac-mint-update-popup';
-    popup.className = 'macosx-update-dialog visible';
-
-    popup.innerHTML = `
-        <div class="macosx-dialog-titlebar" id="mac-mint-popup-handle">
-            <div class="macosx-dialog-lights">
-                <div class="macosx-dialog-light red"></div>
-                <div class="macosx-dialog-light yellow"></div>
-                <div class="macosx-dialog-light green"></div>
-            </div>
-            <div class="macosx-dialog-title">Software Update</div>
-        </div>
-
-        <div class="macosx-dialog-body">
-            <div class="macosx-dialog-icon">🍃</div>
-            <div class="macosx-dialog-text">
-                <strong>Upgrade to Linux Mint</strong>
-                A new operating system upgrade is available.<br><br>
-                Your current Mac system can now be upgraded to <strong>Linux Mint</strong>.<br>
-                This will take you to the next OS in the timeline.
-            </div>
-        </div>
-
-        <div class="macosx-dialog-footer">
-            <button class="macosx-dialog-btn macosx-dialog-btn-later" id="mac-mint-later-btn">Later</button>
-            <button class="macosx-dialog-btn macosx-dialog-btn-install" id="mac-mint-upgrade-btn">Upgrade to Mint</button>
-        </div>
-    `;
-
-    document.body.appendChild(popup);
-
-    const handle = popup.querySelector('#mac-mint-popup-handle');
-    if (handle) {
-        makeDraggable(popup, handle);
-    }
-
-    const laterBtn = popup.querySelector('#mac-mint-later-btn');
-    const upgradeBtn = popup.querySelector('#mac-mint-upgrade-btn');
-
-    if (laterBtn) {
-        laterBtn.addEventListener('click', () => {
-            popup.remove();
-        });
-    }
-
-    if (upgradeBtn) {
-        upgradeBtn.addEventListener('click', () => {
-            popup.remove();
-            showTristanSectionAndScrollToTop();
-        });
-    }
-}
-
-function closeMacV1Dialog() {
-    const popup = document.getElementById('mac-mint-update-popup');
-    if (popup) {
-        popup.remove();
-    }
-}
-
-// Expose so external JS can trigger it
-window.showMacV1UpgradeDialog = function () {
-    showMacV1Dialog(osInfo.macos);
-};
 
 // -----------------------------------------------------------------------------
 // HTML Builders
@@ -563,11 +460,6 @@ function wireNotifButtons(notif, info, osName) {
         upgradeBtn.addEventListener('click', e => {
             e.stopPropagation();
             closeNotification(notif);
-
-            if (osName === 'macos') {
-                showTristanSectionAndScrollToTop();
-                return;
-            }
 
             const nextId = `view-${info.nextOS}`;
             activateView(nextId);
@@ -694,9 +586,9 @@ function closeWin95Dialog() {
 // -----------------------------------------------------------------------------
 window.closeWin = closeWin;
 window.minimizeWin = minimizeWin;
-window.closeMacV1Dialog = closeMacV1Dialog;
 window.closeWin95Dialog = closeWin95Dialog;
 window.showNotification = showNotification;
 window.toggleMenu = toggleMenu;
 window.closeAllMenus = closeAllMenus;
 window.showTristanSectionAndScrollToTop = showTristanSectionAndScrollToTop;
+window.initDraggableWindows = initDraggableWindows;
