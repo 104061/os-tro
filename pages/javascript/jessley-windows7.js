@@ -45,7 +45,7 @@ function initWindows() {
         win.innerHTML = `
                 <div class="title-bar" onmousedown="bringToFront('${id}')">
                     <div class="title-info">
-                        <img src="temp-indexpart-storage/media/windows7/notepad-icon.png" alt="Notepad Icon">
+                        <img src="../../media/images/jvd/windows7/notepad-icon.png" alt="Notepad Icon">
                         windows 7 - Notepad
                     </div>
                     <div class="window-controls">
@@ -78,7 +78,7 @@ function initWindows() {
         thumb.id = 'thumb-' + id;
         thumb.onclick = () => focusWindow(id);
         thumb.innerHTML = `
-                <img src="temp-indexpart-storage/media/windows7/notepad-icon.png" alt="Preview">
+                <img src="../../ads" alt="Preview">
                 <span>Untitled - No...</span>
             `;
         peekContainer.appendChild(thumb);

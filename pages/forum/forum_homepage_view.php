@@ -1,11 +1,9 @@
 <?php
-/** @var array<int, array<string, mixed>> $posts */
-/** @var string $notice */
+/** @var array<int, array<string, mixed>> $announcements */
 /** @var string $profileUrl */
 
-$postItems = isset($posts) && is_array($posts) ? $posts : [];
-$noticeText = isset($notice) ? (string) $notice : '';
-$profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_creation.php';
+$announcements = $announcements ?? [];
+$profileUrl = $profileUrl ?? 'forum_account_creation.php';
 ?>
 <!doctype html>
 <html lang="en">
@@ -14,12 +12,13 @@ $profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_crea
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Os-Tro Archive – Posts</title>
-    <link rel="stylesheet" href="../css/forumn_homepage.css">
-    <!--    do not touch this script at all i will be adding php if statements to it-->
-    <!--    to check if they have a existing account or not to go to the correct page -->
-    <!--    added this to make sure your ai does not touch my script at all, also do not touch -->
-    <!--    account creation at all, this includes the view or any css scripts to it-->
+    <title>Os-Tro Archive – Forum</title>
+    <link rel="stylesheet" href="../css/forum/forum.css">
+
+<!--    do not touch this script at all i will be adding php if statements to it-->
+<!--    to check if they have a existing account or not to go to the correct page -->
+<!--    added this to make sure your ai does not touch my script at all, also do not touch -->
+<!--    account creation at all, this includes the view or any css scripts to it-->
     <script src="../javascript/forum_account_creation.js" defer></script>
 </head>
 <body data-theme="blue">
@@ -56,19 +55,37 @@ $profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_crea
             <div class="theme-dropdown">
                 <button class="theme-btn" id="themeBtn" onclick="toggleThemeMenu(event)">🎨 Theme ▾</button>
                 <div class="theme-menu" id="themeMenu">
-                    <button class="theme-option" onclick="setTheme('blue')">🌿 Blue</button>
-                    <button class="theme-option" onclick="setTheme('ocean')">🌊 Ocean</button>
-                    <button class="theme-option" onclick="setTheme('green')">🌳 Green</button>
+                    <button class="theme-option" onclick="setTheme('aero')">
+                        🌿 Frutiger Aero
+                    </button>
+                    <button class="theme-option" onclick="setTheme('eco')">
+                        🌳 Frutiger Eco
+                    </button>
+                    <button class="theme-option" onclick="setTheme('aqua')">
+                        🌊 Frutiger Aqua
+                    </button>
+                    <button class="theme-option" onclick="setTheme('miku')">
+                        🎶 Hatsune Miku
+                    </button>
+                    <button class="theme-option" onclick="setTheme('teto')">
+                        🥖 Kasane Teto
+                    </button>
+                    <button class="theme-option" onclick="setTheme('neru')">
+                        🤳 Akita Neru
+                    </button>
+                    <button class="theme-option" onclick="setTheme('ussr')">
+                        ☭ Communism
+                    </button>
                 </div>
             </div>
-            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileTarget, ENT_QUOTES, 'UTF-8') ?>"></div>
+            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileUrl ?? 'forum_account_creation.php', ENT_QUOTES, 'UTF-8') ?>"></div>
         </div>
     </div>
 
     <div class="window-body">
         <nav class="sidebar-nav">
-            <a class="nav-btn " href="forum_homepage.php">🏠 Home</a>
-            <a class="nav-btn active" href="forum_posts.php">📋 Posts</a>
+            <a class="nav-btn active" href="forum_homepage.php">🏠 Home</a>
+            <a class="nav-btn" href="forum_posts.php">📋 Posts</a>
             <a class="nav-btn" href="forum_post_create.php">✍️ Create Post</a>
             <button class="nav-btn">🔍 Browse</button>
             <button class="nav-btn">👥 Members</button>
@@ -77,32 +94,30 @@ $profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_crea
         </nav>
 
         <div class="posts-panel">
-            <div class="posts-banner">POSTS</div>
-            <?php if ($noticeText !== ''): ?>
-                <div style="margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(185, 238, 198, 0.72); border: 1px solid rgba(72, 160, 92, 0.45); color: #1b5a29; font-size: 14px;">
-                    <?= htmlspecialchars($noticeText, ENT_QUOTES, 'UTF-8') ?>
-                </div>
-            <?php endif; ?>
-
+            <div class="posts-banner">ANNOUNCEMENTS</div>
             <div class="posts-grid-container">
                 <div class="posts-grid">
-                    <?php foreach ($postItems as $post): ?>
-                        <div class="post-card">
-                            <div class="card-header-strip">
-                                <img class="avatar" src="../media/images/vocaloid_128%202.png" alt="User">
-                                <div class="card-meta">
-                                    <span class="meta-title"><?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?></span>
-                                    <span class="meta-sub">@<?= htmlspecialchars($post['username'], ENT_QUOTES, 'UTF-8') ?></span>
+                    <?php if (empty($announcements)): ?>
+                        <div class="feed-empty">This page is reserved for admin announcements.</div>
+                    <?php else: ?>
+                        <?php foreach ($announcements as $announcement): ?>
+                            <div class="post-card">
+                                <div class="card-header-strip">
+                                    <img class="avatar" src="../media/images/vocaloid_128%202.png" alt="Announcement">
+                                    <div class="card-meta">
+                                        <span class="meta-title"><?= htmlspecialchars($announcement['title'], ENT_QUOTES, 'UTF-8') ?></span>
+                                        <span class="meta-sub">@<?= htmlspecialchars($announcement['username'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <?= nl2br(htmlspecialchars(strip_tags($announcement['body']), ENT_QUOTES, 'UTF-8')) ?>
+                                </div>
+                                <div class="card-footer">
+                                    <span class="card-tag">Announcement</span>
                                 </div>
                             </div>
-                            <div class="card-body">
-                                <?= nl2br(htmlspecialchars(strip_tags($post['body']), ENT_QUOTES, 'UTF-8')) ?>
-                            </div>
-                            <div class="card-footer">
-                                <span class="card-tag">Post</span>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -125,4 +140,3 @@ $profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_crea
 
 </body>
 </html>
-

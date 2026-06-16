@@ -7,236 +7,227 @@
         content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
-    <link rel="stylesheet" href="pages/css/BootMenu_style.css">
-    <link rel="stylesheet" href="pages/css/UnixMenu_style.css">
-    <link rel="stylesheet" href="pages/css/ms-dos_style.css">
-    <link rel="stylesheet" href="pages/css/macOS_V1_style.css">
-    <link rel="stylesheet" href="pages/css/tristan.css">
-    <link rel="stylesheet" href="pages/css/mint.css">
-    <link rel="stylesheet" href="pages/css/debian.css">
-    <link rel="stylesheet" href="pages/css/legacy.css">
-    <link rel="stylesheet" href="pages/css/windows95.css">
-    <link rel="stylesheet" href="pages/css/windowsxp.css">
-    <link rel="stylesheet" href="pages/css/macosx.css">
-    <link rel="stylesheet" href="pages/css/archlinux.css">
-    <link rel="stylesheet" href="pages/css/ubuntu.css">
-    <link rel="stylesheet" href="pages/css/jessley.css">
+    <link rel="stylesheet" href="pages/css/index.css">
     <link href="https://fonts.cdnfonts.com/css/public-pixel" rel="stylesheet">
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap)" rel="stylesheet" />
+
 
 </head>
 
 <body>
+<svg class="crt-filters" aria-hidden="true" focusable="false">
+    <defs>
+        <!-- Barrel / pincushion curvature -->
+        <filter id="barrel">
+            <feImage
+                    result="map"
+                    xlink:href="data:image/svg+xml;utf8,
+          %3Csvg xmlns='[w3.org](http://www.w3.org/2000/svg)' width='100' height='100'%3E
+          %3CradialGradient id='g' cx='50%25' cy='50%25' r='65%25'%3E
+          %3Cstop offset='0%25' stop-color='%23808080'/%3E
+          %3Cstop offset='100%25' stop-color='%23000000'/%3E
+          %3C/radialGradient%3E
+          %3Crect width='100' height='100' fill='url(%23g)'/%3E%3C/svg%3E"/>
+            <feDisplacementMap
+                    in="SourceGraphic" in2="map"
+                    scale="14"
+                    xChannelSelector="R" yChannelSelector="R"/>
+        </filter>
+        <!-- Chromatic aberration: split R/B channels a hair apart -->
+        <filter id="aberration" x="-5%" y="-5%" width="110%" height="110%">
+            <feOffset in="SourceGraphic" dx="0.7" dy="0" result="r"/>
+            <feOffset in="SourceGraphic" dx="-0.7" dy="0" result="b"/>
+            <feComponentTransfer in="r" result="rr">
+                <feFuncR type="identity"/><feFuncG type="discrete" tableValues="0"/><feFuncB type="discrete" tableValues="0"/>
+            </feComponentTransfer>
+            <feComponentTransfer in="b" result="bb">
+                <feFuncR type="discrete" tableValues="0"/><feFuncG type="discrete" tableValues="0"/><feFuncB type="identity"/>
+            </feComponentTransfer>
+            <feBlend in="rr" in2="bb" mode="screen" result="rb"/>
+            <feBlend in="SourceGraphic" in2="rb" mode="screen"/>
+        </filter>
+        <!-- Subtle wobble distortion driven by animated turbulence -->
+        <filter id="crt-distort">
+            <feTurbulence type="fractalNoise" baseFrequency="0 0.0009"
+                          numOctaves="1" seed="3" result="noise">
+                <animate attributeName="baseFrequency"
+                         dur="9s" values="0 0.0008;0 0.0011;0 0.0008"
+                         repeatCount="indefinite"/>
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="noise"
+                               scale="2" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    </defs>
+</svg>
 
     <section class="adam">
 
-        <section BootMenu>
-    <div class="bootMenuContainer">
-        <h1 class="BootText">
-
-
-            We are going to take you on <br>
-            an interactive experinece <br>
-            try vriew test. <br>
-            test succesfull <br>
-            test memmory output shortage. <br>
-            test sucesfull. <br>
-            error. card reciever function incompatible <br>
-            <br>
-            <br>
-            <br>
-            booting from sata 1 . . . <br>
-            <br><br><br><br><br><br><br><br><br><br>
-
-
-
-
-
-            <div class="Boot_loading-bar">
-                <div class="Boot_loading-fill"></div>
-            </div>
-
-
-
-
-
-
-
-        </h1>
-
-    </div>
-
+        <section bootMenu id="bootMenu">
+            <!--
+            SVG filters live once in the DOM and are referenced by CSS `filter`.
+            - #barrel : displacement map = subtle barrel distortion (screen curvature)
+            - #aberration : offsets R/B channels for chromatic fringing
+          -->
+            <svg class="crt-filters" aria-hidden="true">
+                <defs>
+                    <!-- BARREL DISTORTION: a radial gradient drives a displacement map.
+                         Increase `scale` for more bulge. -->
+                    <filter id="barrel">
+                        <feImage
+                                href="data:image/svg+xml,%3Csvg xmlns='[w3.org](http://www.w3.org/2000/svg)' width='100' height='100'%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23808080'/%3E%3Cstop offset='100%25' stop-color='%23ffffff'/%3E%3C/radialGradient%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3C/svg%3E"
+                                result="map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" />
+                        <feDisplacementMap in="SourceGraphic" in2="map" scale="14"
+                                           xChannelSelector="R" yChannelSelector="G" />
+                    </filter>
+                    <!-- CHROMATIC ABERRATION: split RGB, nudge R left and B right, recombine.
+                         Tune the dx values for stronger fringing. -->
+                    <filter id="aberration" x="-5%" y="-5%" width="110%" height="110%">
+                        <feColorMatrix type="matrix" result="red"
+                                       values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" in="SourceGraphic" />
+                        <feOffset in="red" dx="-1.2" dy="0" result="redS" />
+                        <feColorMatrix type="matrix" result="blue"
+                                       values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" in="SourceGraphic" />
+                        <feOffset in="blue" dx="1.2" dy="0" result="blueS" />
+                        <feColorMatrix type="matrix" result="green"
+                                       values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" in="SourceGraphic" />
+                        <feBlend in="redS" in2="green" mode="screen" result="rg" />
+                        <feBlend in="rg" in2="blueS" mode="screen" />
+                    </filter>
+                </defs>
+            </svg>
+            <!--
+              .crt-screen : the curved tube content (barrel filter applied here)
+              .crt-overlay : scanlines + flicker + vignette + noise (sits above content)
+            -->
+            <div class="crt-power" id="crtPower">
+                <div class="crt-screen">
+                    <div class="crt-content">
+                        <!-- ===================== BOOT MENU ===================== -->
+                        <section bootMenu class="screen boot-screen" id="bootScreen">
+          <pre class="banner">
+ ██████╗ ███████╗   ██╗  ██╗██╗███████╗████████╗ ██████╗ ██████╗ ██╗   ██╗
+██╔═══██╗██╔════╝   ██║  ██║██║██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗╚██╗ ██╔╝
+██║   ██║███████╗   ███████║██║███████╗   ██║   ██║   ██║██████╔╝ ╚████╔╝
+██║   ██║╚════██║   ██╔══██║██║╚════██║   ██║   ██║   ██║██╔══██╗  ╚██╔╝
+╚██████╔╝███████║   ██║  ██║██║███████║   ██║   ╚██████╔╝██║  ██║   ██║
+ ╚═════╝ ╚══════╝   ╚═╝  ╚═╝╚═╝╚══════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝
+          </pre>
+                            <div class="post-block">
+                                <p class="line">PHOENIX BIOS v4.51 — OS HISTORY TERMINAL</p>
+                                <p class="line">Copyright (C) 1985-1998. All rights reserved.</p>
+                                <hr />
+                                <table class="post-table">
+                                    <tr><td>CPU</td><td>Intel 80486DX2 @ 66 MHz</td><td class="ok">[ OK ]</td></tr>
+                                    <tr><td>Memory Test</td><td>16384 KB</td><td class="ok">[ OK ]</td></tr>
+                                    <tr><td>Storage</td><td>Conner CFA540A — 540 MB IDE</td><td class="ok">[ OK ]</td></tr>
+                                    <tr><td>Display</td><td>Trident TVGA9000 1 MB VGA</td><td class="ok">[ OK ]</td></tr>
+                                    <tr><td>Floppy</td><td>3.5" 1.44 MB (A:)</td><td class="ok">[ OK ]</td></tr>
+                                </table>
+                                <hr />
+                                <p class="line">Detecting boot devices... done.</p>
+                            </div>
+                            <nav class="menu" id="bootMenuNav" role="menu" aria-label="Boot options">
+                                <button class="menu-item" data-action="boot" role="menuitem">
+                                    &gt; Continue Booting
+                                </button>
+                                <button class="menu-item" data-action="forum" role="menuitem">
+                                    &gt; Go to Forum
+                                </button>
+                            </nav>
+                            <p class="hint">Use ↑ ↓ to select · ENTER to confirm</p>
+                        </section>
+                        <!-- =================== BOOT SEQUENCE =================== -->
+                        <section class="screen boot-sequence" id="bootSequence" hidden>
+                            <div class="seq-log" id="seqLog"></div>
+                            <div class="progress">
+                                <span class="progress-label" id="progressLabel">LOADING</span>
+                                <span class="progress-bar"><span id="progressFill"></span></span>
+                            </div>
+                        </section>
+                        <!-- ===================== UNIX SCREEN ===================== -->
+                        <section unixMenu class="screen unix-screen" id="unixScreen" style="display:none;">
+                            <pre class="line">UNIX System V Release — OS History Terminal</pre>
+                            <pre class="line">login: <span class="user">guest</span> (auto)</pre>
+                            <pre class="line">Last login: Mon Jun 15 on tty1</pre>
+                            <pre class="line">&nbsp;</pre>
+                            <pre class="line">Type <span class="user">/help</span> for available commands.</pre>
+                            <pre class="prompt">user@unix:~$ <span class="cursor">█</span></pre>
+                        </section>
+                    </div>
+                </div>
+                <!-- OVERLAY LAYERS: scanlines, flicker, vignette, grain. Pointer-events off. -->
+                <div class="crt-overlay scanlines"  aria-hidden="true"></div>
+                <div class="crt-overlay flicker"    aria-hidden="true"></div>
+                <div class="crt-overlay vignette"   aria-hidden="true"></div>
+                <div class="crt-overlay grain"      aria-hidden="true"></div>
         </section>
-        <section unixMenu>
-
-
-    <div class="UnixMenuContainer">
-
-        <h1 class="UnixText">
-
-
-            user@unix:~$ /help <br>
-            <br>
-            Commands: <br>
-            /help unix <br>
-            /help commands <br>
-            /help filesystem <br>
-            <br>
-            -------------------------- <br>
-            <br>
-            user@unix:~$ /help unix <br>
-            <br>
-            UNIX is a multiuser operating system <br>
-            used for servers, programming, and <br>
-            modern systems like Linux and macOS. <br>
-            <br>
-            --------------------------  <br>
-            <br>
-            user@unix:~$ /help commands <br>
-            <br>
-            ls list files <br>
-            cd change folder <br>
-            pwd current location <br>
-            mkdir create folder <br>
-            rm remove file <br>
-            <br>
-            --------------------------  <br>
-            <br>
-            user@unix:~$ /help filesystem <br>
-            <br>
-            / root <br>
-            /home user files <br>
-            /bin system commands <br>
-            /etc config files <br>
-            <br>
-            user@unix:~$ _ <br>
-
-
-
-            <input type="text" id="unixInput" placeholder="Type a command...">
-
-
-
-        </h1>
-
-
-
-
-
-
-    </div>
-    </section>
-        <section ms-dosMenu>
-
-
-    <div class="ms-dosMenuContainer">
-
-        <div class="ms-dosMenu_Border"></div>
-
-        <div class="ms-dos_Header">
-
-            <div class="ms-dos_Header_Blue">
-
-                 <div class="ms-dos_Header_LeftSide">
-
-                     <img class="ms-dos_Logo" src="media/images/ms-dos/ms-dos_Logo.png">
-                     <h1 class="ms-dos_Title">MS-DOS Promt</h1>
-
-                </div>
-
-             
-
-                <div class="ms-dos_Header_RightButtons">
-
-                    <img class="ms-dos_window_Buttons" src="media/images/ms-dos/window_Buttons.png">
-
-                    <img class="ms-dos_X_button" src="media/images/ms-dos/X_button.png">
-
-                </div>
-
+        <section id="unixMenu" class="crt-content unix-screen" aria-label="Unix terminal">
+  <pre class="banner">
+ _   _ _   _ _____  __
+| | | | \ | |_ _\ \/ /
+| | | |  \| || | \  /
+| |_| | |\  || | /  \
+ \___/|_| \_|___/_/\_\   System V  Release 4.2
+</pre>
+            <div class="line">Welcome to UNIX (tty1)</div>
+            <div class="line hint">Type <span class="user">help</span> for a list of commands.</div>
+            <!-- Scrollback output -->
+            <div id="unixOutput" class="unix-output" aria-live="polite"></div>
+            <!-- Active input line -->
+            <div class="unix-prompt-line">
+                <span class="unix-prompt"><span class="user">user@unix</span>:<span class="path" id="unixPath">~</span>$&nbsp;</span><span
+                    id="unixInput"
+                    class="unix-cmd"
+                    contenteditable="true"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    autocorrect="off"
+            ></span><span class="cursor" id="unixCursor">█</span>
             </div>
-
-            <div class="ms-dos_Header_Gray">
-
-
-                <img class="ms-dos_selectPart" src="media/images/ms-dos/selectPart.png" alt="">
-
-                <div>
-                    <img class="ms-dos_crop_button" src="media/images/ms-dos/crop_button.png" alt="">
-                    <img class="ms-dos_copy_Button" src="media/images/ms-dos/copy_Button.png" alt="">
-                    <img class="ms-dos_clip_Boared_Button" src="media/images/ms-dos/clip_Boared_Button.png" alt="">
-                    
-                    
+        </section>
+            <section ms-dosMenu class="ms-dosMenuContainer" id="ms-dosMenu" hidden="">
+                <div class="crt-overlay">
+                    <div class="crt-scanlines"></div>
+                    <div class="crt-flicker"></div>
+                    <div class="crt-vignette"></div>
                 </div>
-                  <img class="ms-dos_Move_Button" src="media/images/ms-dos/Move_Button.png" alt="">
-
-                <div>
-                    
-                    <img class="ms-dos_Draw_Button" src="media/images/ms-dos/draw_Button.png" alt="">
-                    <img class="ms-dos_windowInWindow_Button" src="media/images/ms-dos/windowInWindow_Button.png" alt="">
-                    
+                <div class="ms-dos_Screen" id="dosScreen">
+                    <div class="ms-dos_BootHeader">
+      <pre class="ms-dos_Brand">
+Microsoft(R) MS-DOS(R)  Version 6.22
+            (C)Copyright Microsoft Corp 1981-1994.
+      </pre>
+                    </div>
+                    <div class="ms-dos_Body" id="dosBody">
+                        <div id="dosOutput" class="ms-dos_Output">
+                            <p>HIMEM is testing extended memory...done.</p>
+                            <p>&nbsp;</p>
+                            <p>C:\&gt; Type <span class="dos-hl">HELP</span> for a list of commands.</p>
+                            <p>C:\&gt; Type <span class="dos-hl">INFO</span> to learn about System.</p>
+                            <p>C:\&gt; Type <span class="dos-hl">UPGRADE</span> to install Macintosh System.</p>
+                            <p>&nbsp;</p>
+                        </div>
+                        <div class="ms-dos_Prompt">
+                            <span class="ms-dos_PromptLabel" id="dosPromptLabel">C:\&gt;</span>
+                            <span class="ms-dos_InputWrap">
+          <input
+                  id="dosInput"
+                  class="ms-dos_Input"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="120"
+                  autofocus
+          />
+          <span class="ms-dos_Caret" id="dosCaret">_</span>
+        </span>
+                        </div>
+                    </div>
                 </div>
-
-                  
-                    <img class="ms-dos_A_Button" src="media/images/ms-dos/A_Button.png" alt="">
-                   
-                    
-            
-
-            </div>
-        </div>
-
-        <h1 class="ms-dosText">
-
-            C:\> HELP <br>
-            <br>
-            Commands: <br>
-            HELP MSDOS <br>
-            HELP COMMANDS <br>
-            HELP FILESYSTEM <br>
-            <br>
-            --------------------------  <br>
-            <br>
-            C:\> HELP MSDOS <br>
-            <br>
-            MS-DOS is a command-line operating <br>
-            system created by Microsoft. <br>
-            <br>
-            It was widely used on early PCs <br>
-            before Windows became popular. <br>
-            <br>
-            --------------------------  <br>
-            <br>
-            C:\> HELP COMMANDS <br>
-            <br>
-            DIR list files <br>
-            CD change folder <br>
-            CLS clear screen <br>
-            COPY copy files <br>
-            DEL delete files <br>
-            <br>
-            --------------------------  <br>
-            <br>
-            C:\> HELP FILESYSTEM <br>
-            <br>
-            C:\ main drive <br>
-            DOS\ system files <br>
-            GAMES\ installed games <br>
-            DOCS\ documents <br>
-            <br>
-            C:\>  <input type="text" id="dosInput" placeholder="Enter command..."> <br>
-            <div id="dosOutput"></div>
-            <br>
-
-
-
-
-
-
-
-        </h1>
-    </div>
-    </section>
-        <section macOS_V1>
+            </section>
+        <section macOS_V1 id="macOS_V1">
 
       <div class="macOS_V1_Container">
 
@@ -938,15 +929,15 @@ Drives:
             <!-- desktop icons -->
             <div class="desktop-icons">
                 <div class="desktop-icon">
-                    <img src="temp-indexpart-storage/media/windows7/recycle%20bin.png" alt="Recycle Bin">
+                    <img src="media/images/jvd/windows7/recycle%20bin.png" alt="Recycle Bin">
                     <span>Recycle Bin</span>
                 </div>
                 <div class="desktop-icon" onclick="openNotepad()">
-                    <img src="temp-indexpart-storage/media/windows7/notepad-icon.png" alt="Notepad">
+                    <img src="media/images/jvd/windows7/notepad-icon.png" alt="Notepad">
                     <span>Notepad</span>
                 </div>
                 <div class="desktop-icon" onclick="showUpgradePopup()" style="margin-top: 20px;">
-                    <img src="temp-indexpart-storage/media/windows7/file-explorer.png" style="filter: hue-rotate(90deg);" alt="Upgrade OS">
+                    <img src="media/images/jvd/windows7/file-explorer.png" style="filter: hue-rotate(90deg);" alt="Upgrade OS">
                     <span>Upgrade OS</span>
                 </div>
             </div>
@@ -957,29 +948,29 @@ Drives:
             <!-- taskbar -->
             <div class="taskbar">
                 <div class="start-btn">
-                    <img src="temp-indexpart-storage/media/windows7/windows-icon.png" alt="Start">
+                    <img src="media/images/jvd/windows7/windows-icon.png" alt="Start">
                 </div>
                 <div class="taskbar-items" id="taskbar-items">
                     <div class="taskbar-item" title="File Explorer">
-                        <img src="temp-indexpart-storage/media/windows7/file-explorer.png" alt="File Explorer">
+                        <img src="media/images/jvd/windows7/file-explorer.png" alt="File Explorer">
                     </div>
                     <div class="taskbar-item-wrapper" id="notepad-group" style="display:none;">
                         <div class="taskbar-item active" style="margin: 0; box-shadow: inset 0 0 10px rgba(255,255,255,0.8); background-color: rgba(255,255,255,0.5);">
-                            <img src="temp-indexpart-storage/media/windows7/notepad-icon.png" alt="Notepad">
+                            <img src="media/images/jvd/windows7/notepad-icon.png" alt="Notepad">
                         </div>
                         <div class="taskbar-peek" id="notepad-peek"></div>
                     </div>
                     <div class="taskbar-item" title="Windows Media Player">
-                        <img src="temp-indexpart-storage/media/windows7/media-player.png" alt="Media Player">
+                        <img src="media/images/jvd/windows7/media-player.png" alt="Media Player">
                     </div>
                     <div class="taskbar-item" title="Edge">
-                        <img src="temp-indexpart-storage/media/windows7/edge.png" alt="Edge">
+                        <img src="media/images/jvd/windows7/edge.png" alt="Edge">
                     </div>
                 </div>
                 <div class="system-tray">
-                    <img src="temp-indexpart-storage/media/windows7/dropdown.png" class="sys-icon dropdown-w7" alt="More">
-                    <img src="temp-indexpart-storage/media/windows7/ethernet.png" class="sys-icon" alt="Network">
-                    <img src="temp-indexpart-storage/media/windows7/sound.png" class="sys-icon" alt="Sound">
+                    <img src="media/images/jvd/windows7/dropdown.png" class="sys-icon dropdown-w7" alt="More">
+                    <img src="media/images/jvd/windows7/ethernet.png" class="sys-icon" alt="Network">
+                    <img src="media/images/jvd/windows7/sound.png" class="sys-icon" alt="Sound">
                     <div class="clock">
                         <span id="sys-time">16:20</span>
                         <span id="sys-date">29/07/2015</span>
@@ -1025,7 +1016,7 @@ Drives:
             <div class="mac-menubar">
                 <div class="mac-menu-left">
                     <span class="mac-apple-icon">
-                        <img class="mac-apple-img" src="temp-indexpart-storage/media/mac-os-latest/apple-logo.png" alt="Apple">
+                        <img class="mac-apple-img" src="media/images/jvd/mac-os-latest/apple-logo.png" alt="Apple">
                     </span>
                     <span class="mac-bold mac-menu-item">Notes</span>
                     <span class="mac-menu-item">File</span>
@@ -1050,7 +1041,7 @@ Drives:
             </div>
 
             <div class="mac-desktop-icon">
-                <img src="temp-indexpart-storage/media/mac-os-latest/macintosh-hdd.png" alt="Macintosh HD">
+                <img src="media/images/jvd/mac-os-latest/macintosh-hdd.png" alt="Macintosh HD">
                 <span>Macintosh HD</span>
             </div>
 
@@ -1067,13 +1058,13 @@ Drives:
                     <div class="mac-sidebar">
                         <div class="mac-sidebar-header">Folders</div>
                         <div class="mac-sidebar-item active">
-                            <img src="temp-indexpart-storage/media/mac-os-latest/notes.png" class="mac-sidebar-icon" alt=""> All iCloud
+                            <img src="media/images/jvd/mac-os-latest/notes.png" class="mac-sidebar-icon" alt=""> All iCloud
                         </div>
                         <div class="mac-sidebar-item">
-                            <img src="temp-indexpart-storage/media/mac-os-latest/notes.png" class="mac-sidebar-icon" alt=""> Notes
+                            <img src="media/images/jvd/mac-os-latest/notes.png" class="mac-sidebar-icon" alt=""> Notes
                         </div>
                         <div class="mac-sidebar-item">
-                            <img src="temp-indexpart-storage/media/mac-os-latest/trash.png" class="mac-sidebar-icon" alt=""> Recently Deleted
+                            <img src="media/images/jvd/mac-os-latest/trash.png" class="mac-sidebar-icon" alt=""> Recently Deleted
                         </div>
                     </div>
                     <div class="mac-notes-list">
@@ -1110,40 +1101,40 @@ Drives:
             <div class="mac-dock-container">
                 <div class="mac-dock">
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/finder.png" alt="Finder">
+                        <img src="media/images/jvd/mac-os-latest/finder.png" alt="Finder">
                         <div class="mac-dock-dot active"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/app-launcher.png" alt="Launchpad">
+                        <img src="media/images/jvd/mac-os-latest/app-launcher.png" alt="Launchpad">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/safari.png" alt="Safari">
+                        <img src="media/images/jvd/mac-os-latest/safari.png" alt="Safari">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-item" onclick="openMacNotes()">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/notes.png" alt="Notes">
+                        <img src="media/images/jvd/mac-os-latest/notes.png" alt="Notes">
                         <div id="dock-dot-notes" class="mac-dock-dot active"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/apple-music.png" alt="Music">
+                        <img src="media/images/jvd/mac-os-latest/apple-music.png" alt="Music">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/gallery.png" alt="Photos">
+                        <img src="media/images/jvd/mac-os-latest/gallery.png" alt="Photos">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/settings.png" alt="System Settings">
+                        <img src="media/images/jvd/mac-os-latest/settings.png" alt="System Settings">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-divider"></div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/downloads.png" alt="Downloads">
+                        <img src="media/images/jvd/mac-os-latest/downloads.png" alt="Downloads">
                         <div class="mac-dock-dot"></div>
                     </div>
                     <div class="mac-dock-item">
-                        <img src="temp-indexpart-storage/media/mac-os-latest/trash.png" alt="Trash">
+                        <img src="media/images/jvd/mac-os-latest/trash.png" alt="Trash">
                         <div class="mac-dock-dot"></div>
                     </div>
                 </div>
@@ -1153,15 +1144,15 @@ Drives:
         <section id="windows10" style="display:none;">
             <div class="desktop-icons10">
                 <div class="desktop-icon10">
-                    <img src="temp-indexpart-storage/media/windows10/bin.png" alt="Recycle Bin">
+                    <img src="media/images/jvd/windows10/bin.png" alt="Recycle Bin">
                     <span>Recycle Bin</span>
                 </div>
                 <div class="desktop-icon10" onclick="openNotepad10()">
-                    <img src="temp-indexpart-storage/media/windows10/notepad.png" alt="Notepad">
+                    <img src="media/images/jvd/windows10/notepad.png" alt="Notepad">
                     <span>Notepad</span>
                 </div>
                 <div class="desktop-icon10" onclick="showUpgradePopup10()" style="margin-top: 20px;">
-                    <img src="temp-indexpart-storage/media/windows10/file-explorer.png" style="filter: hue-rotate(90deg);" alt="Upgrade OS">
+                    <img src="media/images/jvd/windows10/file-explorer.png" style="filter: hue-rotate(90deg);" alt="Upgrade OS">
                     <span>Upgrade OS</span>
                 </div>
             </div>
@@ -1170,35 +1161,35 @@ Drives:
 
             <div class="taskbar10">
                 <div class="start-btn10">
-                    <img src="temp-indexpart-storage/media/windows10/windows.png" alt="Start">
+                    <img src="media/images/jvd/windows10/windows.png" alt="Start">
                 </div>
                 <div class="taskbar-items10" id="taskbar-items10">
                     <div class="taskbar-item10" title="Cortana">
-                        <img src="temp-indexpart-storage/media/windows10/cortana.png" alt="Cortana">
+                        <img src="media/images/jvd/windows10/cortana.png" alt="Cortana">
                     </div>
                     <div class="taskbar-item10" title="Edge">
-                        <img src="temp-indexpart-storage/media/windows10/edge.png" alt="Edge">
+                        <img src="media/images/jvd/windows10/edge.png" alt="Edge">
                     </div>
                     <div class="taskbar-item10" title="File Explorer">
-                        <img src="temp-indexpart-storage/media/windows10/file-explorer.png" alt="File Explorer">
+                        <img src="media/images/jvd/windows10/file-explorer.png" alt="File Explorer">
                     </div>
                     <div class="taskbar-item10" title="Store">
-                        <img src="temp-indexpart-storage/media/windows10/store.png" alt="Store">
+                        <img src="media/images/jvd/windows10/store.png" alt="Store">
                     </div>
                     <div class="taskbar-item10" title="Google">
-                        <img src="temp-indexpart-storage/media/windows10/google.png" alt="Google">
+                        <img src="media/images/jvd/windows10/google.png" alt="Google">
                     </div>
                     <div class="taskbar-item-wrapper10" id="notepad-group10" style="display:none;">
                         <div class="taskbar-item10 active">
-                            <img src="temp-indexpart-storage/media/windows10/notepad.png" alt="Notepad">
+                            <img src="media/images/jvd/windows10/notepad.png" alt="Notepad">
                         </div>
                         <div class="taskbar-peek10" id="notepad-peek10"></div>
                     </div>
                 </div>
                 <div class="system-tray">
-                    <img src="temp-indexpart-storage/media/windows10/dropdown.png" class="sys-icon dropdown-w10" alt="More">
-                    <img src="temp-indexpart-storage/media/windows7/ethernet.png" class="sys-icon" alt="Network">
-                    <img src="temp-indexpart-storage/media/windows10/sound.png" class="sys-icon" alt="Sound">
+                    <img src="media/images/jvd/windows10/dropdown.png" class="sys-icon dropdown-w10" alt="More">
+                    <img src="media/images/jvd/windows7/ethernet.png" class="sys-icon" alt="Network">
+                    <img src="media/images/jvd/windows10/sound.png" class="sys-icon" alt="Sound">
                     <div class="clock">
                         <span id="sys-time10">16:20</span>
                         <span id="sys-date10">29/07/2015</span>
@@ -1237,7 +1228,7 @@ Drives:
             <div class="bsod-progress"><span id="bsod-percent">0</span>% complete</div>
             <div class="bsod-footer">
                 <p>For more information about this issue and possible fixes, visit</p>
-                <a class="bsod-url" id="bsod-forum-url" href="pages/forumn/forum_homepage.php">pages/forumn/forum_homepage.php</a>
+                <a class="bsod-url" id="bsod-forum-url" href="pages/forum/forum_homepage.php">pages/forumn/forum_homepage.php</a>
                 <p class="bsod-stop-code">Stop code: &nbsp;<strong>CRITICAL_PROCESS_DIED</strong></p>
             </div>
         </div>

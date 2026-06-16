@@ -18,8 +18,8 @@ $currentUser = $currentUser ?? null;
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Os-Tro Archive – Login</title>
-    <link rel="stylesheet" href="../css/forumn_homepage.css">
-    <link rel="stylesheet" href="../css/forum_account_creation.css">
+    <link rel="stylesheet" href="../css/forum/forum.css">
+    <link rel="stylesheet" href="../css/forum/forum_account_creation.css">
     <script src="../javascript/forum_account_creation.js" defer></script>
 </head>
 <body data-theme="blue">
@@ -56,9 +56,27 @@ $currentUser = $currentUser ?? null;
             <div class="theme-dropdown">
                 <button class="theme-btn" id="themeBtn" onclick="toggleThemeMenu(event)">🎨 Theme ▾</button>
                 <div class="theme-menu" id="themeMenu">
-                    <button class="theme-option" onclick="setTheme('blue')">🌿 Blue</button>
-                    <button class="theme-option" onclick="setTheme('ocean')">🌊 Ocean</button>
-                    <button class="theme-option" onclick="setTheme('green')">🌳 Green</button>
+                    <button class="theme-option" onclick="setTheme('aero')">
+                        🌿 Frutiger Aero
+                    </button>
+                    <button class="theme-option" onclick="setTheme('eco')">
+                        🌳 Frutiger Eco
+                    </button>
+                    <button class="theme-option" onclick="setTheme('aqua')">
+                        🌊 Frutiger Aqua
+                    </button>
+                    <button class="theme-option" onclick="setTheme('miku')">
+                        🎶 Hatsune Miku
+                    </button>
+                    <button class="theme-option" onclick="setTheme('teto')">
+                        🥖 Kasane Teto
+                    </button>
+                    <button class="theme-option" onclick="setTheme('neru')">
+                        🤳 Akita Neru
+                    </button>
+                    <button class="theme-option" onclick="setTheme('ussr')">
+                        ☭ Communism
+                    </button>
                 </div>
             </div>
             <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($currentUser !== null ? 'forum_profile.php' : 'forum_account_creation.php', ENT_QUOTES, 'UTF-8') ?>"></div>

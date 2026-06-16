@@ -22,8 +22,8 @@ $profileUrl = $profileUrl ?? 'forum_account_creation.php';
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Os-Tro Archive – Forum</title>
-    <link rel="stylesheet" href="../css/forumn_homepage.css">
-    <link rel="stylesheet" href="../css/forum_account_creation.css">
+    <link rel="stylesheet" href="../css/forum/forum.css">
+    <link rel="stylesheet" href="../css/forum/forum_account_creation.css">
     <script src="../javascript/forum_account_creation.js" defer></script>
 </head>
 <body data-theme="blue">
