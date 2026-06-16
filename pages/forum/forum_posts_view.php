@@ -2,6 +2,7 @@
 /** @var array<int, array<string, mixed>> $posts */
 /** @var string $notice */
 /** @var string $profileUrl */
+/** @var string $headerAvatarUrl */
 
 $postItems = isset($posts) && is_array($posts) ? $posts : [];
 $noticeText = isset($notice) ? (string) $notice : '';
@@ -79,7 +80,13 @@ $profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_crea
                     </button>
                 </div>
             </div>
-            <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileTarget, ENT_QUOTES, 'UTF-8') ?>"></div>
+            <div
+                class="profile-pic has-avatar"
+                title="Profile Picture"
+                data-profile-url="<?= htmlspecialchars($profileTarget, ENT_QUOTES, 'UTF-8') ?>"
+                data-avatar-url="<?= htmlspecialchars($headerAvatarUrl ?? '../../media/images/Form/defaltProfile.png', ENT_QUOTES, 'UTF-8') ?>"
+                style="background-image:url('<?= htmlspecialchars($headerAvatarUrl ?? '../../media/images/Form/defaltProfile.png', ENT_QUOTES, 'UTF-8') ?>'); background-size:cover; background-position:center; background-repeat:no-repeat;"
+            ></div>
         </div>
     </div>
 
@@ -105,21 +112,31 @@ $profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_crea
             <div class="posts-grid-container">
                 <div class="posts-grid">
                     <?php foreach ($postItems as $post): ?>
-                        <div class="post-card">
-                            <div class="card-header-strip">
-                                <img class="avatar" src="../media/images/vocaloid_128%202.png" alt="User">
-                                <div class="card-meta">
-                                    <span class="meta-title"><?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?></span>
-                                    <span class="meta-sub">@<?= htmlspecialchars($post['username'], ENT_QUOTES, 'UTF-8') ?></span>
+                        <?php $postUrl = 'forum_detail.php?id=' . urlencode((string) $post['id']); ?>
+                        <a class="post-card" href="<?= htmlspecialchars($postUrl, ENT_QUOTES, 'UTF-8') ?>" style="text-decoration:none; color:inherit; display:block;">
+                            <div class="card-header-strip" style="display:flex; align-items:center; justify-content:flex-start;">
+                                <img
+                                    class="avatar"
+                                    src="<?= htmlspecialchars((string) ($post['author_avatar_url'] ?? '../../media/images/Form/defaltProfile.png'), ENT_QUOTES, 'UTF-8') ?>"
+                                    alt="User"
+                                    onerror="this.onerror=null;this.src='../../media/images/Form/defaltProfile.png';"
+                                >
+                                <div class="card-meta" style="display:flex; flex-direction:column; align-items:flex-start; justify-content:center; text-align:left; min-width:0; flex:1;">
+                                    <span class="meta-title" style="display:block; width:100%; text-align:left;"><?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span class="meta-sub" style="display:block; width:100%; text-align:left;">@<?= htmlspecialchars($post['username'], ENT_QUOTES, 'UTF-8') ?></span>
                                 </div>
                             </div>
                             <div class="card-body">
-                                <?= nl2br(htmlspecialchars(strip_tags($post['body']), ENT_QUOTES, 'UTF-8')) ?>
+                                <?php
+                                $plainBody = trim(preg_replace('/\s+/u', ' ', strip_tags((string) $post['body'])) ?? '');
+                                $preview = mb_strlen($plainBody) > 220 ? mb_substr($plainBody, 0, 220) . '...' : $plainBody;
+                                ?>
+                                <?= htmlspecialchars($preview, ENT_QUOTES, 'UTF-8') ?>
                             </div>
                             <div class="card-footer">
-                                <span class="card-tag">Post</span>
+                                <span class="card-tag">Open</span>
                             </div>
-                        </div>
+                        </a>
                     <?php endforeach; ?>
                 </div>
             </div>
