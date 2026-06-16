@@ -431,8 +431,8 @@
                     </div>
                 </div>
                 <div class="ubuntu-updater-footer">
-                    <button class="ubuntu-btn-later" id="ubuntu-updater-later">Remind Me Later</button>
-                    <button class="ubuntu-btn-install" id="ubuntu-updater-install">Install Now</button>
+                    <button id="ubuntu-updater-later" class="ubuntu-btn-later">Later</button>
+                    <button id="ubuntu-updater-install" class="ubuntu-btn-install">Install</button>
                 </div>
             </div>
         </div>

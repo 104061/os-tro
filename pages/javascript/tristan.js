@@ -29,154 +29,346 @@ const osInfo = {
         name: 'Windows 95',
         upgradeTitle: 'Windows Update',
         message: 'An upgrade to <strong>Windows XP</strong> is available from Microsoft Windows Update! Would you like to upgrade now?',
-        nextOS: 'windowsxp'  // ← placeholder — Windows XP will be added later
+        nextOS: 'windowsxp'
     }
 };
 
 let currentOS = 'macos';
 let _zIdx = 20;
-function nextZ() { return ++_zIdx; }
 
-// ─── Initialisation ───────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', function () {
-    const tristanSection = document.getElementById('tristan-section');
-    if (tristanSection) {
-        tristanSection.style.display = 'none';
-        document.querySelectorAll('.os-fullscreen-view').forEach(v => v.classList.remove('active'));
-        const mintView = document.getElementById('view-mint');
-        if (mintView) mintView.classList.add('active');
+function nextZ() {
+    _zIdx += 1;
+    return _zIdx;
+}
+
+// -----------------------------------------------------------------------------
+// Initialisation
+// -----------------------------------------------------------------------------
+document.addEventListener('DOMContentLoaded', () => {
+    try {
+        initApp();
+    } catch (err) {
+        console.error('Tristan OS init error:', err);
     }
-
-    document.addEventListener('click', handleDocumentClick);
-    initDraggableWindows();
-    updateClocks();
-    setInterval(updateClocks, 1000);
-
-    setTimeout(() => {
-        const macView = document.getElementById('view-macosx') || document.getElementById('macOs-latest');
-        if (macView) {
-            const isVisible = window.getComputedStyle(macView).display !== 'none';
-            if (isVisible) {
-                showMacV1Dialog(osInfo.macos);
-            }
-        }
-    }, 1200);
-
 });
 
-// ─── Draggable Windows ────────────────────────────────────────────────────────
+function initApp() {
+    const tristanSection = document.getElementById('tristan-section');
+
+    if (tristanSection) {
+        tristanSection.style.display = 'none';
+    }
+
+    document.querySelectorAll('.os-fullscreen-view.active').forEach(view => {
+        view.classList.remove('active');
+    });
+
+    const mintView = document.getElementById('view-mint');
+    if (mintView) {
+        mintView.classList.add('active');
+    }
+
+    document.removeEventListener('click', handleDocumentClick);
+    document.addEventListener('click', handleDocumentClick);
+
+    initDraggableWindows();
+    updateClocks();
+
+    if (window.__tristanClockInterval) {
+        clearInterval(window.__tristanClockInterval);
+    }
+    window.__tristanClockInterval = setInterval(updateClocks, 1000);
+
+    setTimeout(() => {
+        const macView =
+            document.getElementById('view-macosx') ||
+            document.getElementById('macOs-latest');
+
+        if (!macView) return;
+
+        const styles = window.getComputedStyle(macView);
+        const isVisible =
+            styles.display !== 'none' &&
+            styles.visibility !== 'hidden';
+
+        if (isVisible) {
+            showMacV1Dialog(osInfo.macos);
+        }
+    }, 1200);
+}
+
+// -----------------------------------------------------------------------------
+// Draggable Windows
+// -----------------------------------------------------------------------------
 function initDraggableWindows() {
-    document.querySelectorAll('[data-drag-handle]').forEach(handle => {
-        if (handle.dataset.dragInit) return;    // don't double-attach
-        handle.dataset.dragInit = '1';
+    const handles = document.querySelectorAll('[data-drag-handle]');
+
+    handles.forEach(handle => {
+        if (handle.dataset.dragInit === '1') return;
+
         const winId = handle.getAttribute('data-drag-handle');
-        const win   = document.getElementById(winId);
+        if (!winId) return;
+
+        const win = document.getElementById(winId);
         if (!win) return;
+
+        handle.dataset.dragInit = '1';
         makeDraggable(win, handle);
     });
 }
 
 function makeDraggable(element, handle) {
-    let ox = 0, oy = 0, sx = 0, sy = 0;
-    handle.addEventListener('mousedown', function (e) {
-        if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
-        e.preventDefault();
-        sx = e.clientX; sy = e.clientY;
-        element.style.zIndex = nextZ();
-        document.addEventListener('mousemove', onMove);
-        document.addEventListener('mouseup',   onUp);
-    });
-    function onMove(e) {
-        ox = sx - e.clientX; oy = sy - e.clientY;
-        sx = e.clientX;      sy = e.clientY;
+    if (!element || !handle) return;
+    if (element.dataset.draggableInit === '1' && handle.dataset.dragBound === '1') return;
+
+    handle.dataset.dragBound = '1';
+    element.dataset.draggableInit = '1';
+
+    let startX = 0;
+    let startY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+    let dragging = false;
+
+    const onMouseMove = e => {
+        if (!dragging) return;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
         const parent = element.offsetParent || document.body;
-        const ph = parent.clientHeight || window.innerHeight;
-        const pw = parent.clientWidth  || window.innerWidth;
-        element.style.top  = Math.max(0, Math.min(element.offsetTop  - oy, ph - 40)) + 'px';
-        element.style.left = Math.max(-(element.offsetWidth - 60), Math.min(element.offsetLeft - ox, pw - 60)) + 'px';
-    }
-    function onUp() {
-        document.removeEventListener('mousemove', onMove);
-        document.removeEventListener('mouseup',   onUp);
-    }
+        const parentWidth = parent.clientWidth || window.innerWidth;
+        const parentHeight = parent.clientHeight || window.innerHeight;
+
+        const elementWidth = element.offsetWidth || 0;
+        const elementHeight = element.offsetHeight || 0;
+
+        let newLeft = startLeft + dx;
+        let newTop = startTop + dy;
+
+        newTop = Math.max(0, Math.min(newTop, parentHeight - 40));
+        newLeft = Math.max(-(elementWidth - 60), Math.min(newLeft, parentWidth - 60));
+
+        element.style.left = `${newLeft}px`;
+        element.style.top = `${newTop}px`;
+    };
+
+    const onMouseUp = () => {
+        dragging = false;
+        document.removeEventListener('mousemove', onMouseMove);
+        document.removeEventListener('mouseup', onMouseUp);
+    };
+
+    handle.addEventListener('mousedown', e => {
+        if (e.button !== 0) return;
+        if (e.target.closest('button')) return;
+
+        e.preventDefault();
+
+        const rect = element.getBoundingClientRect();
+        const parent = element.offsetParent || document.body;
+        const parentRect = parent.getBoundingClientRect
+            ? parent.getBoundingClientRect()
+            : { left: 0, top: 0 };
+
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startLeft = rect.left - parentRect.left + parent.scrollLeft;
+        startTop = rect.top - parentRect.top + parent.scrollTop;
+
+        if (!element.style.position || element.style.position === 'static') {
+            element.style.position = 'absolute';
+        }
+
+        element.style.zIndex = String(nextZ());
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+    });
 }
 
 function closeWin(id) {
     const el = document.getElementById(id);
     if (!el) return;
+
     el.style.transition = 'transform 0.15s ease, opacity 0.15s ease';
-    el.style.transform  = 'scale(0.88)';
-    el.style.opacity    = '0';
-    setTimeout(() => { el.style.display = 'none'; }, 160);
+    el.style.transform = 'scale(0.88)';
+    el.style.opacity = '0';
+
+    setTimeout(() => {
+        if (el) {
+            el.style.display = 'none';
+        }
+    }, 160);
 }
 
 function minimizeWin(id) {
     const el = document.getElementById(id);
-    if (el) el.style.display = 'none';
+    if (!el) return;
+    el.style.display = 'none';
 }
 
-// ─── Event Delegation ─────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
+// Event Delegation
+// -----------------------------------------------------------------------------
 function handleDocumentClick(event) {
-    const menuTrigger = event.target.closest('[data-menu]');
+    const target = event.target;
+
+    const menuTrigger = target.closest('[data-menu]');
     if (menuTrigger) {
         event.stopPropagation();
-        toggleMenu(menuTrigger.getAttribute('data-menu'));
+        const menuId = menuTrigger.getAttribute('data-menu');
+        if (menuId) {
+            toggleMenu(menuId);
+        }
         return;
     }
-    const upgradeBtn = event.target.closest('.upgrade-btn');
+
+    const upgradeBtn = target.closest('.upgrade-btn');
     if (upgradeBtn) {
         const os = upgradeBtn.getAttribute('data-os');
-        if (os) { currentOS = os; showNotification(os); }
+        if (os && osInfo[os]) {
+            currentOS = os;
+            showNotification(os);
+        }
         return;
     }
-    if (!event.target.closest('.mint-taskbar, .debian-taskbar, .legacy-taskbar, .win95-taskbar')) {
+    if (
+        !target.closest('.mint-taskbar, .debian-taskbar, .legacy-taskbar, .win95-taskbar') &&
+        !target.closest('.os-notification') &&
+        !target.closest('.win95-dialog')
+    ) {
         closeAllMenus();
     }
 }
 
-// ─── Menu ─────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
+// Menu
+// -----------------------------------------------------------------------------
 function toggleMenu(menuId) {
+    if (!menuId) return;
+
     const target = document.getElementById(menuId);
     if (!target) return;
+
     const isOpen = target.classList.contains('active');
     closeAllMenus();
-    if (!isOpen) target.classList.add('active');
-}
 
-function closeAllMenus() {
-    document.querySelectorAll('.mint-start-menu, .kde-start-menu, .xfce-start-menu, .win95-start-menu')
-        .forEach(m => m.classList.remove('active'));
-}
-
-// ─── Live Clock ───────────────────────────────────────────────────────────────
-function updateClocks() {
-    const now     = new Date();
-    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    const dateStr = now.toLocaleDateString([],  { day: '2-digit', month: '2-digit', year: 'numeric' });
-    document.querySelectorAll('.live-clock').forEach(el => { el.innerHTML = timeStr + '<br>' + dateStr; });
-    document.querySelectorAll('.live-clock-w95').forEach(el => { el.textContent = timeStr; });
-}
-
-// ─── Section Transition ───────────────────────────────────────────────────────
-function showTristanSectionAndScrollToTop() {
-    const adamSection    = document.querySelector('.adam');
-    const tristanSection = document.getElementById('tristan-section');
-    if (adamSection)    adamSection.style.display    = 'none';
-    if (tristanSection) {
-        tristanSection.style.display = 'block';
-        tristanSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(initDraggableWindows, 100);
+    if (!isOpen) {
+        target.classList.add('active');
     }
 }
 
-// ─── Notification System ──────────────────────────────────────────────────────
-function showNotification(osName) {
-    if (!osInfo[osName]) return;
-    const info = osInfo[osName];
+function closeAllMenus() {
+    document
+        .querySelectorAll('.mint-start-menu, .kde-start-menu, .xfce-start-menu, .win95-start-menu')
+        .forEach(menu => {
+            menu.classList.remove('active');
+        });
+}
 
-    if (osName === 'windows95') { showWin95Dialog(info); return; }
+// -----------------------------------------------------------------------------
+// Live Clock
+// -----------------------------------------------------------------------------
+function updateClocks() {
+    const now = new Date();
+
+    const timeStr = now.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+
+    const dateStr = now.toLocaleDateString([], {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+    });
+
+    document.querySelectorAll('.live-clock').forEach(el => {
+        el.innerHTML = `${timeStr}<br>${dateStr}`;
+    });
+
+    document.querySelectorAll('.live-clock-w95').forEach(el => {
+        el.textContent = timeStr;
+    });
+}
+
+// -----------------------------------------------------------------------------
+// Section Transition
+// -----------------------------------------------------------------------------
+function showTristanSectionAndScrollToTop() {
+    const adamSection = document.querySelector('.adam');
+    const tristanSection = document.getElementById('tristan-section');
+
+    if (adamSection) {
+        adamSection.style.display = 'none';
+    }
+
+    if (tristanSection) {
+        tristanSection.style.display = 'block';
+        tristanSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+
+    setTimeout(initDraggableWindows, 100);
+}
+
+function activateView(viewId, scopeSelector) {
+    const nextView = document.getElementById(viewId);
+    if (!nextView) return false;
+
+    let activeViews;
+
+    if (scopeSelector) {
+        const scope = document.querySelector(scopeSelector);
+        activeViews = scope
+            ? scope.querySelectorAll('.os-fullscreen-view.active')
+            : document.querySelectorAll('.os-fullscreen-view.active');
+    } else {
+        activeViews = document.querySelectorAll('.os-fullscreen-view.active');
+    }
+
+    activeViews.forEach(view => {
+        view.classList.remove('active');
+    });
+
+    nextView.classList.add('active');
+    nextView.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+
+    setTimeout(initDraggableWindows, 100);
+    return true;
+}
+
+// -----------------------------------------------------------------------------
+// Notification System
+// -----------------------------------------------------------------------------
+function showNotification(osName) {
+    const info = osInfo[osName];
+    if (!info) return;
+
+    if (osName === 'windows95') {
+        showWin95Dialog(info);
+        return;
+    }
+
+    if (osName === 'macos') {
+        showMacV1Dialog(info);
+        return;
+    }
 
     const container = document.getElementById('notification-container');
+    if (!container && osName !== 'debian') {
+        console.warn('Notification container not found.');
+        return;
+    }
+
+
     const notif = document.createElement('div');
 
     if (osName === 'mint') {
@@ -186,30 +378,39 @@ function showNotification(osName) {
     } else if (osName === 'debian') {
         notif.className = 'os-notification kde-notif';
         notif.innerHTML = buildKdeNotif(info);
-        document.body.appendChild(notif);       // fixed-position, goes on body
+        container.appendChild(notif);
     } else if (osName === 'andere') {
         notif.className = 'os-notification xfce-notif';
         notif.innerHTML = buildXfceNotif(info);
         container.appendChild(notif);
     } else {
-        // macOS V1 (Adam → Tristan) — Classic Mac OS System 1 style dialog
-        showMacV1Dialog(info);
         return;
     }
 
     wireNotifButtons(notif, info, osName);
-    const timer = setTimeout(() => closeNotification(notif), 10000);
-    notif.addEventListener('click', () => clearTimeout(timer));
+
+    const timer = setTimeout(() => {
+        closeNotification(notif);
+    }, 10000);
+
+    notif.addEventListener('click', () => {
+        clearTimeout(timer);
+    });
 }
 
-// ─── Classic Mac OS V1 Dialog (Adam → Tristan) ────────────────────────────────
+// -----------------------------------------------------------------------------
+// Classic Mac OS V1 Dialog
+// -----------------------------------------------------------------------------
 function showMacV1Dialog(info) {
     const existing = document.getElementById('mac-mint-update-popup');
-    if (existing) existing.remove();
+    if (existing) {
+        existing.remove();
+    }
 
     const popup = document.createElement('div');
     popup.id = 'mac-mint-update-popup';
     popup.className = 'macosx-update-dialog visible';
+
     popup.innerHTML = `
         <div class="macosx-dialog-titlebar" id="mac-mint-popup-handle">
             <div class="macosx-dialog-lights">
@@ -239,7 +440,9 @@ function showMacV1Dialog(info) {
     document.body.appendChild(popup);
 
     const handle = popup.querySelector('#mac-mint-popup-handle');
-    if (handle) makeDraggable(popup, handle);
+    if (handle) {
+        makeDraggable(popup, handle);
+    }
 
     const laterBtn = popup.querySelector('#mac-mint-later-btn');
     const upgradeBtn = popup.querySelector('#mac-mint-upgrade-btn');
@@ -258,109 +461,145 @@ function showMacV1Dialog(info) {
     }
 }
 
-
 function closeMacV1Dialog() {
     const popup = document.getElementById('mac-mint-update-popup');
-    if (popup) popup.remove();
+    if (popup) {
+        popup.remove();
+    }
 }
 
-
-// Expose so Ms-DosMenu.js can trigger the dialog on a timer
-window.showMacV1UpgradeDialog = function() {
+// Expose so external JS can trigger it
+window.showMacV1UpgradeDialog = function () {
     showMacV1Dialog(osInfo.macos);
 };
 
-
-// ── HTML builders ─────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
+// HTML Builders
+// -----------------------------------------------------------------------------
 function buildCinnamonNotif(info) {
-    return `<div class="cin-notif-header">
-                <span class="cin-notif-app">🍃 ${info.name}</span>
-                <button class="cin-notif-close">✕</button>
+    return `
+        <div class="cin-notif-header">
+            <span class="cin-notif-app">🍃 ${info.name}</span>
+            <button class="cin-notif-close" type="button">✕</button>
+        </div>
+        <div class="cin-notif-body">
+            <div class="cin-notif-icon">🔄</div>
+            <div class="cin-notif-text">
+                <div class="cin-notif-title">${info.upgradeTitle}</div>
+                <div class="cin-notif-msg">${info.message}</div>
             </div>
-            <div class="cin-notif-body">
-                <div class="cin-notif-icon">🔄</div>
-                <div class="cin-notif-text">
-                    <div class="cin-notif-title">${info.upgradeTitle}</div>
-                    <div class="cin-notif-msg">${info.message}</div>
-                </div>
-            </div>
-            <div class="cin-notif-actions">
-                <button class="cin-notif-btn cin-btn-cancel">Later</button>
-                <button class="cin-notif-btn cin-btn-upgrade">Upgrade to Debian</button>
-            </div>`;
+        </div>
+        <div class="cin-notif-actions">
+            <button class="cin-notif-btn cin-btn-cancel" type="button">Later</button>
+            <button class="cin-notif-btn cin-btn-upgrade" type="button">Upgrade to Debian</button>
+        </div>
+    `;
 }
 
 function buildKdeNotif(info) {
-    return `<div class="kde-notif-header">
-                <span class="kde-notif-icon">🔧</span>
-                <div class="kde-notif-header-text">
-                    <div class="kde-notif-title">${info.upgradeTitle}</div>
-                    <div class="kde-notif-app">${info.name}</div>
-                </div>
-                <button class="kde-notif-close">✕</button>
+    return `
+        <div class="kde-notif-header">
+            <span class="kde-notif-icon">🔧</span>
+            <div class="kde-notif-header-text">
+                <div class="kde-notif-title">${info.upgradeTitle}</div>
+                <div class="kde-notif-app">${info.name}</div>
             </div>
-            <div class="kde-notif-body">${info.message}</div>
-            <div class="kde-notif-actions">
-                <button class="kde-notif-btn kde-btn-cancel">Later</button>
-                <button class="kde-notif-btn kde-btn-upgrade">Upgrade to Legacy ▶</button>
-            </div>`;
+            <button class="kde-notif-close" type="button">✕</button>
+        </div>
+        <div class="kde-notif-body">${info.message}</div>
+        <div class="kde-notif-actions">
+            <button class="kde-notif-btn kde-btn-cancel" type="button">Later</button>
+            <button class="kde-notif-btn kde-btn-upgrade" type="button">Upgrade to Legacy ▶</button>
+        </div>
+    `;
 }
 
 function buildXfceNotif(info) {
-    return `<div class="xfce-notif-header">
-                <span class="xfce-notif-icon">ℹ</span>
-                <span class="xfce-notif-title">${info.upgradeTitle}</span>
-                <button class="xfce-notif-close">✕</button>
-            </div>
-            <div class="xfce-notif-body">${info.message}</div>
-            <div class="xfce-notif-actions">
-                <button class="xfce-notif-btn xfce-btn-cancel">Later</button>
-                <button class="xfce-notif-btn xfce-btn-upgrade">Install Windows 95</button>
-            </div>`;
+    return `
+        <div class="xfce-notif-header">
+            <span class="xfce-notif-icon">ℹ</span>
+            <span class="xfce-notif-title">${info.upgradeTitle}</span>
+            <button class="xfce-notif-close" type="button">✕</button>
+        </div>
+        <div class="xfce-notif-body">${info.message}</div>
+        <div class="xfce-notif-actions">
+            <button class="xfce-notif-btn xfce-btn-cancel" type="button">Later</button>
+            <button class="xfce-notif-btn xfce-btn-upgrade" type="button">Install Windows 95</button>
+        </div>
+    `;
 }
 
-// ── Wire buttons ──────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
+// Notification Buttons
+// -----------------------------------------------------------------------------
 function wireNotifButtons(notif, info, osName) {
-    const closeBtn   = notif.querySelector('.cin-notif-close, .kde-notif-close, .xfce-notif-close, .notification-close');
-    const cancelBtn  = notif.querySelector('.cin-btn-cancel,  .kde-btn-cancel,  .xfce-btn-cancel,  .notification-btn-cancel');
-    const upgradeBtn = notif.querySelector('.cin-btn-upgrade, .kde-btn-upgrade, .xfce-btn-upgrade, .notification-btn-upgrade');
+    if (!notif || !info) return;
 
-    if (closeBtn)  closeBtn.addEventListener('click',  () => closeNotification(notif));
-    if (cancelBtn) cancelBtn.addEventListener('click', () => closeNotification(notif));
+    const closeBtn = notif.querySelector(
+        '.cin-notif-close, .kde-notif-close, .xfce-notif-close, .notification-close'
+    );
+    const cancelBtn = notif.querySelector(
+        '.cin-btn-cancel, .kde-btn-cancel, .xfce-btn-cancel, .notification-btn-cancel'
+    );
+    const upgradeBtn = notif.querySelector(
+        '.cin-btn-upgrade, .kde-btn-upgrade, .xfce-btn-upgrade, .notification-btn-upgrade'
+    );
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            closeNotification(notif);
+        });
+    }
+
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            closeNotification(notif);
+        });
+    }
 
     if (upgradeBtn && info.nextOS) {
-        upgradeBtn.addEventListener('click', () => {
+        upgradeBtn.addEventListener('click', e => {
+            e.stopPropagation();
             closeNotification(notif);
+
             if (osName === 'macos') {
                 showTristanSectionAndScrollToTop();
-            } else {
-                document.querySelectorAll('.os-fullscreen-view.active')
-                    .forEach(v => v.classList.remove('active'));
-                const next = document.getElementById('view-' + info.nextOS);
-                if (next) {
-                    next.classList.add('active');
-                    next.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    setTimeout(initDraggableWindows, 100);
-                }
+                return;
             }
+
+            const nextId = `view-${info.nextOS}`;
+            activateView(nextId);
         });
     }
 }
 
 function closeNotification(notification) {
     if (!notification || !notification.parentNode) return;
+
     notification.classList.add('notif-closing');
+
     setTimeout(() => {
-        if (notification.parentNode) notification.parentNode.removeChild(notification);
+        if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+        }
     }, 320);
 }
 
-// ─── Win95 Modal Dialog (Windows XP upgrade) ──────────────────────────────────
+// -----------------------------------------------------------------------------
+// Win95 Modal Dialog
+// -----------------------------------------------------------------------------
 function showWin95Dialog(info) {
-    const existing    = document.getElementById('win95-update-dialog');
-    const existingOvl = document.getElementById('win95-dlg-overlay');
-    if (existing)    existing.remove();
-    if (existingOvl) existingOvl.remove();
+    const existingDialog = document.getElementById('win95-update-dialog');
+    const existingOverlay = document.getElementById('win95-dlg-overlay');
+
+    if (existingDialog) {
+        existingDialog.remove();
+    }
+    if (existingOverlay) {
+        existingOverlay.remove();
+    }
 
     const overlay = document.createElement('div');
     overlay.id = 'win95-dlg-overlay';
@@ -369,11 +608,12 @@ function showWin95Dialog(info) {
     const dialog = document.createElement('div');
     dialog.id = 'win95-update-dialog';
     dialog.className = 'win95-dialog';
+
     dialog.innerHTML = `
         <div class="win95-dialog-titlebar" id="win95-dlg-handle">
             <span class="win95-dialog-titletext">Windows Update</span>
             <div class="win95-dialog-title-btns">
-                <button class="win95-win-btn win95-dialog-xbtn" onclick="closeWin95Dialog()">✕</button>
+                <button class="win95-win-btn win95-dialog-xbtn" type="button" onclick="closeWin95Dialog()">✕</button>
             </div>
         </div>
         <div class="win95-dialog-body">
@@ -387,39 +627,76 @@ function showWin95Dialog(info) {
             </div>
         </div>
         <div class="win95-dialog-footer">
-            <button class="win95-dialog-btn" id="win95-upgrade-ok-btn">OK</button>
-            <button class="win95-dialog-btn" onclick="closeWin95Dialog()">Cancel</button>
-        </div>`;
+            <button class="win95-dialog-btn" id="win95-upgrade-ok-btn" type="button">OK</button>
+            <button class="win95-dialog-btn" type="button" onclick="closeWin95Dialog()">Cancel</button>
+        </div>
+    `;
 
     document.body.appendChild(overlay);
     document.body.appendChild(dialog);
 
-    // OK button transitions to Windows XP (natan-section)
-    document.getElementById('win95-upgrade-ok-btn').addEventListener('click', () => {
-        closeWin95Dialog();
-        const tristanSection = document.getElementById('tristan-section');
-        const natanSection   = document.getElementById('natan-section');
-        const xpView         = document.getElementById('view-windowsxp');
+    const okBtn = document.getElementById('win95-upgrade-ok-btn');
+    if (okBtn) {
+        okBtn.addEventListener('click', () => {
+            closeWin95Dialog();
 
-        if (tristanSection) tristanSection.style.display = 'none';
-        if (natanSection)   natanSection.classList.add('active');
-        if (xpView) {
-            document.querySelectorAll('#natan-section .os-fullscreen-view.active')
-                .forEach(v => v.classList.remove('active'));
-            xpView.classList.add('active');
-        }
-    });
+            const tristanSection = document.getElementById('tristan-section');
+            const natanSection = document.getElementById('natan-section');
+            const xpView = document.getElementById('view-windowsxp');
 
-    // The dialog is also draggable
+            if (tristanSection) {
+                tristanSection.style.display = 'none';
+            }
+
+            if (natanSection) {
+                natanSection.classList.add('active');
+                natanSection.style.display = 'block';
+            }
+
+            if (xpView) {
+                document
+                    .querySelectorAll('#natan-section .os-fullscreen-view.active')
+                    .forEach(view => {
+                        view.classList.remove('active');
+                    });
+
+                xpView.classList.add('active');
+                xpView.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    }
+
     const handle = document.getElementById('win95-dlg-handle');
-    if (handle) makeDraggable(dialog, handle);
+    if (handle) {
+        makeDraggable(dialog, handle);
+    }
 
     overlay.addEventListener('click', closeWin95Dialog);
 }
 
 function closeWin95Dialog() {
-    const d = document.getElementById('win95-update-dialog');
-    const o = document.getElementById('win95-dlg-overlay');
-    if (d) d.remove();
-    if (o) o.remove();
+    const dialog = document.getElementById('win95-update-dialog');
+    const overlay = document.getElementById('win95-dlg-overlay');
+
+    if (dialog) {
+        dialog.remove();
+    }
+    if (overlay) {
+        overlay.remove();
+    }
 }
+
+// -----------------------------------------------------------------------------
+// Expose globals for inline HTML / external scripts
+// -----------------------------------------------------------------------------
+window.closeWin = closeWin;
+window.minimizeWin = minimizeWin;
+window.closeMacV1Dialog = closeMacV1Dialog;
+window.closeWin95Dialog = closeWin95Dialog;
+window.showNotification = showNotification;
+window.toggleMenu = toggleMenu;
+window.closeAllMenus = closeAllMenus;
+window.showTristanSectionAndScrollToTop = showTristanSectionAndScrollToTop;

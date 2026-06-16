@@ -733,6 +733,109 @@ html, body {
 
 /* mint */
 /* ===== Linux Mint — Cinnamon Desktop Environment ===== */
+/* ===== Tristan section — view container & stacking ===== */
+.tristan {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Each OS "screen" fills the section and stacks in the same spot */
+.os-fullscreen-view {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: none;           /* hidden by default */
+}
+
+/* Only the active OS is visible */
+.os-fullscreen-view.active {
+    display: block;
+}
+
+/* The desktop area inside each view */
+.os-desktop {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+/* =========================================================
+   Tristan desktop upgrade icons - make them large, visible,
+   and fully clickable above other desktop elements
+   ========================================================= */
+
+.tristan .upgrade-btn,
+.tristan .tristan-upgrade-icon {
+    position: relative;
+    z-index: 300;
+    pointer-events: auto;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tristan .os-desktop-icon.tristan-upgrade-icon,
+.tristan .win95-icon.tristan-upgrade-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 96px;
+    min-height: 92px;
+    padding: 8px 6px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.tristan .os-desktop-icon.tristan-upgrade-icon:hover,
+.tristan .win95-icon.tristan-upgrade-icon:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.tristan .os-desktop-icon.tristan-upgrade-icon:active,
+.tristan .win95-icon.tristan-upgrade-icon:active {
+    transform: scale(0.98);
+}
+
+.tristan .os-desktop-icon-glyph,
+.tristan .win95-icon-glyph {
+    font-size: 34px;
+    line-height: 1;
+    margin-bottom: 6px;
+    pointer-events: none;
+}
+
+.tristan .os-desktop-icon-label,
+.tristan .win95-icon-label {
+    display: block;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* keep icon groups above windows/background clutter */
+.mint-desktop-icons,
+.kde-desktop-icons,
+.xfce-desktop-icons,
+.win95-icons {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 250;
+}
+
+/* spacing for Tristan icon containers */
+.mint-desktop-icons,
+.kde-desktop-icons,
+.xfce-desktop-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
 
 #view-mint {
     font-family: 'Ubuntu', 'Noto Sans', Arial, sans-serif;
@@ -2273,6 +2376,306 @@ html, body {
     border-right: 2px solid #fff;
     border-bottom: 2px solid #fff;
 }
+/* =========================================
+   Tristan notifications
+   ========================================= */
+#notification-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999999;
+}
+
+#notification-container .os-notification {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 360px;
+    max-width: calc(100vw - 36px);
+    pointer-events: auto;
+    box-sizing: border-box;
+    animation: tristanNotifIn 0.22s ease-out;
+}
+
+@keyframes tristanNotifIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.os-notification.notif-closing {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+/* Cinnamon / Mint */
+.cinnamon-notif {
+    background: #2b2b2b;
+    color: #f2f2f2;
+    border: 1px solid #4b4b4b;
+    border-radius: 10px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    overflow: hidden;
+}
+
+.cin-notif-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #232323;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.cin-notif-app {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d8d8d8;
+}
+
+.cin-notif-close {
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0;
+}
+.cin-notif-close:hover { color: #fff; }
+
+.cin-notif-body {
+    display: flex;
+    gap: 12px;
+    padding: 14px 12px 8px;
+}
+
+.cin-notif-icon {
+    font-size: 24px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.cin-notif-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.cin-notif-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.cin-notif-msg {
+    font-size: 12px;
+    color: #c8c8c8;
+    line-height: 1.45;
+}
+
+.cin-notif-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 10px 12px 12px;
+}
+
+.cin-notif-btn {
+    border: 1px solid #555;
+    background: #3a3a3a;
+    color: #fff;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+.cin-notif-btn:hover { background: #4a4a4a; }
+
+.cin-btn-upgrade {
+    background: #8ebe3d;
+    border-color: #8ebe3d;
+    color: #fff;
+}
+.cin-btn-upgrade:hover {
+    background: #9fce49;
+    border-color: #9fce49;
+}
+
+/* KDE / Debian */
+.kde-notif {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 360px;
+    max-width: calc(100vw - 36px);
+    background: rgba(30, 33, 40, 0.98);
+    color: #e7e7e7;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    overflow: hidden;
+    z-index: 999999;
+    animation: tristanNotifIn 0.22s ease-out;
+}
+
+.kde-notif-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 12px 8px;
+    background: #171b22;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.kde-notif-icon {
+    font-size: 18px;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.kde-notif-header-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.kde-notif-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.kde-notif-app {
+    font-size: 11px;
+    color: #9aa4b2;
+    margin-top: 2px;
+}
+
+.kde-notif-close {
+    background: none;
+    border: none;
+    color: #99a;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+}
+.kde-notif-close:hover { color: #fff; }
+
+.kde-notif-body {
+    padding: 12px;
+    font-size: 12px;
+    color: #d6d6d6;
+    line-height: 1.5;
+}
+
+.kde-notif-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0 12px 12px;
+}
+
+.kde-notif-btn {
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+.kde-notif-btn:hover { background: rgba(255,255,255,0.12); }
+
+.kde-btn-upgrade {
+    background: rgba(61,174,233,0.24);
+    border-color: rgba(61,174,233,0.5);
+}
+.kde-btn-upgrade:hover {
+    background: rgba(61,174,233,0.34);
+}
+
+/* XFCE / Legacy */
+.xfce-notif {
+    background: #f0ece4;
+    color: #222;
+    border: 1px solid #7a8a9a;
+    box-shadow: 4px 4px 16px rgba(0,0,0,0.35);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.xfce-notif-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: linear-gradient(180deg, #506a8a 0%, #3b5470 100%);
+    color: #fff;
+}
+
+.xfce-notif-icon {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.xfce-notif-title {
+    flex: 1;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.xfce-notif-close {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.xfce-notif-body {
+    padding: 12px 10px 8px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.xfce-notif-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0 10px 10px;
+}
+
+.xfce-notif-btn {
+    font: inherit;
+    font-size: 12px;
+    padding: 5px 10px;
+    cursor: pointer;
+    color: #222;
+    background: #ece7de;
+    border: 1px solid #8c98a4;
+    border-radius: 2px;
+}
+.xfce-notif-btn:hover {
+    background: #dfe7f1;
+}
+
+.xfce-btn-upgrade {
+    background: #4a6484;
+    border-color: #3b5470;
+    color: #fff;
+}
+.xfce-btn-upgrade:hover {
+    background: #5b7698;
+}
+
 
 /* wXP */
 /* ===== Windows XP — Luna Theme ===== */
