@@ -90,7 +90,9 @@ $commentCount = isset($comments) ? count($comments) : 0;
                 <div class="dv-layout">
                     <aside class="dv-user-card">
                         <div class="dv-avatar has-avatar" style="background-image:url('<?= htmlspecialchars((string) ($post['author_avatar_url'] ?? '../../media/images/Form/defaltProfile.png'), ENT_QUOTES, 'UTF-8') ?>'); background-size:cover; background-position:center; background-repeat:no-repeat;"></div>
-                        <div class="dv-username-bar">@<?= htmlspecialchars((string) $post['username'], ENT_QUOTES, 'UTF-8') ?></div>
+                        <div class="dv-username-bar">
+                            <a href="forum_profile.php?user_id=<?= urlencode((string) ($post['user_id'] ?? 0)) ?>" style="color:inherit; text-decoration:none;">@<?= htmlspecialchars((string) $post['username'], ENT_QUOTES, 'UTF-8') ?></a>
+                        </div>
                         <div class="dv-user-meta">
                             <div class="dv-meta-line">Published: <?= htmlspecialchars((string) $post['created_at'], ENT_QUOTES, 'UTF-8') ?></div>
                             <div class="dv-meta-line">Status: <?= (int) $post['is_published'] === 1 ? 'Public' : 'Draft' ?></div>
@@ -157,7 +159,7 @@ $commentCount = isset($comments) ? count($comments) : 0;
                                             ></div>
                                             <div class="dv-comment-body">
                                                 <div class="dv-comment-meta">
-                                                    <span class="dv-comment-author">@<?= htmlspecialchars((string) $comment['username'], ENT_QUOTES, 'UTF-8') ?></span>
+                                                    <a class="dv-comment-author" href="forum_profile.php?user_id=<?= urlencode((string) ($comment['user_id'] ?? 0)) ?>" style="color:inherit; text-decoration:none;">@<?= htmlspecialchars((string) $comment['username'], ENT_QUOTES, 'UTF-8') ?></a>
                                                     <span class="dv-comment-time"><?= htmlspecialchars((string) $comment['created_at'], ENT_QUOTES, 'UTF-8') ?></span>
                                                 </div>
                                                 <div class="dv-comment-text"><?= nl2br(htmlspecialchars((string) $comment['body'], ENT_QUOTES, 'UTF-8')) ?></div>

@@ -95,7 +95,7 @@ $profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_crea
             <a class="nav-btn " href="forum_homepage.php">🏠 Home</a>
             <a class="nav-btn active" href="forum_posts.php">📋 Posts</a>
             <a class="nav-btn" href="forum_post_create.php">✍️ Create Post</a>
-            <a class="nav-btn" href="forum_search.php">🔍 Browse</a>
+            <button class="nav-btn">🔍 Browse</button>
             <button class="nav-btn">👥 Members</button>
             <button class="nav-btn">📢 News</button>
             <button class="nav-btn">⚙️ Settings</button>
@@ -113,6 +113,7 @@ $profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_crea
                 <div class="posts-grid">
                     <?php foreach ($postItems as $post): ?>
                         <?php $postUrl = 'forum_detail.php?id=' . urlencode((string) $post['id']); ?>
+                        <?php $authorProfileUrl = 'forum_profile.php?user_id=' . urlencode((string) ($post['user_id'] ?? 0)); ?>
                         <a class="post-card" href="<?= htmlspecialchars($postUrl, ENT_QUOTES, 'UTF-8') ?>" style="text-decoration:none; color:inherit; display:block;">
                             <div class="card-header-strip" style="display:flex; align-items:center; justify-content:flex-start;">
                                 <img
@@ -123,7 +124,11 @@ $profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_crea
                                 >
                                 <div class="card-meta" style="display:flex; flex-direction:column; align-items:flex-start; justify-content:center; text-align:left; min-width:0; flex:1;">
                                     <span class="meta-title" style="display:block; width:100%; text-align:left;"><?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?></span>
-                                    <span class="meta-sub" style="display:block; width:100%; text-align:left;">@<?= htmlspecialchars($post['username'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span
+                                        class="meta-sub"
+                                        style="display:block; width:100%; text-align:left; text-decoration:underline; cursor:pointer;"
+                                        onclick="event.preventDefault(); event.stopPropagation(); window.location.href='<?= htmlspecialchars($authorProfileUrl, ENT_QUOTES, 'UTF-8') ?>';"
+                                    >@<?= htmlspecialchars($post['username'], ENT_QUOTES, 'UTF-8') ?></span>
                                 </div>
                             </div>
                             <div class="card-body">
