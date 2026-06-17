@@ -77,6 +77,10 @@ $profileUrl = $profileUrl ?? 'forum_account_creation.php';
                     <button class="theme-option" onclick="setTheme('ussr')">
                         ☭ Communism
                     </button>
+                    <button class="theme-option" onclick="setTheme('base-Blue')">
+                        Base-Blue
+                    </button>
+
                 </div>
             </div>
             <div class="profile-pic" title="Profile Picture" data-profile-url="<?= htmlspecialchars($profileUrl ?? 'forum_account_creation.php', ENT_QUOTES, 'UTF-8') ?>" data-avatar-url="<?= htmlspecialchars($headerAvatarUrl ?? '../../media/images/Form/defaltProfile.png', ENT_QUOTES, 'UTF-8') ?>"></div>
