@@ -5222,23 +5222,20 @@ html, body {
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
 }
 
-.mac-window {
+.mac1-window {
     position: absolute;
-    top: 150px;
-    left: 200px;
-    width: 850px;
-    height: 600px;
-    background: rgba(30, 30, 30, 0.7);
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(40px);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+    background: #fff;
+    border: 1px solid #000;
+    box-shadow: 1px 1px 0 #000;
+    display: flex;
     flex-direction: column;
-    overflow: hidden;
-    color: #fff;
-    z-index: 5000;
-    display: none;
+    z-index: 10;
+
+    width: 1200px;
+    height: 800px;
+
+    max-width: calc(100% - 24px);
+    max-height: calc(100% - 40px);
 }
 
 .mac-window.active {
@@ -6082,3 +6079,147 @@ html, body {
 .forum-btn:hover { background: #d0e4f7; border-color: #0078d4; }
 .forum-btn-primary { background: #0078d4; color: #fff; border-color: #0078d4; }
 .forum-btn-primary:hover { background: #106ebe; border-color: #106ebe; }
+
+.mac1-note-body {
+    padding: 100px 14px;
+    background: #fff;
+    font-family: 'Geneva', 'VT323', monospace;
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-y: auto;
+    height: 100%;
+    max-height: none;
+}
+
+
+/* Windows */
+.mac1-window {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #000;
+    box-shadow: 1px 1px 0 #000;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 75vw;
+    height: 75vh;
+
+    min-width: 900px;
+    min-height: 650px;
+
+    max-width: calc(100% - 24px);
+    max-height: calc(100% - 40px);
+
+    z-index: 10;
+}
+
+.mac1-window.mac1-front {
+    z-index: 30;
+}
+
+/* Notepad body */
+.mac1-note-body {
+    flex: 1;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 1px 1px;
+    background: #fff;
+
+    font-family: 'Geneva', 'VT323', monospace;
+    font-size: 20px;
+    text-align: left;
+    line-height: 1.5;
+
+    white-space: pre-wrap;
+    overflow-y: auto;
+
+    max-height: none;
+}
+
+.mac1-note-body::-webkit-scrollbar {
+    width: 14px;
+}
+
+.mac1-note-body::-webkit-scrollbar-thumb {
+    background: #000;
+    border: 3px solid #fff;
+}
+
+.mac1-h {
+    font-weight: bold;
+}
+
+.mac1-rule {
+    color: #000;
+}
+
+/* MacPaint */
+.mac1-paint-area {
+    display: flex;
+
+    flex: 1;
+
+    width: 100%;
+    height: 100%;
+
+    background: #fff;
+}
+
+.mac1-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    padding: 4px;
+
+    border-right: 1px solid #000;
+    background: #fff;
+
+    flex-shrink: 0;
+}
+
+.macosV1_InfoText{
+    width: 100%;
+    text-align: left;
+}
+
+.mac1-tool {
+    width: 28px;
+    height: 28px;
+
+    border: 1px solid #000;
+    background: #fff;
+
+    cursor: pointer;
+
+    font-size: 14px;
+    line-height: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mac1-tool.selected {
+    background: #000;
+    color: #fff;
+}
+
+.mac1-canvas {
+    flex: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    background: #fff;
+    cursor: crosshair;
+
+    image-rendering: pixelated;
+    touch-action: none;
+}
