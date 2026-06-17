@@ -173,17 +173,15 @@ $searchQuery = isset($query) ? (string) $query : '';
                             <div class="posts-grid">
                                 <?php foreach ($postItems as $post): ?>
                                     <?php $postUrl = 'forum_detail.php?id=' . urlencode((string) $post['id']); ?>
-                                    <a class="post-card" href="<?= htmlspecialchars($postUrl, ENT_QUOTES, 'UTF-8') ?>" style="text-decoration:none; color:inherit; display:block;">
-                                        <div class="card-header-strip" style="display:flex; align-items:center; justify-content:flex-start;">
-                                            <img
-                                                    class="avatar"
-                                                    src="<?= htmlspecialchars((string) ($post['author_avatar_url'] ?? '../../media/images/Form/defaltProfile.png'), ENT_QUOTES, 'UTF-8') ?>"
-                                                    alt="User"
-                                                    onerror="this.onerror=null;this.src='../../media/images/Form/defaltProfile.png';"
-                                            >
-                                            <div class="card-meta" style="display:flex; flex-direction:column; align-items:flex-start; justify-content:center; text-align:left; min-width:0; flex:1;">
-                                                <span class="meta-title" style="display:block; width:100%; text-align:left;"><?= htmlspecialchars((string) $post['title'], ENT_QUOTES, 'UTF-8') ?></span>
-                                                <span class="meta-sub" style="display:block; width:100%; text-align:left;">@<?= htmlspecialchars((string) $post['username'], ENT_QUOTES, 'UTF-8') ?></span>
+                                    <a class="post-card" href="<?= htmlspecialchars($postUrl, ENT_QUOTES, 'UTF-8') ?>">
+                                        <div class="card-header-strip">
+                                            <img class="avatar"
+                                                 src="<?= htmlspecialchars((string) ($post['author_avatar_url'] ?? '../../media/images/Form/defaltProfile.png'), ENT_QUOTES, 'UTF-8') ?>"
+                                                 alt="User"
+                                                 onerror="this.onerror=null;this.src='../../media/images/Form/defaltProfile.png';">
+                                            <div class="card-meta">
+                                                <span class="meta-title"><?= htmlspecialchars((string) $post['title'], ENT_QUOTES, 'UTF-8') ?></span>
+                                                <span class="meta-sub">@<?= htmlspecialchars((string) $post['username'], ENT_QUOTES, 'UTF-8') ?></span>
                                             </div>
                                         </div>
                                         <div class="card-body">
@@ -197,6 +195,7 @@ $searchQuery = isset($query) ? (string) $query : '';
                                             <span class="card-tag">Open</span>
                                         </div>
                                     </a>
+
                                 <?php endforeach; ?>
                             </div>
                         </div>
