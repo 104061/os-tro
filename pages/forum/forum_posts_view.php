@@ -95,7 +95,7 @@ $profileTarget = isset($profileUrl) ? (string) $profileUrl : 'forum_account_crea
             <a class="nav-btn " href="forum_homepage.php">🏠 Home</a>
             <a class="nav-btn active" href="forum_posts.php">📋 Posts</a>
             <a class="nav-btn" href="forum_post_create.php">✍️ Create Post</a>
-            <button class="nav-btn">🔍 Browse</button>
+            <a class="nav-btn" href="forum_search.php">🔍 Browse</a>
             <button class="nav-btn">👥 Members</button>
             <button class="nav-btn">📢 News</button>
             <button class="nav-btn">⚙️ Settings</button>
