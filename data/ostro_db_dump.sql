@@ -17,11 +17,13 @@ CREATE TABLE IF NOT EXISTS profiles
     display_name TEXT,
     bio          TEXT,
     avatar_path  TEXT,
-    banner_path  TEXT,
-    theme_json   TEXT,
-    created_at   TEXT    NOT NULL DEFAULT (datetime('now')),
-    updated_at   TEXT    NOT NULL DEFAULT (datetime('now')),
-    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+    banner_path    TEXT,
+    theme_json     TEXT,
+    pinned_post_id INTEGER,
+    created_at     TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at     TEXT    NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY (pinned_post_id) REFERENCES forum_posts (id) ON DELETE SET NULL
 );
 CREATE TABLE IF NOT EXISTS profile_links
 (
