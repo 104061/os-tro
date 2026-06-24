@@ -59,6 +59,9 @@ $comments = fetchComments($pdo, $postId);
 $postMedia = fetchPostMedia($pdo, $postId);
 $renderedBodyHtml = sanitizePostBodyHtml((string) $post['body']);
 
+$currentTheme = isset($_COOKIE['forum_theme']) && in_array($_COOKIE['forum_theme'], ['aero','aqua','eco','miku','teto','neru','ussr'], true)
+    ? (string) $_COOKIE['forum_theme'] : 'aero';
+
 include_once __DIR__ . '/forum_detail_view.php';
 
 function fetchPost(PDO $pdo, int $postId): ?array

@@ -30,6 +30,7 @@ $themeLabels = [
     <link rel="stylesheet" href="../css/forum/forum.css">
     <link rel="stylesheet" href="../css/forum/forum_settings.css">
     <script src="../javascript/forum_settings.js" defer></script>
+    <script src="../javascript/forum_account_creation.js" defer></script>
 </head>
 <body
         data-theme="<?= htmlspecialchars($currentTheme, ENT_QUOTES, 'UTF-8') ?>"
@@ -68,7 +69,7 @@ $themeLabels = [
 
         <div class="header-right">
             <div class="theme-dropdown">
-                <button class="theme-btn" id="themeBtn" type="button">🎨 Theme ▾</button>
+                <button class="theme-btn" id="themeBtn" type="button" hidden>🎨 Theme ▾</button>
                 <div class="theme-menu" id="themeMenu">
                     <?php foreach ($themeLabels as $value => $label): ?>
                         <button
@@ -85,6 +86,7 @@ $themeLabels = [
             <div
                     class="profile-pic"
                     title="Profile Picture"
+                    data-profile-url="<?= htmlspecialchars($profileUrl, ENT_QUOTES, 'UTF-8') ?>"
                     data-avatar-url="<?= htmlspecialchars($headerAvatarUrl, ENT_QUOTES, 'UTF-8') ?>"
             ></div>
         </div>
@@ -92,11 +94,11 @@ $themeLabels = [
 
     <div class="window-body">
         <nav class="sidebar-nav">
-            <a class="nav-btn active" href="forum_homepage.php">🏠 Home</a>
+            <a class="nav-btn" href="forum_homepage.php">🏠 Home</a>
             <a class="nav-btn" href="forum_posts.php">📋 Posts</a>
             <a class="nav-btn" href="forum_post_create.php">✍️ Create Post</a>
             <a class="nav-btn" href="forum_search.php">🔍 Browse</a>
-            <a class="nav-btn" href="forum_settings.php">⚙️ Settings</a>
+            <a class="nav-btn active " href="forum_settings.php">⚙️ Settings</a>
         </nav>
 
         <div class="posts-panel settings-page-panel">

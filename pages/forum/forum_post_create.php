@@ -58,6 +58,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+$currentTheme = isset($_COOKIE['forum_theme']) && in_array($_COOKIE['forum_theme'], ['aero','aqua','eco','miku','teto','neru','ussr'], true)
+    ? (string) $_COOKIE['forum_theme'] : 'aero';
+
 include __DIR__ . '/forum_post_create_view.php';
 
 function extractUploadedImagePaths(string $bodyHtml): array

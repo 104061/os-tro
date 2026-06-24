@@ -1172,3 +1172,68 @@ body[data-theme="profile"] .window {
         width: 100%;
     }
 }
+
+/* ── Edit / View mode toggle ──────────────────────────────── */
+.profile-mode-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 14px 0;
+}
+
+.profile-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    color: var(--profile-text, #1d2f52);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s, box-shadow 0.18s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.profile-mode-toggle:hover {
+    background: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.13);
+}
+
+/* When in edit mode, tint the button accent */
+.profile-shell.is-edit-mode .profile-mode-toggle {
+    background: linear-gradient(135deg, var(--profile-accent, #4f8dff), var(--profile-accent-dark, #2e67d8));
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #fff;
+}
+
+/* ── View-mode: hide edit controls ───────────────────────── */
+.profile-shell:not(.is-edit-mode) .profile-accent-form,
+.profile-shell:not(.is-edit-mode) .profile-bio-form,
+.profile-shell:not(.is-edit-mode) .profile-pin-post-form {
+    display: none;
+}
+
+/* Hide clickable cursor on media when not in edit mode */
+.profile-shell:not(.is-edit-mode) .is-clickable-profile-media {
+    cursor: default !important;
+}
+
+/* In edit mode, show cursor */
+.profile-shell.is-edit-mode .is-clickable-profile-media {
+    cursor: pointer !important;
+}
+
+/* ── View-mode bio placeholder ────────────────────────────── */
+/* Always hide the view-only bio in edit mode */
+.profile-shell.is-edit-mode .profile-user-bio-view {
+    display: none;
+}
+
+/* In view mode, the empty placeholder is muted */
+.profile-shell:not(.is-edit-mode) .profile-user-bio-view--empty {
+    opacity: 0.55;
+    font-style: italic;
+}

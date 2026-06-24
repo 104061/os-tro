@@ -465,4 +465,7 @@ function handleProfileImageUpload(PDO $pdo, int $userId, string $target, $file):
     return ['success' => true, 'error' => ''];
 }
 
+$currentTheme = isset($_COOKIE['forum_theme']) && in_array($_COOKIE['forum_theme'], ['aero','aqua','eco','miku','teto','neru','ussr'], true)
+    ? (string) $_COOKIE['forum_theme'] : 'aero';
+
 require __DIR__ . '/forum_profile_view.php';

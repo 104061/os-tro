@@ -32,5 +32,8 @@ function getForumPosts(PDO $pdo): array
     return $rows;
 }
 
+$currentTheme = isset($_COOKIE['forum_theme']) && in_array($_COOKIE['forum_theme'], ['aero','aqua','eco','miku','teto','neru','ussr'], true)
+    ? (string) $_COOKIE['forum_theme'] : 'aero';
+
 include __DIR__ . '/forum_posts_view.php';
 

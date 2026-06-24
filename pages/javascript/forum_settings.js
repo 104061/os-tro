@@ -84,6 +84,13 @@ function runThemeTransition(theme) {
 }
 
 function setTheme(theme) {
+    // Persist to cookie (read by PHP on every page load).
+    const maxAge = 60 * 60 * 24 * 365;
+    document.cookie = 'forum_theme=' + encodeURIComponent(theme) +
+        '; path=/; max-age=' + maxAge + '; SameSite=Lax';
+    // Keep localStorage in sync so other scripts (forum_account_creation.js)
+    // that read from localStorage don't re-apply a stale theme on the next load.
+    try { localStorage.setItem('ostro_forum_theme', theme); } catch (e) {}
     runThemeTransition(theme);
 }
 
@@ -150,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (themeSelect) {
         themeSelect.addEventListener('change', function () {
-            runThemeTransition(themeSelect.value);
+            setTheme(themeSelect.value);
         });
     }
 
@@ -207,6 +214,17 @@ document.addEventListener('DOMContentLoaded', function () {
             profilePic.style.backgroundPosition = 'center';
             profilePic.classList.add('has-avatar');
         }
+    }
+
+    // forum_account_creation.js fires its own DOMContentLoaded before this one
+    // and re-applies the theme from localStorage, which may differ from the
+    // server-set cookie. Re-apply the cookie value here so it always wins.
+    const cookieTheme = (document.cookie.split(';')
+        .map(function (c) { return c.trim(); })
+        .find(function (c) { return c.startsWith('forum_theme='); }) || '')
+        .replace('forum_theme=', '');
+    if (cookieTheme) {
+        body.setAttribute('data-theme', decodeURIComponent(cookieTheme));
     }
 
     updateThemeOptionState(body.getAttribute('data-theme') || 'aero');

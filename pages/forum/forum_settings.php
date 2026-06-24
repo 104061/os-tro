@@ -137,6 +137,7 @@ switch ((string) ($_GET['saved'] ?? '')) {
 $currentUser = ForumAuth::currentUser($pdo) ?? $currentUser;
 $currentUsername = (string) ($currentUser['username'] ?? 'username');
 $headerAvatarUrl = ForumMediaPaths::forumHeaderAvatarUrl($currentUser);
+$profileUrl = 'forum_profile.php';
 
 require __DIR__ . '/forum_settings_view.php';
 

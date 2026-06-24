@@ -30,9 +30,10 @@ $pinnedPostId = (int) ($profile['pinned_post_id'] ?? 0);
     <!--    added this to make sure your ai does not touch my script at all, also do not touch -->
     <!--    account creation at all, this includes the view or any css scripts to it-->
     <script src="../javascript/forum_account_creation.js" defer></script>
+    <script src="../javascript/forum_settings.js" defer></script>
     <script src="../javascript/forum_profile_editor.js" defer></script>
 </head>
-<body data-theme="blue">
+<body data-theme="<?= htmlspecialchars($currentTheme, ENT_QUOTES, 'UTF-8') ?>">
 
 <div class="window">
     <div class="window-header">
@@ -65,15 +66,15 @@ $pinnedPostId = (int) ($profile['pinned_post_id'] ?? 0);
 
         <div class="header-right">
             <div class="theme-dropdown">
-                <button class="theme-btn" id="themeBtn" onclick="toggleThemeMenu(event)" hidden>🎨 Theme ▾</button>
+                <button class="theme-btn" id="themeBtn" hidden>🎨 Theme ▾</button>
                 <div class="theme-menu" id="themeMenu">
-                    <button class="theme-option" onclick="setTheme('aero')">🌿 Frutiger Aero</button>
-                    <button class="theme-option" onclick="setTheme('eco')">🌳 Frutiger Eco</button>
-                    <button class="theme-option" onclick="setTheme('aqua')">🌊 Frutiger Aqua</button>
-                    <button class="theme-option" onclick="setTheme('miku')">🎶 Hatsune Miku</button>
-                    <button class="theme-option" onclick="setTheme('teto')">🥖 Kasane Teto</button>
-                    <button class="theme-option" onclick="setTheme('neru')">🤳 Akita Neru</button>
-                    <button class="theme-option" onclick="setTheme('ussr')">☭ Communism</button>
+                    <button class="theme-option">🌿 Frutiger Aero</button>
+                    <button class="theme-option">🌳 Frutiger Eco</button>
+                    <button class="theme-option">🌊 Frutiger Aqua</button>
+                    <button class="theme-option">🎶 Hatsune Miku</button>
+                    <button class="theme-option">🥖 Kasane Teto</button>
+                    <button class="theme-option">🤳 Akita Neru</button>
+                    <button class="theme-option">☭ Communism</button>
                 </div>
             </div>
 
@@ -88,7 +89,7 @@ $pinnedPostId = (int) ($profile['pinned_post_id'] ?? 0);
 
     <div class="window-body">
         <nav class="sidebar-nav">
-            <a class="nav-btn active" href="forum_homepage.php">🏠 Home</a>
+            <a class="nav-btn" href="forum_homepage.php">🏠 Home</a>
             <a class="nav-btn" href="forum_posts.php">📋 Posts</a>
             <a class="nav-btn" href="forum_post_create.php">✍️ Create Post</a>
             <a class="nav-btn" href="forum_search.php">🔍 Browse</a>
@@ -118,6 +119,14 @@ $pinnedPostId = (int) ($profile['pinned_post_id'] ?? 0);
             <?php endif; ?>
 
             <div class="profile-shell" style="--profile-accent: <?= htmlspecialchars($accentColor, ENT_QUOTES, 'UTF-8') ?>; --profile-accent-dark: <?= htmlspecialchars($accentDark, ENT_QUOTES, 'UTF-8') ?>;">
+                <?php if ($isOwnProfile): ?>
+                    <div class="profile-mode-bar">
+                        <button type="button" class="profile-mode-toggle" id="profileModeToggle" aria-pressed="false">
+                            <span class="profile-mode-toggle-icon">✏️</span>
+                            <span class="profile-mode-toggle-label">Edit Profile</span>
+                        </button>
+                    </div>
+                <?php endif; ?>
                 <section class="profile-top-card">
                     <div class="profile-hero">
                         <div class="profile-banner-area<?= $isOwnProfile ? ' is-clickable-profile-media' : '' ?>"<?= $isOwnProfile ? ' data-profile-upload-target="banner" title="Click to change banner" style="cursor:pointer;"' : '' ?>>
@@ -168,6 +177,13 @@ $pinnedPostId = (int) ($profile['pinned_post_id'] ?? 0);
                             </div>
 
                             <?php if ($isOwnProfile): ?>
+                                <?php if ($profileBio !== ''): ?>
+                                    <p class="profile-user-tagline profile-user-bio-view">
+                                        <?= nl2br(htmlspecialchars($profileBio, ENT_QUOTES, 'UTF-8')) ?>
+                                    </p>
+                                <?php else: ?>
+                                    <p class="profile-user-tagline profile-user-bio-view profile-user-bio-view--empty">Add a bio in edit mode…</p>
+                                <?php endif; ?>
                                 <form class="profile-bio-form" method="post">
                                     <input type="hidden" name="profile_update_field" value="bio">
                                     <textarea class="profile-bio-textarea" name="bio_value" maxlength="160" rows="3" placeholder="Add a short bio or tagline..."><?= htmlspecialchars($profileBio, ENT_QUOTES, 'UTF-8') ?></textarea>

@@ -21,8 +21,9 @@ $profileUrl = $profileUrl ?? 'forum_account_creation.php';
 <!--    added this to make sure your ai does not touch my script at all, also do not touch -->
 <!--    account creation at all, this includes the view or any css scripts to it-->
     <script src="../javascript/forum_account_creation.js" defer></script>
+    <script src="../javascript/forum_settings.js" defer></script>
 </head>
-<body data-theme="blue">
+<body data-theme="<?= htmlspecialchars($currentTheme, ENT_QUOTES, 'UTF-8') ?>">
 
 <div class="window">
     <div class="window-header">
@@ -54,30 +55,30 @@ $profileUrl = $profileUrl ?? 'forum_account_creation.php';
 
         <div class="header-right">
             <div class="theme-dropdown">
-                <button class="theme-btn" id="themeBtn" onclick="toggleThemeMenu(event)" hidden>🎨 Theme ▾</button>
+                <button class="theme-btn" id="themeBtn" hidden>🎨 Theme ▾</button>
                 <div class="theme-menu" id="themeMenu">
-                    <button class="theme-option" onclick="setTheme('aero')">
+                    <button class="theme-option">
                         🌿 Frutiger Aero
                     </button>
-                    <button class="theme-option" onclick="setTheme('eco')">
+                    <button class="theme-option">
                         🌳 Frutiger Eco
                     </button>
-                    <button class="theme-option" onclick="setTheme('aqua')">
+                    <button class="theme-option">
                         🌊 Frutiger Aqua
                     </button>
-                    <button class="theme-option" onclick="setTheme('miku')">
+                    <button class="theme-option">
                         🎶 Hatsune Miku
                     </button>
-                    <button class="theme-option" onclick="setTheme('teto')">
+                    <button class="theme-option">
                         🥖 Kasane Teto
                     </button>
-                    <button class="theme-option" onclick="setTheme('neru')">
+                    <button class="theme-option">
                         🤳 Akita Neru
                     </button>
-                    <button class="theme-option" onclick="setTheme('ussr')">
+                    <button class="theme-option">
                         ☭ Communism
                     </button>
-                    <button class="theme-option" onclick="setTheme('base-Blue')">
+                    <button class="theme-option">
                         Base-Blue
                     </button>
 
