@@ -75,13 +75,11 @@ $profileUrl = $profileUrl ?? 'forum_account_creation.php';
 
     <div class="window-body">
         <nav class="sidebar-nav">
-            <a class="nav-btn " href="forum_homepage.php">🏠 Home</a>
+            <a class="nav-btn active" href="forum_homepage.php">🏠 Home</a>
             <a class="nav-btn" href="forum_posts.php">📋 Posts</a>
             <a class="nav-btn" href="forum_post_create.php">✍️ Create Post</a>
             <a class="nav-btn" href="forum_search.php">🔍 Browse</a>
-            <button class="nav-btn">👥 Members</button>
-            <button class="nav-btn">📢 News</button>
-            <button class="nav-btn">⚙️ Settings</button>
+            <a class="nav-btn" href="forum_settings.php">⚙️ Settings</a>
         </nav>
 
         <div class="posts-panel">
