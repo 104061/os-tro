@@ -13,6 +13,22 @@ $accentDark = (string) ($profile['accent_dark'] ?? '#4378d9');
 $profileBio = (string) ($profile['bio'] ?? '');
 $pinnedPost = is_array($profile['pinned_post'] ?? null) ? $profile['pinned_post'] : null;
 $pinnedPostId = (int) ($profile['pinned_post_id'] ?? 0);
+
+$pColors = array_map('strval', (array) ($profile['colors'] ?? []));
+$colorDefaults = [
+    'body_bg'     => '#daeaf8',
+    'bg_start'    => '#daeaf8',
+    'bg_end'      => '#c1d8f0',
+    'card_bg'     => '#ffffff',
+    'text_color'  => '#1d2f52',
+    'muted_color' => '#5f759b',
+    'sidebar_bg'  => '#f0f5ff',
+];
+$hasCustomColors = array_filter($pColors) !== [];
+
+function pColorVal(array $pColors, array $defaults, string $key): string {
+    return ($pColors[$key] !== '') ? $pColors[$key] : $defaults[$key];
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -32,6 +48,20 @@ $pinnedPostId = (int) ($profile['pinned_post_id'] ?? 0);
     <script src="../javascript/forum_account_creation.js" defer></script>
     <script src="../javascript/forum_settings.js" defer></script>
     <script src="../javascript/forum_profile_editor.js" defer></script>
+    <?php if ($hasCustomColors): ?>
+    <style>
+        body {
+            background-color: <?= htmlspecialchars($pColors['body_bg'] ?: $colorDefaults['body_bg'], ENT_QUOTES, 'UTF-8') ?> !important;
+            background-image: linear-gradient(160deg,
+                <?= htmlspecialchars($pColors['bg_start'] ?: $colorDefaults['bg_start'], ENT_QUOTES, 'UTF-8') ?>,
+                <?= htmlspecialchars($pColors['bg_end']   ?: $colorDefaults['bg_end'],   ENT_QUOTES, 'UTF-8') ?>
+            ) !important;
+        }
+        <?php if (!empty($pColors['sidebar_bg'])): ?>
+        .sidebar-nav { background: <?= htmlspecialchars($pColors['sidebar_bg'], ENT_QUOTES, 'UTF-8') ?> !important; }
+        <?php endif; ?>
+    </style>
+    <?php endif; ?>
 </head>
 <body data-theme="<?= htmlspecialchars($currentTheme, ENT_QUOTES, 'UTF-8') ?>">
 
@@ -118,15 +148,58 @@ $pinnedPostId = (int) ($profile['pinned_post_id'] ?? 0);
                 </form>
             <?php endif; ?>
 
-            <div class="profile-shell" style="--profile-accent: <?= htmlspecialchars($accentColor, ENT_QUOTES, 'UTF-8') ?>; --profile-accent-dark: <?= htmlspecialchars($accentDark, ENT_QUOTES, 'UTF-8') ?>;">
-                <?php if ($isOwnProfile): ?>
+            <div class="profile-shell" style="
+                --profile-accent: <?= htmlspecialchars($accentColor, ENT_QUOTES, 'UTF-8') ?>;
+                --profile-accent-dark: <?= htmlspecialchars($accentDark, ENT_QUOTES, 'UTF-8') ?>;
+                <?php if (!empty($pColors['card_bg'])): ?>--profile-card-bg: <?= htmlspecialchars($pColors['card_bg'], ENT_QUOTES, 'UTF-8') ?>;<?php endif; ?>
+                <?php if (!empty($pColors['text_color'])): ?>--profile-text: <?= htmlspecialchars($pColors['text_color'], ENT_QUOTES, 'UTF-8') ?>;<?php endif; ?>
+                <?php if (!empty($pColors['muted_color'])): ?>--profile-muted: <?= htmlspecialchars($pColors['muted_color'], ENT_QUOTES, 'UTF-8') ?>;<?php endif; ?>
+            ">                <?php if ($isOwnProfile): ?>
                     <div class="profile-mode-bar">
                         <button type="button" class="profile-mode-toggle" id="profileModeToggle" aria-pressed="false">
                             <span class="profile-mode-toggle-icon">✏️</span>
                             <span class="profile-mode-toggle-label">Edit Profile</span>
                         </button>
                     </div>
-                <?php endif; ?>
+                <div class="profile-colors-panel">
+                    <form class="profile-colors-form" method="post">
+                        <input type="hidden" name="profile_update_field" value="colors">
+                        <div class="profile-colors-grid">
+                            <label class="profile-color-row">
+                                <span>Page background</span>
+                                <input type="color" name="body_bg" value="<?= htmlspecialchars(pColorVal($pColors, $colorDefaults, 'body_bg'), ENT_QUOTES, 'UTF-8') ?>">
+                            </label>
+                            <label class="profile-color-row">
+                                <span>Gradient start</span>
+                                <input type="color" name="bg_start" value="<?= htmlspecialchars(pColorVal($pColors, $colorDefaults, 'bg_start'), ENT_QUOTES, 'UTF-8') ?>">
+                            </label>
+                            <label class="profile-color-row">
+                                <span>Gradient end</span>
+                                <input type="color" name="bg_end" value="<?= htmlspecialchars(pColorVal($pColors, $colorDefaults, 'bg_end'), ENT_QUOTES, 'UTF-8') ?>">
+                            </label>
+                            <label class="profile-color-row">
+                                <span>Card background</span>
+                                <input type="color" name="card_bg" value="<?= htmlspecialchars(pColorVal($pColors, $colorDefaults, 'card_bg'), ENT_QUOTES, 'UTF-8') ?>">
+                            </label>
+                            <label class="profile-color-row">
+                                <span>Text colour</span>
+                                <input type="color" name="text_color" value="<?= htmlspecialchars(pColorVal($pColors, $colorDefaults, 'text_color'), ENT_QUOTES, 'UTF-8') ?>">
+                            </label>
+                            <label class="profile-color-row">
+                                <span>Muted text</span>
+                                <input type="color" name="muted_color" value="<?= htmlspecialchars(pColorVal($pColors, $colorDefaults, 'muted_color'), ENT_QUOTES, 'UTF-8') ?>">
+                            </label>
+                            <label class="profile-color-row">
+                                <span>Sidebar background</span>
+                                <input type="color" name="sidebar_bg" value="<?= htmlspecialchars(pColorVal($pColors, $colorDefaults, 'sidebar_bg'), ENT_QUOTES, 'UTF-8') ?>">
+                            </label>
+                        </div>
+                        <div class="profile-colors-actions">
+                            <button type="submit" class="profile-colors-save">💾 Save colours</button>
+                        </div>
+                    </form>
+                </div>
+            <?php endif; ?>
                 <section class="profile-top-card">
                     <div class="profile-hero">
                         <div class="profile-banner-area<?= $isOwnProfile ? ' is-clickable-profile-media' : '' ?>"<?= $isOwnProfile ? ' data-profile-upload-target="banner" title="Click to change banner" style="cursor:pointer;"' : '' ?>>

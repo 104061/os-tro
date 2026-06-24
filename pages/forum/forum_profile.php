@@ -61,6 +61,8 @@ if ($updatedTarget === 'avatar') {
     $uploadNotice = 'Accent colour updated.';
 } elseif ($updatedTarget === 'pinned_post') {
     $uploadNotice = 'Pinned post updated.';
+} elseif ($updatedTarget === 'colors') {
+    $uploadNotice = 'Colours saved.';
 }
 
 if ($targetUserId <= 0) {
@@ -98,6 +100,7 @@ $profile = $profile ?? [
     'accent_dark' => '#4378d9',
     'pinned_post_id' => 0,
     'pinned_post' => null,
+    'colors' => ['body_bg' => '', 'bg_start' => '', 'bg_end' => '', 'card_bg' => '', 'text_color' => '', 'muted_color' => '', 'sidebar_bg' => ''],
 ];
 
 $popularPosts = $popularPosts ?? [];
@@ -154,6 +157,12 @@ function loadForumProfile(PDO $pdo, int $userId): ?array
     $accent = forumProfileHexColorOrDefault((string) ($theme['accent'] ?? ''), '#4f8dff');
     $pinnedPostId = (int) ($row['pinned_post_id'] ?? 0);
 
+    $colorFields = ['body_bg', 'bg_start', 'bg_end', 'card_bg', 'text_color', 'muted_color', 'sidebar_bg'];
+    $colors = [];
+    foreach ($colorFields as $cf) {
+        $colors[$cf] = forumProfileHexColorOrDefault((string) ($theme[$cf] ?? ''), '');
+    }
+
     return [
         'username' => (string) ($row['username'] ?? 'username'),
         'bio' => trim((string) ($row['bio'] ?? '')),
@@ -166,6 +175,7 @@ function loadForumProfile(PDO $pdo, int $userId): ?array
         'accent_dark' => forumProfileDarkenHexColor($accent, 0.15),
         'pinned_post_id' => $pinnedPostId,
         'pinned_post' => $pinnedPostId > 0 ? loadPinnedForumProfilePost($pdo, $userId, $pinnedPostId) : null,
+        'colors' => $colors,
     ];
 }
 
@@ -374,6 +384,24 @@ function handleForumProfileFieldUpdate(PDO $pdo, int $userId, string $field, arr
         }
 
         persistForumProfileField($pdo, $userId, 'pinned_post_id', $postId > 0 ? $postId : null);
+        return ['success' => true, 'error' => ''];
+    }
+
+    if ($field === 'colors') {
+        $allowedColorFields = ['body_bg', 'bg_start', 'bg_end', 'card_bg', 'text_color', 'muted_color', 'sidebar_bg'];
+        $profileStmt = $pdo->prepare('SELECT theme_json FROM profiles WHERE user_id = :user_id LIMIT 1');
+        $profileStmt->execute([':user_id' => $userId]);
+        $existingThemeJson = (string) ($profileStmt->fetchColumn() ?: '');
+        $theme = forumProfileDecodeThemeJson($existingThemeJson);
+
+        foreach ($allowedColorFields as $colorField) {
+            $val = forumProfileHexColorOrDefault((string) ($payload[$colorField] ?? ''), '');
+            if ($val !== '') {
+                $theme[$colorField] = $val;
+            }
+        }
+
+        persistForumProfileField($pdo, $userId, 'theme_json', json_encode($theme, JSON_UNESCAPED_SLASHES));
         return ['success' => true, 'error' => ''];
     }
 
