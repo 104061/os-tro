@@ -54,7 +54,7 @@ $profileUrl = $profileUrl ?? 'forum_account_creation.php';
 
         <div class="header-right">
             <div class="theme-dropdown">
-                <button class="theme-btn" id="themeBtn" onclick="toggleThemeMenu(event)">🎨 Theme ▾</button>
+                <button class="theme-btn" id="themeBtn" onclick="toggleThemeMenu(event)" hidden>🎨 Theme ▾</button>
                 <div class="theme-menu" id="themeMenu">
                     <button class="theme-option" onclick="setTheme('aero')">
                         🌿 Frutiger Aero
