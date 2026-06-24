@@ -22,6 +22,17 @@ function updateThemeOptionState(theme) {
     });
 }
 
+// Tracks timers so rapid theme switches don't overlap and leave the
+// body stuck in a half-transitioned state.
+let themeTransitionTimers = [];
+
+function clearThemeTransitionTimers() {
+    themeTransitionTimers.forEach(function (id) {
+        window.clearTimeout(id);
+    });
+    themeTransitionTimers = [];
+}
+
 function runThemeTransition(theme) {
     const body = document.body;
     const themeSelect = document.getElementById('theme');
@@ -33,22 +44,41 @@ function runThemeTransition(theme) {
 
     updateThemeOptionState(theme);
 
+    // Reduced motion: swap instantly, no veil, no fade.
     if (reduceMotion) {
+        clearThemeTransitionTimers();
+        body.classList.remove('is-theme-switching');
         body.setAttribute('data-theme', theme);
         closeThemeMenu();
         return;
     }
 
+    // If a switch is already in flight, cancel its pending timers so the
+    // new one controls the sequence cleanly.
+    clearThemeTransitionTimers();
+
+    // Mark the body so the long-duration transition rules apply, and
+    // begin fading the veil in.
     body.classList.add('theme-transition-ready');
+
+    // Force a reflow so the browser registers the starting state before
+    // is-theme-switching kicks off the veil fade-in. Without this, a
+    // back-to-back switch can skip the fade.
+    void body.offsetWidth;
+
     body.classList.add('is-theme-switching');
 
-    window.setTimeout(function () {
+    // Swap the theme once the veil is near peak opacity (~mid-point of
+    // the 0.42s veil fade). The gradient cut happens hidden behind it.
+    themeTransitionTimers.push(window.setTimeout(function () {
         body.setAttribute('data-theme', theme);
-    }, 90);
+    }, 240));
 
-    window.setTimeout(function () {
+    // After a brief opaque hold, fade the veil back out to reveal the
+    // freshly swapped theme.
+    themeTransitionTimers.push(window.setTimeout(function () {
         body.classList.remove('is-theme-switching');
-    }, 420);
+    }, 360));
 
     closeThemeMenu();
 }
