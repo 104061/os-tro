@@ -8,6 +8,13 @@
 /** @var string $uploadError */
 /** @var string $profileUrl */
 /** @var string $headerAvatarUrl */
+/** @var string $csrfToken */
+
+require_once __DIR__ . '/../../lib/ForumCsrf.php';
+
+$csrfToken = $csrfToken ?? ForumCsrf::token('profile');
+$csrfField = '<input type="hidden" name="csrf_token" value="' . htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') . '">';
+
 $accentColor = (string) ($profile['accent'] ?? '#4f8dff');
 $accentDark = (string) ($profile['accent_dark'] ?? '#4378d9');
 $profileBio = (string) ($profile['bio'] ?? '');
@@ -143,6 +150,7 @@ function pColorVal(array $pColors, array $defaults, string $key): string {
 
             <?php if ($isOwnProfile): ?>
                 <form id="profileImageUploadForm" method="post" enctype="multipart/form-data" style="display:none;">
+                    <?= $csrfField ?>
                     <input type="hidden" name="profile_upload_target" id="profileUploadTargetInput" value="">
                     <input type="file" name="profile_image" id="profileImageInput" accept="image/jpeg,image/png,image/gif,image/webp">
                 </form>
@@ -163,6 +171,7 @@ function pColorVal(array $pColors, array $defaults, string $key): string {
                     </div>
                 <div class="profile-colors-panel">
                     <form class="profile-colors-form" method="post">
+                        <?= $csrfField ?>
                         <input type="hidden" name="profile_update_field" value="colors">
                         <div class="profile-colors-grid">
                             <label class="profile-color-row">
@@ -216,6 +225,7 @@ function pColorVal(array $pColors, array $defaults, string $key): string {
                         <div class="profile-user-block">
                             <?php if ($isOwnProfile): ?>
                                 <form class="profile-accent-form" method="post">
+                                    <?= $csrfField ?>
                                     <input type="hidden" name="profile_update_field" value="accent">
                                     <label class="profile-accent-picker" title="Choose accent colour">
                                         <span class="profile-visually-hidden">Choose accent colour</span>
@@ -258,6 +268,7 @@ function pColorVal(array $pColors, array $defaults, string $key): string {
                                     <p class="profile-user-tagline profile-user-bio-view profile-user-bio-view--empty">Add a bio in edit mode…</p>
                                 <?php endif; ?>
                                 <form class="profile-bio-form" method="post">
+                                    <?= $csrfField ?>
                                     <input type="hidden" name="profile_update_field" value="bio">
                                     <textarea class="profile-bio-textarea" name="bio_value" maxlength="160" rows="3" placeholder="Add a short bio or tagline..."><?= htmlspecialchars($profileBio, ENT_QUOTES, 'UTF-8') ?></textarea>
                                     <div class="profile-bio-actions">
@@ -326,6 +337,7 @@ function pColorVal(array $pColors, array $defaults, string $key): string {
 
                                 <?php if ($isOwnProfile): ?>
                                     <form class="profile-pin-post-form" method="post">
+                                        <?= $csrfField ?>
                                         <input type="hidden" name="profile_update_field" value="pinned_post">
                                         <label class="profile-pin-post-label" for="profilePinnedPostSelect">Pin a post</label>
                                         <div class="profile-pin-post-controls">

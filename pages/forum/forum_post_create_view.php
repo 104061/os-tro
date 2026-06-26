@@ -4,97 +4,39 @@
 /** @var string $bodyHtml */
 /** @var array<string, mixed> $currentUser */
 /** @var string $headerAvatarUrl */
+/** @var string $profileUrl */
+/** @var string $csrfToken */
 
-$viewErrors = isset($errors) && is_array($errors) ? $errors : [];
-$viewTitle = isset($title) ? (string) $title : '';
-$viewBodyHtml = isset($bodyHtml) ? (string) $bodyHtml : '';
+require_once __DIR__ . '/../../lib/ForumTheme.php';
+require_once __DIR__ . '/../../lib/ForumCsrf.php';
+
+$viewErrors      = isset($errors) && is_array($errors) ? $errors : [];
+$viewTitle       = isset($title) ? (string) $title : '';
+$viewBodyHtml    = isset($bodyHtml) ? (string) $bodyHtml : '';
 $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser : ['username' => ''];
+$profileUrl      = $profileUrl ?? 'forum_profile.php';
+$currentTheme    = $currentTheme ?? ForumTheme::current();
+$bodyClasses     = ForumTheme::bodyClasses();
+$pageTitle       = 'Os-Tro Archive – Create Post';
+$activePage      = 'create';
+$extraScripts    = ['../javascript/forum_post_create.js'];
 ?>
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Os-Tro Archive – Create Post</title>
-    <link rel="stylesheet" href="../css/forum/forum.css">
-    <!--    do not touch this script at all i will be adding php if statements to it-->
-    <!--    to check if they have a existing account or not to go to the correct page -->
-    <!--    added this to make sure your ai does not touch my script at all, also do not touch -->
-    <!--    account creation at all, this includes the view or any css scripts to it-->
-    <script src="../javascript/forum_account_creation.js" defer></script>
-    <script src="../javascript/forum_settings.js" defer></script>
-</head>
-<body data-theme="<?= htmlspecialchars($currentTheme, ENT_QUOTES, 'UTF-8') ?>">
+<?php include __DIR__ . '/_layout_head.php'; ?>
+<body
+    data-theme="<?= htmlspecialchars($currentTheme, ENT_QUOTES, 'UTF-8') ?>"
+    <?= $bodyClasses !== '' ? 'class="' . htmlspecialchars($bodyClasses, ENT_QUOTES, 'UTF-8') . '"' : '' ?>
+>
 
 <div class="window">
-    <div class="window-header">
-        <div class="globe-wrap">
-            <svg class="globe-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="gBg" cx="38%" cy="32%" r="65%">
-                        <stop offset="0%" stop-color="#70d2f8"/>
-                        <stop offset="100%" stop-color="#1260c4"/>
-                    </radialGradient>
-                </defs>
-                <circle cx="32" cy="32" r="30" fill="url(#gBg)" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
-                <ellipse cx="32" cy="32" rx="30" ry="10" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-                <ellipse cx="32" cy="32" rx="30" ry="20" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-                <ellipse cx="32" cy="32" rx="13" ry="30" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-                <line x1="32" y1="2" x2="32" y2="62" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-                <path d="M18 19 Q24 13 33 17 L35 26 Q27 30 18 25 Z" fill="#3dbe52" opacity="0.9"/>
-                <path d="M30 28 Q38 22 47 27 L48 37 Q39 42 30 36 Z" fill="#3dbe52" opacity="0.9"/>
-                <path d="M12 31 Q17 27 22 31 L22 39 Q16 41 12 37 Z" fill="#3dbe52" opacity="0.9"/>
-                <path d="M35 41 Q39 39 43 41 L42 46 Q38 47 35 44 Z" fill="#3dbe52" opacity="0.9"/>
-                <ellipse cx="22" cy="20" rx="7" ry="5" fill="rgba(255,255,255,0.2)" transform="rotate(-20 22 20)"/>
-            </svg>
-        </div>
-
-        <div class="header-text">
-            <h1>Os-Tro Archive</h1>
-            <p>compose a new forum post</p>
-        </div>
-
-        <div class="header-right">
-            <div class="theme-dropdown">
-                <button class="theme-btn" id="themeBtn" hidden>🎨 Theme ▾</button>
-                <div class="theme-menu" id="themeMenu">
-                    <button class="theme-option">
-                        🌿 Frutiger Aero
-                    </button>
-                    <button class="theme-option">
-                        🌳 Frutiger Eco
-                    </button>
-                    <button class="theme-option">
-                        🌊 Frutiger Aqua
-                    </button>
-                    <button class="theme-option">
-                        🎶 Hatsune Miku
-                    </button>
-                    <button class="theme-option">
-                        🥖 Kasane Teto
-                    </button>
-                    <button class="theme-option">
-                        🤳 Akita Neru
-                    </button>
-                    <button class="theme-option">
-                        ☭ Communism
-                    </button>
-                </div>
-            </div>
-            <div class="profile-pic" title="Profile Picture" data-profile-url="forum_profile.php" data-avatar-url="<?= htmlspecialchars($headerAvatarUrl ?? '../../media/images/Form/defaltProfile.png', ENT_QUOTES, 'UTF-8') ?>"></div>
-        </div>
-    </div>
+    <?php
+    $headerSubtitle = 'compose a new forum post';
+    include __DIR__ . '/_layout_header.php';
+    ?>
 
     <div class="window-body">
-        <nav class="sidebar-nav">
-            <a class="nav-btn" href="forum_homepage.php">🏠 Home</a>
-            <a class="nav-btn" href="forum_posts.php">📋 Posts</a>
-            <a class="nav-btn active" href="forum_post_create.php">✍️ Create Post</a>
-            <a class="nav-btn" href="forum_search.php">🔍 Browse</a>
-            <a class="nav-btn" href="forum_settings.php">⚙️ Settings</a>
-        </nav>
+        <?php include __DIR__ . '/_layout_sidebar.php'; ?>
 
         <div class="posts-panel compose-panel">
             <div class="posts-banner">NEW POST</div>
@@ -107,9 +49,10 @@ $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser 
                         <li>Bold / italic / underline</li>
                         <li>Code blocks for snippets</li>
                         <li>Paste images from clipboard</li>
-                        <li>Images are stored inline inside the post body</li>
+                        <li>Drag images into the editor</li>
+                        <li>JPG, PNG, GIF, WEBP — max 5MB each</li>
                     </ul>
-                    <p class="small-meta" style="margin-top:12px;">This page uses the main forum database connection.</p>
+                    <p class="small-meta" style="margin-top:12px;">Drafts are kept locally in your browser while you write.</p>
                 </aside>
 
                 <section class="compose-card">
@@ -126,11 +69,14 @@ $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser 
                         </div>
                     <?php endif; ?>
 
-                    <form id="createPostForm" class="form-grid" method="post">
+                    <form id="createPostForm" class="form-grid" method="post" novalidate>
+                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken ?? ForumCsrf::token('post_create'), ENT_QUOTES, 'UTF-8') ?>">
+
                         <div class="meta-grid">
                             <div class="form-row">
                                 <label for="title">Title</label>
                                 <input id="title" name="title" type="text" maxlength="160" required value="<?= htmlspecialchars($viewTitle, ENT_QUOTES, 'UTF-8') ?>">
+                                <span class="char-counter" data-counter-for="title" data-max="160">0 / 160</span>
                             </div>
 
                             <div class="form-row">
@@ -142,26 +88,25 @@ $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser 
                         <div class="form-row">
                             <label>Formatting</label>
                             <div class="toolbar">
-                                <button type="button" class="toolbar-button" data-command="bold">Bold</button>
-                                <button type="button" class="toolbar-button" data-command="italic">Italic</button>
-                                <button type="button" class="toolbar-button" data-command="underline">Underline</button>
+                                <button type="button" class="toolbar-button" data-command="bold" title="Bold (Ctrl+B)">Bold</button>
+                                <button type="button" class="toolbar-button" data-command="italic" title="Italic (Ctrl+I)">Italic</button>
+                                <button type="button" class="toolbar-button" data-command="underline" title="Underline (Ctrl+U)">Underline</button>
                                 <button type="button" class="toolbar-button" data-command="insertUnorderedList">Bullets</button>
                                 <button type="button" class="toolbar-button" data-command="insertOrderedList">Numbered</button>
                                 <button type="button" class="toolbar-button" data-command="codeBlock">Code block</button>
-                                <button type="button" class="toolbar-button" data-command="createLink">Link</button>
+                                <button type="button" class="toolbar-button" data-command="createLink" title="Link (Ctrl+K)">Link</button>
                             </div>
                             <div class="editor-wrap">
-                                <div id="editorSurface" class="editor-surface" data-placeholder="Write your post here. You can paste images and add code blocks." contenteditable="true" spellcheck="true"></div>
+                                <div id="editorSurface" class="editor-surface" data-placeholder="Write your post here. You can paste or drop images and add code blocks." contenteditable="true" spellcheck="true"></div>
                             </div>
                             <p class="helper-text">Tip: paste or drag an image directly into the editor to embed it inline. Code blocks automatically leave a blank line underneath so you can keep typing below them.</p>
                         </div>
 
                         <input id="bodyHtml" name="body_html" type="hidden" value="<?= htmlspecialchars($viewBodyHtml, ENT_QUOTES, 'UTF-8') ?>">
 
-
                         <div class="action-row">
-                            <button class="submit-button" type="submit">Create post</button>
-                            <a class="secondary-button" href="forum_homepage.php">← Back to forum</a>
+                            <button class="submit-button" type="submit">Publish post</button>
+                            <a class="secondary-button" href="forum_posts.php">← Back to posts</a>
                         </div>
                     </form>
                 </section>
@@ -170,19 +115,56 @@ $viewCurrentUser = isset($currentUser) && is_array($currentUser) ? $currentUser 
     </div>
 </div>
 
-<script src="../javascript/forum_post_create.js"></script>
 <script>
-    function toggleThemeMenu(e) {
-        e.stopPropagation();
-        document.getElementById('themeMenu').classList.toggle('open');
-    }
-    function setTheme(t) {
-        document.body.setAttribute('data-theme', t);
-        document.getElementById('themeMenu').classList.remove('open');
-    }
-    document.addEventListener('click', function() {
-        document.getElementById('themeMenu').classList.remove('open');
-    });
+    // Small client-side helpers: character counter + local draft auto-save.
+    (function () {
+        var titleInput = document.getElementById('title');
+        var counter = document.querySelector('[data-counter-for="title"]');
+        var editorSurface = document.getElementById('editorSurface');
+        var bodyHtmlInput = document.getElementById('bodyHtml');
+        var form = document.getElementById('createPostForm');
+        var DRAFT_KEY = 'ostro_forum_post_draft_v1';
+
+        if (titleInput && counter) {
+            var update = function () {
+                counter.textContent = titleInput.value.length + ' / ' + counter.dataset.max;
+                counter.classList.toggle('over', titleInput.value.length >= parseInt(counter.dataset.max, 10));
+            };
+            titleInput.addEventListener('input', update);
+            update();
+        }
+
+        if (titleInput && editorSurface) {
+            try {
+                var saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+                if (saved && typeof saved === 'object') {
+                    if (!titleInput.value && saved.title) titleInput.value = saved.title;
+                    if (saved.body && !editorSurface.innerHTML.trim()) {
+                        editorSurface.innerHTML = saved.body;
+                        if (bodyHtmlInput) bodyHtmlInput.value = saved.body;
+                    }
+                }
+            } catch (e) { /* ignore corrupt draft */ }
+
+            var saveDraft = function () {
+                try {
+                    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                        title: titleInput.value,
+                        body: editorSurface.innerHTML
+                    }));
+                } catch (e) { /* quota exceeded — ignore */ }
+            };
+
+            titleInput.addEventListener('input', saveDraft);
+            editorSurface.addEventListener('input', saveDraft);
+
+            if (form) {
+                form.addEventListener('submit', function () {
+                    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+                });
+            }
+        }
+    })();
 </script>
 
 </body>

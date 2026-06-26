@@ -4,6 +4,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../lib/db.php';
 require_once __DIR__ . '/../../lib/ForumAuth.php';
 require_once __DIR__ . '/../../lib/ForumMediaPaths.php';
+require_once __DIR__ . '/../../lib/ForumCsrf.php';
+require_once __DIR__ . '/../../lib/ForumRateLimit.php';
 
 header('Content-Type: application/json');
 
@@ -22,6 +24,23 @@ if (ForumAuth::currentUser($pdo) === null) {
     exit;
 }
 
+// CSRF: accept either header (X-CSRF-Token) or POST field for fetch() callers.
+$providedToken = (string) ($_SERVER['HTTP_X_CSRF_TOKEN']
+    ?? $_POST['csrf_token']
+    ?? '');
+if (!ForumCsrf::validate('post_create', $providedToken)) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Invalid CSRF token. Please refresh the page.']);
+    exit;
+}
+
+// Throttle: max 20 image uploads per minute per session.
+if (!ForumRateLimit::check('image_upload', 20, 60)) {
+    http_response_code(429);
+    echo json_encode(['error' => 'You are uploading images too quickly. Please wait a moment.']);
+    exit;
+}
+
 // Validate file exists
 if (!isset($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
     http_response_code(400);
@@ -30,20 +49,33 @@ if (!isset($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
 }
 
 $file = $_FILES['image'];
-$fileInfo = new finfo(FILEINFO_MIME_TYPE);
-$mimeType = (string) $fileInfo->file($file['tmp_name']);
 
-// Validate file is an image
-$allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-if (!in_array($mimeType, $allowedTypes, true)) {
+if (!is_uploaded_file((string) ($file['tmp_name'] ?? ''))) {
     http_response_code(400);
-    echo json_encode(['error' => 'Invalid file type. Only images allowed.']);
+    echo json_encode(['error' => 'Invalid upload payload']);
     exit;
 }
 
-// Validate file size (max 5MB)
+$fileInfo = new finfo(FILEINFO_MIME_TYPE);
+$mimeType = (string) $fileInfo->file($file['tmp_name']);
+
+// Validate file is an image — and derive the file extension from the MIME
+// rather than the user-supplied filename (which can lie).
+$mimeToExt = [
+    'image/jpeg' => 'jpg',
+    'image/png'  => 'png',
+    'image/gif'  => 'gif',
+    'image/webp' => 'webp',
+];
+if (!isset($mimeToExt[$mimeType])) {
+    http_response_code(400);
+    echo json_encode(['error' => 'Invalid file type. Only JPG, PNG, GIF or WEBP allowed.']);
+    exit;
+}
+
+// Validate file size (1 byte … 5 MB)
 $maxSize = 5 * 1024 * 1024;
-if ($file['size'] > $maxSize) {
+if ((int) $file['size'] <= 0 || (int) $file['size'] > $maxSize) {
     http_response_code(400);
     echo json_encode(['error' => 'File too large. Max 5MB allowed.']);
     exit;
@@ -53,9 +85,8 @@ if ($file['size'] > $maxSize) {
 ForumMediaPaths::ensureDirectories();
 $uploadDir = ForumMediaPaths::absoluteDir(ForumMediaPaths::TYPE_POST);
 
-// Generate unique filename to avoid conflicts
-$ext = pathinfo($file['name'], PATHINFO_EXTENSION);
-$uniqueName = time() . '_' . bin2hex(random_bytes(8)) . '.' . $ext;
+// Generate unique filename to avoid conflicts (extension from MIME, not user input)
+$uniqueName = time() . '_' . bin2hex(random_bytes(8)) . '.' . $mimeToExt[$mimeType];
 $filePath = $uploadDir . '/' . $uniqueName;
 
 // Move uploaded file

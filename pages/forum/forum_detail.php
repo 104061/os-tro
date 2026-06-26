@@ -4,12 +4,17 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../lib/db.php';
 require_once __DIR__ . '/../../lib/ForumAuth.php';
 require_once __DIR__ . '/../../lib/ForumMediaPaths.php';
+require_once __DIR__ . '/../../lib/ForumTheme.php';
+require_once __DIR__ . '/../../lib/ForumCsrf.php';
+require_once __DIR__ . '/../../lib/ForumDateTime.php';
+require_once __DIR__ . '/../../lib/ForumRateLimit.php';
 
 $pdo = DB::getConnection();
 ForumAuth::startSession();
 $currentUser = ForumAuth::currentUser($pdo);
 $profileUrl = $currentUser !== null ? 'forum_profile.php' : 'forum_account_creation.php';
 $headerAvatarUrl = ForumMediaPaths::forumHeaderAvatarUrl($currentUser);
+$csrfToken = ForumCsrf::token('detail');
 
 $postId = (int) ($_GET['id'] ?? 0);
 if ($postId <= 0) {
@@ -23,44 +28,92 @@ if ($post === null) {
 	exit('Post not found.');
 }
 $post['author_avatar_url'] = ForumMediaPaths::forumAvatarUrlFromPath((string) ($post['avatar_path'] ?? ''));
+$isPostOwner = $currentUser !== null && (int) $post['user_id'] === (int) $currentUser['id'];
 
 $commentErrors = [];
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['comment_body'])) {
-	if ($currentUser === null) {
-		$commentErrors[] = 'You must be logged in to comment.';
+$flashNotice = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+	if (!ForumCsrf::validate('detail', (string) ($_POST['csrf_token'] ?? ''))) {
+		$commentErrors[] = 'Your session expired. Please refresh the page and try again.';
+	} elseif ($currentUser === null) {
+		$commentErrors[] = 'You must be logged in to do that.';
 	} else {
-		$commentBody = trim((string) $_POST['comment_body']);
+		$action = (string) ($_POST['detail_action'] ?? 'comment_create');
 
-		if ($commentBody === '') {
-			$commentErrors[] = 'Comment cannot be empty.';
-		}
+		if ($action === 'comment_create') {
+			if (!ForumRateLimit::check('comment_post', 10, 60)) {
+				$commentErrors[] = 'You are commenting too quickly. Please slow down.';
+			} else {
+				$commentBody = trim((string) ($_POST['comment_body'] ?? ''));
 
-		if (mb_strlen($commentBody) > 2000) {
-			$commentErrors[] = 'Comment is too long (max 2000 characters).';
-		}
+				if ($commentBody === '') {
+					$commentErrors[] = 'Comment cannot be empty.';
+				} elseif (mb_strlen($commentBody) > 2000) {
+					$commentErrors[] = 'Comment is too long (max 2000 characters).';
+				}
 
-		if (!$commentErrors) {
+				if (!$commentErrors) {
+					$stmt = $pdo->prepare(
+						'INSERT INTO forum_comments (post_id, user_id, body) VALUES (:post_id, :user_id, :body)'
+					);
+					$stmt->execute([
+						':post_id' => $postId,
+						':user_id' => (int) $currentUser['id'],
+						':body' => $commentBody,
+					]);
+					$newCommentId = (int) $pdo->lastInsertId();
+					header('Location: forum_detail.php?id=' . $postId . '&notice=comment_posted#comment-' . $newCommentId);
+					exit;
+				}
+			}
+		} elseif ($action === 'comment_delete') {
+			$commentId = (int) ($_POST['comment_id'] ?? 0);
 			$stmt = $pdo->prepare(
-				'INSERT INTO forum_comments (post_id, user_id, body) VALUES (:post_id, :user_id, :body)'
+				'DELETE FROM forum_comments
+				 WHERE id = :id AND user_id = :user_id AND post_id = :post_id'
 			);
 			$stmt->execute([
-				':post_id' => $postId,
+				':id' => $commentId,
 				':user_id' => (int) $currentUser['id'],
-				':body' => $commentBody,
+				':post_id' => $postId,
 			]);
-
-			header('Location: forum_detail.php?id=' . $postId . '#comments');
+			header('Location: forum_detail.php?id=' . $postId . '&notice=comment_deleted#comments');
+			exit;
+		} elseif ($action === 'post_delete' && $isPostOwner) {
+			$pdo->beginTransaction();
+			try {
+				$pdo->prepare('DELETE FROM forum_post_media WHERE post_id = :id')
+					->execute([':id' => $postId]);
+				$pdo->prepare('DELETE FROM forum_comments WHERE post_id = :id')
+					->execute([':id' => $postId]);
+				$pdo->prepare('DELETE FROM forum_posts WHERE id = :id AND user_id = :user_id')
+					->execute([
+						':id' => $postId,
+						':user_id' => (int) $currentUser['id'],
+					]);
+				$pdo->commit();
+			} catch (Throwable $e) {
+				if ($pdo->inTransaction()) {
+					$pdo->rollBack();
+				}
+			}
+			header('Location: forum_posts.php?deleted=1');
 			exit;
 		}
 	}
+}
+
+switch ((string) ($_GET['notice'] ?? '')) {
+	case 'comment_posted':   $flashNotice = 'Comment posted.'; break;
+	case 'comment_deleted':  $flashNotice = 'Comment deleted.'; break;
 }
 
 $comments = fetchComments($pdo, $postId);
 $postMedia = fetchPostMedia($pdo, $postId);
 $renderedBodyHtml = sanitizePostBodyHtml((string) $post['body']);
 
-$currentTheme = isset($_COOKIE['forum_theme']) && in_array($_COOKIE['forum_theme'], ['aero','aqua','eco','miku','teto','neru','ussr'], true)
-    ? (string) $_COOKIE['forum_theme'] : 'aero';
+$currentTheme = ForumTheme::current();
 
 include_once __DIR__ . '/forum_detail_view.php';
 
@@ -164,8 +217,9 @@ function sanitizePostBodyHtml(string $html): string
 				if (!preg_match('#^(https?://|mailto:|/|\./|\.\./)#i', $value)) {
 					$attributesToRemove[] = $name;
 				} else {
-					$node->setAttribute('rel', 'noopener noreferrer');
-					if (!$node->hasAttribute('target')) {
+					$node->setAttribute('rel', 'noopener noreferrer nofollow');
+					$existingTarget = strtolower((string) $node->getAttribute('target'));
+					if ($existingTarget !== '_self') {
 						$node->setAttribute('target', '_blank');
 					}
 				}

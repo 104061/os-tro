@@ -7,95 +7,68 @@
 /** @var array<string, mixed>|null $currentUser */
 /** @var string $profileUrl */
 /** @var string $headerAvatarUrl */
+/** @var string $csrfToken */
+/** @var string $flashNotice */
+/** @var bool $isPostOwner */
 
-$commentCount = isset($comments) ? count($comments) : 0;
+require_once __DIR__ . '/../../lib/ForumTheme.php';
+require_once __DIR__ . '/../../lib/ForumDateTime.php';
+
+$commentCount  = isset($comments) ? count($comments) : 0;
+$currentTheme  = $currentTheme ?? ForumTheme::current();
+$bodyClasses   = ForumTheme::bodyClasses();
+$pageTitle     = 'Os-Tro Archive – ' . (isset($post['title']) ? (string) $post['title'] : 'Post');
+$activePage    = '';
+$flashNotice   = $flashNotice ?? '';
+$isPostOwner   = $isPostOwner ?? false;
 ?>
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Os-Tro Archive - Post Detail</title>
-    <link rel="stylesheet" href="../css/forum/forum.css">
-    <script src="../javascript/forum_account_creation.js" defer></script>
-    <style>
+<?php include __DIR__ . '/_layout_head.php'; ?>
+<body
+    data-theme="<?= htmlspecialchars($currentTheme, ENT_QUOTES, 'UTF-8') ?>"
+    <?= $bodyClasses !== '' ? 'class="' . htmlspecialchars($bodyClasses, ENT_QUOTES, 'UTF-8') . '"' : '' ?>
+>
 
-    </style>
-    <script src="../javascript/forum_settings.js" defer></script>
-</head>
-<body data-theme="<?= htmlspecialchars($currentTheme, ENT_QUOTES, 'UTF-8') ?>">
 <div class="window">
-    <div class="window-header">
-        <div class="globe-wrap">
-            <svg class="globe-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="gBg" cx="38%" cy="32%" r="65%">
-                        <stop offset="0%" stop-color="#70d2f8"/>
-                        <stop offset="100%" stop-color="#1260c4"/>
-                    </radialGradient>
-                </defs>
-                <circle cx="32" cy="32" r="30" fill="url(#gBg)" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
-                <ellipse cx="32" cy="32" rx="30" ry="10" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-                <ellipse cx="32" cy="32" rx="30" ry="20" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-                <ellipse cx="32" cy="32" rx="13" ry="30" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-                <line x1="32" y1="2" x2="32" y2="62" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-                <path d="M18 19 Q24 13 33 17 L35 26 Q27 30 18 25 Z" fill="#3dbe52" opacity="0.9"/>
-                <path d="M30 28 Q38 22 47 27 L48 37 Q39 42 30 36 Z" fill="#3dbe52" opacity="0.9"/>
-                <path d="M12 31 Q17 27 22 31 L22 39 Q16 41 12 37 Z" fill="#3dbe52" opacity="0.9"/>
-                <path d="M35 41 Q39 39 43 41 L42 46 Q38 47 35 44 Z" fill="#3dbe52" opacity="0.9"/>
-                <ellipse cx="22" cy="20" rx="7" ry="5" fill="rgba(255,255,255,0.2)" transform="rotate(-20 22 20)"/>
-            </svg>
-        </div>
-        <div class="header-text">
-            <h1>Os-Tro Archive</h1>
-            <p>the one stop shop for all your os needs</p>
-        </div>
-        <div class="header-right">
-            <div class="theme-dropdown">
-                <button class="theme-btn" id="themeBtn" hidden>🎨 Theme ▾</button>
-                <div class="theme-menu" id="themeMenu">
-                    <button class="theme-option">🌿 Frutiger Aero</button>
-                    <button class="theme-option">🌳 Frutiger Eco</button>
-                    <button class="theme-option">🌊 Frutiger Aqua</button>
-                    <button class="theme-option">🎶 Hatsune Miku</button>
-                    <button class="theme-option">🥖 Kasane Teto</button>
-                    <button class="theme-option">🤳 Akita Neru</button>
-                    <button class="theme-option">☭ Communism</button>
-                </div>
-            </div>
-            <div
-                class="profile-pic has-avatar"
-                title="Profile Picture"
-                data-profile-url="<?= htmlspecialchars($profileUrl, ENT_QUOTES, 'UTF-8') ?>"
-                data-avatar-url="<?= htmlspecialchars($headerAvatarUrl ?? '../../media/images/Form/defaltProfile.png', ENT_QUOTES, 'UTF-8') ?>"
-                style="background-image:url('<?= htmlspecialchars($headerAvatarUrl ?? '../../media/images/Form/defaltProfile.png', ENT_QUOTES, 'UTF-8') ?>'); background-size:cover; background-position:center; background-repeat:no-repeat;"
-            ></div>
-        </div>
-    </div>
+    <?php include __DIR__ . '/_layout_header.php'; ?>
 
     <div class="window-body">
-        <nav class="sidebar-nav">
-            <a class="nav-btn" href="forum_homepage.php">🏠 Home</a>
-            <a class="nav-btn" href="forum_posts.php">📋 Posts</a>
-            <a class="nav-btn" href="forum_post_create.php">✍️ Create Post</a>
-            <a class="nav-btn" href="forum_search.php">🔍 Browse</a>
-            <a class="nav-btn" href="forum_settings.php">⚙️ Settings</a>
-        </nav>
+        <?php include __DIR__ . '/_layout_sidebar.php'; ?>
 
         <div class="posts-panel">
             <div class="posts-banner">POST DETAIL</div>
+
+            <?php if ($flashNotice !== ''): ?>
+                <div class="flash-notice flash-success" role="status">
+                    <?= htmlspecialchars($flashNotice, ENT_QUOTES, 'UTF-8') ?>
+                </div>
+            <?php endif; ?>
+
             <div class="posts-grid-container">
                 <div class="dv-layout">
                     <aside class="dv-user-card">
                         <div class="dv-avatar has-avatar" style="background-image:url('<?= htmlspecialchars((string) ($post['author_avatar_url'] ?? '../../media/images/Form/defaltProfile.png'), ENT_QUOTES, 'UTF-8') ?>'); background-size:cover; background-position:center; background-repeat:no-repeat;"></div>
                         <div class="dv-username-bar">
-                            <a href="forum_profile.php?user_id=<?= urlencode((string) ($post['user_id'] ?? 0)) ?>" style="color:inherit; text-decoration:none;">@<?= htmlspecialchars((string) $post['username'], ENT_QUOTES, 'UTF-8') ?></a>
+                            <a href="forum_profile.php?user_id=<?= urlencode((string) ($post['user_id'] ?? 0)) ?>">@<?= htmlspecialchars((string) $post['username'], ENT_QUOTES, 'UTF-8') ?></a>
                         </div>
                         <div class="dv-user-meta">
-                            <div class="dv-meta-line">Published: <?= htmlspecialchars((string) $post['created_at'], ENT_QUOTES, 'UTF-8') ?></div>
-                            <div class="dv-meta-line">Status: <?= (int) $post['is_published'] === 1 ? 'Public' : 'Draft' ?></div>
+                            <div class="dv-meta-line">
+                                Posted
+                                <span title="<?= htmlspecialchars(ForumDateTime::tooltip((string) $post['created_at']), ENT_QUOTES, 'UTF-8') ?>">
+                                    <?= htmlspecialchars(ForumDateTime::relative((string) $post['created_at']), ENT_QUOTES, 'UTF-8') ?>
+                                </span>
+                            </div>
+                            <div class="dv-meta-line">💬 <?= (int) $commentCount ?> comment<?= $commentCount === 1 ? '' : 's' ?></div>
                         </div>
+
+                        <?php if ($isPostOwner): ?>
+                            <form method="post" class="dv-owner-actions" onsubmit="return confirm('Delete this post and all its comments? This cannot be undone.');">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                <input type="hidden" name="detail_action" value="post_delete">
+                                <button class="dv-danger-btn" type="submit">🗑 Delete post</button>
+                            </form>
+                        <?php endif; ?>
                     </aside>
 
                     <div class="dv-content-column">
@@ -112,16 +85,18 @@ $commentCount = isset($comments) ? count($comments) : 0;
                         </div>
 
                         <?php if (!empty($postMedia)): ?>
-                            <div class="dv-comments-section" style="margin-top: 12px;">
-                                <div class="dv-comments-header">🖼️ Attached images</div>
+                            <div class="dv-comments-section dv-media-section">
+                                <div class="dv-comments-header">🖼️ Attached images (<?= count($postMedia) ?>)</div>
                                 <div class="attached-media-grid">
-                                    <?php foreach ($postMedia as $media): ?>
+                                    <?php foreach ($postMedia as $mediaIndex => $media): ?>
                                         <?php if (($media['media_type'] ?? '') !== 'image') { continue; } ?>
                                         <?php $fullImagePath = ForumMediaPaths::forumPagePathFromStored((string) $media['media_path']); ?>
-                                        <button type="button" class="attached-media-button" data-lightbox-src="<?= htmlspecialchars($fullImagePath, ENT_QUOTES, 'UTF-8') ?>">
+                                        <button type="button" class="attached-media-button"
+                                                data-lightbox-src="<?= htmlspecialchars($fullImagePath, ENT_QUOTES, 'UTF-8') ?>"
+                                                data-lightbox-index="<?= (int) $mediaIndex ?>">
                                             <img
                                                 src="<?= htmlspecialchars($fullImagePath, ENT_QUOTES, 'UTF-8') ?>"
-                                                alt="Post media thumbnail"
+                                                alt="Post image <?= (int) $mediaIndex + 1 ?>"
                                                 class="attached-media-thumb"
                                                 loading="lazy"
                                             >
@@ -147,19 +122,31 @@ $commentCount = isset($comments) ? count($comments) : 0;
                             <div class="dv-comments-list">
                                 <?php if (empty($comments)): ?>
                                     <div class="dv-comment">
-                                        <div class="dv-comment-body">No comments yet.</div>
+                                        <div class="dv-comment-body">No comments yet. Be the first!</div>
                                     </div>
                                 <?php else: ?>
                                     <?php foreach ($comments as $comment): ?>
-                                        <div class="dv-comment">
+                                        <?php $commentOwn = $currentUser !== null && (int) $comment['user_id'] === (int) $currentUser['id']; ?>
+                                        <div class="dv-comment" id="comment-<?= (int) $comment['id'] ?>">
                                             <div
                                                 class="dv-comment-avatar has-avatar"
                                                 style="background-image:url('<?= htmlspecialchars((string) ($comment['author_avatar_url'] ?? '../../media/images/Form/defaltProfile.png'), ENT_QUOTES, 'UTF-8') ?>'); background-size:cover; background-position:center; background-repeat:no-repeat;"
                                             ></div>
                                             <div class="dv-comment-body">
                                                 <div class="dv-comment-meta">
-                                                    <a class="dv-comment-author" href="forum_profile.php?user_id=<?= urlencode((string) ($comment['user_id'] ?? 0)) ?>" style="color:inherit; text-decoration:none;">@<?= htmlspecialchars((string) $comment['username'], ENT_QUOTES, 'UTF-8') ?></a>
-                                                    <span class="dv-comment-time"><?= htmlspecialchars((string) $comment['created_at'], ENT_QUOTES, 'UTF-8') ?></span>
+                                                    <a class="dv-comment-author" href="forum_profile.php?user_id=<?= urlencode((string) ($comment['user_id'] ?? 0)) ?>">@<?= htmlspecialchars((string) $comment['username'], ENT_QUOTES, 'UTF-8') ?></a>
+                                                    <a class="dv-comment-time" href="#comment-<?= (int) $comment['id'] ?>" title="<?= htmlspecialchars(ForumDateTime::tooltip((string) $comment['created_at']), ENT_QUOTES, 'UTF-8') ?>">
+                                                        <?= htmlspecialchars(ForumDateTime::relative((string) $comment['created_at']), ENT_QUOTES, 'UTF-8') ?>
+                                                    </a>
+
+                                                    <?php if ($commentOwn): ?>
+                                                        <form method="post" class="dv-comment-delete-form" onsubmit="return confirm('Delete this comment?');">
+                                                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                                            <input type="hidden" name="detail_action" value="comment_delete">
+                                                            <input type="hidden" name="comment_id" value="<?= (int) $comment['id'] ?>">
+                                                            <button type="submit" class="dv-comment-delete-btn" aria-label="Delete this comment">×</button>
+                                                        </form>
+                                                    <?php endif; ?>
                                                 </div>
                                                 <div class="dv-comment-text"><?= nl2br(htmlspecialchars((string) $comment['body'], ENT_QUOTES, 'UTF-8')) ?></div>
                                             </div>
@@ -170,8 +157,20 @@ $commentCount = isset($comments) ? count($comments) : 0;
 
                             <?php if ($currentUser !== null): ?>
                                 <form class="dv-comment-compose" method="post" action="forum_detail.php?id=<?= (int) $post['id'] ?>#comments">
-                                    <textarea class="dv-comment-input" name="comment_body" maxlength="2000" placeholder="Write a comment..." required style="min-height:90px;"></textarea>
-                                    <button class="dv-comment-post-btn" type="submit">Post</button>
+                                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                    <input type="hidden" name="detail_action" value="comment_create">
+                                    <textarea
+                                        class="dv-comment-input"
+                                        id="commentBody"
+                                        name="comment_body"
+                                        maxlength="2000"
+                                        placeholder="Write a comment..."
+                                        required
+                                    ></textarea>
+                                    <div class="dv-comment-row">
+                                        <span class="char-counter" data-counter-for="commentBody" data-max="2000">0 / 2000</span>
+                                        <button class="dv-comment-post-btn" type="submit">Post comment</button>
+                                    </div>
                                 </form>
                             <?php else: ?>
                                 <div class="dv-comment-compose">
@@ -186,47 +185,89 @@ $commentCount = isset($comments) ? count($comments) : 0;
     </div>
 </div>
 
+<div id="imageLightbox" class="image-lightbox" aria-hidden="true">
+    <button type="button" class="image-lightbox-close" id="imageLightboxClose" aria-label="Close image preview">×</button>
+    <button type="button" class="image-lightbox-nav image-lightbox-prev" id="imageLightboxPrev" aria-label="Previous image">‹</button>
+    <img id="imageLightboxImg" src="" alt="Attached image preview">
+    <button type="button" class="image-lightbox-nav image-lightbox-next" id="imageLightboxNext" aria-label="Next image">›</button>
+</div>
+
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const lightbox = document.getElementById('imageLightbox');
-        const lightboxImage = document.getElementById('imageLightboxImg');
-        const triggerButtons = document.querySelectorAll('[data-lightbox-src]');
+    document.addEventListener('DOMContentLoaded', function () {
+        // ── Lightbox with prev/next/close ──
+        var lightbox = document.getElementById('imageLightbox');
+        var lightboxImage = document.getElementById('imageLightboxImg');
+        var closeBtn = document.getElementById('imageLightboxClose');
+        var prevBtn = document.getElementById('imageLightboxPrev');
+        var nextBtn = document.getElementById('imageLightboxNext');
+        var triggerButtons = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox-src]'));
+        var sources = triggerButtons.map(function (b) { return b.getAttribute('data-lightbox-src'); });
+        var currentIndex = -1;
 
-        triggerButtons.forEach(function(button) {
-            button.addEventListener('click', function() {
-                const src = button.getAttribute('data-lightbox-src');
-                if (!src || !lightbox || !lightboxImage) {
-                    return;
-                }
+        function open(index) {
+            if (!lightbox || !lightboxImage || index < 0 || index >= sources.length) return;
+            currentIndex = index;
+            lightboxImage.setAttribute('src', sources[index]);
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            if (prevBtn) prevBtn.hidden = sources.length <= 1;
+            if (nextBtn) nextBtn.hidden = sources.length <= 1;
+        }
 
-                lightboxImage.setAttribute('src', src);
-                lightbox.classList.add('open');
-            });
+        function close() {
+            if (!lightbox) return;
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            if (lightboxImage) lightboxImage.setAttribute('src', '');
+            currentIndex = -1;
+        }
+
+        function step(delta) {
+            if (currentIndex < 0 || sources.length === 0) return;
+            var next = (currentIndex + delta + sources.length) % sources.length;
+            open(next);
+        }
+
+        triggerButtons.forEach(function (button, index) {
+            button.addEventListener('click', function () { open(index); });
         });
+        if (closeBtn) closeBtn.addEventListener('click', close);
+        if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
 
         if (lightbox) {
-            lightbox.addEventListener('click', function(event) {
-                if (event.target === lightbox) {
-                    lightbox.classList.remove('open');
-                    if (lightboxImage) {
-                        lightboxImage.setAttribute('src', '');
-                    }
-                }
+            lightbox.addEventListener('click', function (event) {
+                if (event.target === lightbox) close();
             });
         }
 
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
-                lightbox.classList.remove('open');
-                if (lightboxImage) {
-                    lightboxImage.setAttribute('src', '');
-                }
-            }
+        document.addEventListener('keydown', function (event) {
+            if (!lightbox || !lightbox.classList.contains('open')) return;
+            if (event.key === 'Escape') close();
+            if (event.key === 'ArrowLeft') step(-1);
+            if (event.key === 'ArrowRight') step(1);
         });
+
+        // ── Comment char counter + textarea auto-grow ──
+        var commentBody = document.getElementById('commentBody');
+        var commentCounter = document.querySelector('[data-counter-for="commentBody"]');
+        if (commentBody) {
+            var resize = function () {
+                commentBody.style.height = 'auto';
+                commentBody.style.height = Math.min(commentBody.scrollHeight, 360) + 'px';
+            };
+            var update = function () {
+                if (commentCounter) {
+                    var max = parseInt(commentCounter.dataset.max, 10) || 2000;
+                    commentCounter.textContent = commentBody.value.length + ' / ' + max;
+                    commentCounter.classList.toggle('over', commentBody.value.length >= max);
+                }
+                resize();
+            };
+            commentBody.addEventListener('input', update);
+            update();
+        }
     });
 </script>
-<div id="imageLightbox" class="image-lightbox" aria-hidden="true">
-    <img id="imageLightboxImg" src="" alt="Attached image preview">
-</div>
 </body>
 </html>

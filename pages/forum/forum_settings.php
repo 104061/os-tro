@@ -4,6 +4,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../lib/db.php';
 require_once __DIR__ . '/../../lib/ForumAuth.php';
 require_once __DIR__ . '/../../lib/ForumMediaPaths.php';
+require_once __DIR__ . '/../../lib/ForumTheme.php';
+require_once __DIR__ . '/../../lib/ForumCsrf.php';
 
 $pdo = DB::getConnection();
 ForumAuth::startSession();
@@ -14,23 +16,19 @@ if ($currentUser === null) {
     exit;
 }
 
-$csrfToken = getOrCreateSettingsCsrfToken();
+$csrfToken = ForumCsrf::token('settings');
 $userId = (int) $currentUser['id'];
 
 $errors = [];
 $notice = '';
 
-$allowedThemes = ['aero', 'aqua', 'eco', 'miku', 'teto', 'neru', 'ussr'];
-
-$currentTheme = isset($_COOKIE['forum_theme']) && in_array($_COOKIE['forum_theme'], $allowedThemes, true)
-    ? (string) $_COOKIE['forum_theme']
-    : 'aero';
-
-$reduceMotion = (($_COOKIE['forum_reduce_motion'] ?? '0') === '1');
-$compactMode = (($_COOKIE['forum_compact'] ?? '0') === '1');
+$allowedThemes = ForumTheme::THEMES;
+$currentTheme  = ForumTheme::current();
+$reduceMotion  = ForumTheme::reduceMotion();
+$compactMode   = ForumTheme::compact();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!hash_equals($csrfToken, (string) ($_POST['csrf_token'] ?? ''))) {
+    if (!ForumCsrf::validate('settings', (string) ($_POST['csrf_token'] ?? ''))) {
         $errors[] = 'Your session expired. Please refresh the page and try again.';
     } else {
         $action = (string) ($_POST['settings_action'] ?? '');
@@ -69,17 +67,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 break;
 
             case 'preferences':
-                $theme = (string) ($_POST['theme'] ?? 'aero');
-                if (!in_array($theme, $allowedThemes, true)) {
-                    $theme = 'aero';
+                $theme = (string) ($_POST['theme'] ?? ForumTheme::DEFAULT_THEME);
+                if (!ForumTheme::isValid($theme)) {
+                    $theme = ForumTheme::DEFAULT_THEME;
                 }
 
-                $reduce = isset($_POST['reduce_motion']) ? '1' : '0';
+                $reduce  = isset($_POST['reduce_motion']) ? '1' : '0';
                 $compact = isset($_POST['compact']) ? '1' : '0';
 
                 $cookieOptions = [
-                    'expires' => time() + 60 * 60 * 24 * 365,
-                    'path' => '/',
+                    'expires'  => time() + 60 * 60 * 24 * 365,
+                    'path'     => '/',
                     'samesite' => 'Lax',
                 ];
 
@@ -91,25 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
 
             case 'logout':
-                if (session_status() === PHP_SESSION_ACTIVE) {
-                    $_SESSION = [];
-
-                    if (ini_get('session.use_cookies')) {
-                        $params = session_get_cookie_params();
-                        setcookie(
-                            session_name(),
-                            '',
-                            time() - 42000,
-                            $params['path'] ?? '/',
-                            $params['domain'] ?? '',
-                            (bool) ($params['secure'] ?? false),
-                            (bool) ($params['httponly'] ?? true)
-                        );
-                    }
-
-                    session_destroy();
-                }
-
+                ForumAuth::logoutUser();
                 header('Location: forum_login.php?logged_out=1');
                 exit;
 
@@ -244,14 +224,3 @@ function handlePasswordChange(
     return ['success' => true, 'errors' => []];
 }
 
-function getOrCreateSettingsCsrfToken(): string
-{
-    $token = $_SESSION['forum_settings_csrf'] ?? null;
-
-    if (!is_string($token) || $token === '') {
-        $token = bin2hex(random_bytes(32));
-        $_SESSION['forum_settings_csrf'] = $token;
-    }
-
-    return $token;
-}

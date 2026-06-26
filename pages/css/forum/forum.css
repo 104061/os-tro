@@ -2793,3 +2793,341 @@ table{
     }
 }
 
+
+/* ═══════════════════════════════════════════════════════════
+   Forum QoL pass — flash notices, post toolbar, sort tabs,
+   relative-time pills, pagination, char counters, comment
+   delete buttons, lightbox controls, search highlight,
+   accessibility preference body classes.
+═══════════════════════════════════════════════════════════ */
+
+/* ── Flash notices (success / warn / error) ──────────── */
+.flash-notice {
+    margin: 12px 0 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    border: 1px solid transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.flash-success {
+    background: rgba(185, 238, 198, 0.78);
+    border-color: rgba(72, 160, 92, 0.45);
+    color: #1b5a29;
+}
+.flash-warn {
+    background: rgba(255, 234, 178, 0.78);
+    border-color: rgba(220, 160, 50, 0.45);
+    color: #6a4a08;
+}
+.flash-error {
+    background: rgba(255, 200, 200, 0.78);
+    border-color: rgba(200, 70, 70, 0.45);
+    color: #6a1818;
+}
+
+/* ── Posts toolbar (Sort + filter + count) ───────────── */
+.posts-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 12px;
+    padding: 6px 4px;
+}
+
+.posts-toolbar-spacer {
+    flex: 1 1 auto;
+}
+
+.posts-total {
+    font-size: 12px;
+    color: var(--nav-text);
+    opacity: 0.7;
+    white-space: nowrap;
+}
+
+/* Sort tabs */
+.posts-sort-tabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.posts-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--nav-text);
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+.posts-tab:hover {
+    background: rgba(255, 255, 255, 0.55);
+}
+.posts-tab.active {
+    background: var(--banner-grad);
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* "Only my posts" pill */
+.posts-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--nav-text);
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background 0.12s ease;
+}
+.posts-filter-toggle:hover { background: rgba(255, 255, 255, 0.7); }
+.posts-filter-toggle.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent-dark);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Stretched-link overlay on post cards ────────────── */
+.post-card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    text-decoration: none;
+    border-radius: inherit;
+    /* Visually invisible but still focusable. */
+    background: transparent;
+}
+.post-card-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Children that should still be clickable above the overlay. */
+.post-card .card-meta a,
+.post-card .card-footer > * {
+    position: relative;
+    z-index: 2;
+}
+.post-card .meta-sub {
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+}
+.post-card .meta-sub:hover {
+    text-decoration: underline;
+}
+
+/* Time / count pills in card footers */
+.card-time {
+    padding: 2px 9px;
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--nav-text);
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* ── Pagination ──────────────────────────────────────── */
+.posts-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0 6px;
+    padding-top: 14px;
+}
+.posts-page-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--banner-grad);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.12);
+    transition: transform 0.08s ease, filter 0.12s ease;
+}
+.posts-page-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.posts-page-btn.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+.posts-page-info {
+    font-size: 13px;
+    color: var(--nav-text);
+    opacity: 0.85;
+}
+
+/* ── Char counter (post create, comments, bio) ───────── */
+.char-counter {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--nav-text);
+    opacity: 0.65;
+    font-variant-numeric: tabular-nums;
+}
+.char-counter.over {
+    color: #c62828;
+    opacity: 1;
+    font-weight: 700;
+}
+
+/* ── Detail page: owner actions + comment delete ─────── */
+.dv-owner-actions {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+}
+.dv-danger-btn {
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(180deg, #d35454 0%, #9c2424 100%);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 6px rgba(0, 0, 0, 0.18);
+    transition: filter 0.12s ease, transform 0.08s ease;
+}
+.dv-danger-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.dv-danger-btn:active { transform: translateY(0); }
+
+.dv-comment-delete-form {
+    display: inline-flex;
+    margin-left: auto;
+}
+.dv-comment-delete-btn {
+    width: 22px;
+    height: 22px;
+    line-height: 1;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #c62828;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(198, 40, 40, 0.45);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+.dv-comment-delete-btn:hover {
+    background: #c62828;
+    color: #fff;
+}
+
+.dv-comment-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.dv-media-section { margin-top: 12px; }
+
+/* ── Lightbox controls (close + prev/next) ───────────── */
+.image-lightbox-close,
+.image-lightbox-nav {
+    position: absolute;
+    z-index: 11000;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.12s ease;
+}
+.image-lightbox-close { top: 18px; right: 18px; }
+.image-lightbox-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.image-lightbox-next { right: 18px; top: 50%; transform: translateY(-50%); }
+.image-lightbox-close:hover,
+.image-lightbox-nav:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+.image-lightbox[aria-hidden="true"] .image-lightbox-close,
+.image-lightbox[aria-hidden="true"] .image-lightbox-nav {
+    display: none;
+}
+
+/* ── Search match highlight ──────────────────────────── */
+.search-hit {
+    background: rgba(255, 230, 90, 0.55);
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+/* ── Accessibility preference body classes ───────────── */
+/* Set by ForumTheme::bodyClasses() from forum_reduce_motion / forum_compact cookies. */
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+}
+body.compact .posts-grid { gap: 10px; }
+body.compact .post-card { padding-top: 10px; }
+body.compact .card-body { padding: 6px 9px 8px; }
+body.compact .dv-comment { padding: 8px 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-terminal-cmd .t-caret,
+    body .t-caret {
+        animation: none !important;
+    }
+}
+
+/* ── Mobile responsiveness for new toolbar / pagination ─ */
+@media (max-width: 768px) {
+    .posts-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    .posts-toolbar-spacer { display: none; }
+    .posts-sort-tabs { justify-content: center; }
+    .posts-filter-toggle { justify-content: center; }
+    .posts-total { text-align: center; }
+
+    .posts-pagination { flex-wrap: wrap; }
+
+    .image-lightbox-close,
+    .image-lightbox-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+    }
+    .image-lightbox-prev { left: 8px; }
+    .image-lightbox-next { right: 8px; }
+}
+

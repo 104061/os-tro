@@ -4,11 +4,13 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../lib/db.php';
 require_once __DIR__ . '/../../lib/ForumAuth.php';
 require_once __DIR__ . '/../../lib/ForumMediaPaths.php';
+require_once __DIR__ . '/../../lib/ForumTheme.php';
+require_once __DIR__ . '/../../lib/ForumCsrf.php';
 
 $pdo = DB::getConnection();
 ForumAuth::startSession();
 $currentUser = ForumAuth::currentUser($pdo);
-ensureForumProfileSchema($pdo);
+$csrfToken = ForumCsrf::token('profile');
 
 $requestedUserId = (int) ($_GET['user_id'] ?? 0);
 $targetUserId = $requestedUserId > 0
@@ -19,7 +21,9 @@ $isOwnProfile = $currentUser !== null && (int) $currentUser['id'] === $targetUse
 $uploadError = '';
 $uploadNotice = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['profile_upload_target'])) {
+    if (!ForumCsrf::validate('profile', (string) ($_POST['csrf_token'] ?? ''))) {
+        $uploadError = 'Your session expired. Please refresh and try again.';
+    } elseif (isset($_POST['profile_upload_target'])) {
         if (!$isOwnProfile) {
             http_response_code(403);
             exit('You can only edit your own profile images.');
@@ -111,11 +115,8 @@ $headerAvatarUrl = $headerAvatarUrl ?? ($profile['avatar_url'] ?? '../../media/i
 
 function ensureForumProfileSchema(PDO $pdo): void
 {
-    try {
-        $pdo->exec('ALTER TABLE profiles ADD COLUMN pinned_post_id INTEGER');
-    } catch (PDOException $e) {
-        // Column already exists on established installs.
-    }
+    // Schema migrations now live in DB::ensureRuntimeSchema(); this stub
+    // is kept only so older includes don't break before they're updated.
 }
 
 function loadForumProfile(PDO $pdo, int $userId): ?array
@@ -184,12 +185,14 @@ function loadPinnedForumProfilePost(PDO $pdo, int $userId, int $postId): ?array
     $stmt = $pdo->prepare(
         'SELECT fp.id,
                 fp.title,
-                MIN(fpm.media_path) AS media_path
+                (SELECT fpm.media_path
+                 FROM forum_post_media fpm
+                 WHERE fpm.post_id = fp.id
+                 ORDER BY fpm.id ASC
+                 LIMIT 1) AS media_path
          FROM forum_posts fp
-         LEFT JOIN forum_post_media fpm ON fpm.post_id = fp.id
          WHERE fp.id = :post_id
            AND fp.user_id = :user_id
-         GROUP BY fp.id, fp.title
          LIMIT 1'
     );
     $stmt->execute([
@@ -217,14 +220,17 @@ function loadForumProfilePosts(PDO $pdo, int $userId, string $mode): array
                 fp.title,
                 fp.created_at,
                 p.avatar_path,
-                MIN(fpm.media_path) AS media_path,
-                COUNT(DISTINCT fc.id) AS comment_count
+                (SELECT fpm.media_path
+                 FROM forum_post_media fpm
+                 WHERE fpm.post_id = fp.id
+                 ORDER BY fpm.id ASC
+                 LIMIT 1) AS media_path,
+                (SELECT COUNT(*)
+                 FROM forum_comments fc
+                 WHERE fc.post_id = fp.id) AS comment_count
          FROM forum_posts fp
          LEFT JOIN profiles p ON p.user_id = fp.user_id
-         LEFT JOIN forum_post_media fpm ON fpm.post_id = fp.id
-         LEFT JOIN forum_comments fc ON fc.post_id = fp.id
          WHERE fp.user_id = :user_id
-         GROUP BY fp.id, fp.title, fp.created_at, p.avatar_path
          ORDER BY ' . $orderClause . '
          LIMIT 3'
     );

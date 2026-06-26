@@ -88,7 +88,29 @@ CREATE TABLE IF NOT EXISTS pending_registrations
 
 CREATE INDEX IF NOT EXISTS idx_pending_registrations_email ON pending_registrations (email);
 CREATE INDEX IF NOT EXISTS idx_pending_registrations_expires ON pending_registrations (code_expires_at);
+
+-- Performance indexes for forum browsing pages.
+CREATE INDEX IF NOT EXISTS idx_forum_posts_created_at ON forum_posts (created_at);
+CREATE INDEX IF NOT EXISTS idx_forum_posts_user_created ON forum_posts (user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_forum_comments_created_at ON forum_comments (created_at);
+CREATE INDEX IF NOT EXISTS idx_forum_post_media_post_id_id ON forum_post_media (post_id, id);
 SQL);
+
+        // Older installs may be missing the pinned_post_id column on profiles.
+        // Wrap in try/catch because SQLite throws if the column already exists.
+        try {
+            $pdo->exec('ALTER TABLE profiles ADD COLUMN pinned_post_id INTEGER');
+        } catch (\PDOException $e) {
+            // Column already exists — nothing to do.
+        }
+
+        // Best-effort housekeeping: drop expired pending registrations once per
+        // process boot. This is cheap (indexed) and keeps the table tidy.
+        try {
+            $pdo->exec("DELETE FROM pending_registrations WHERE code_expires_at < datetime('now', '-7 days')");
+        } catch (\PDOException $e) {
+            // Non-fatal.
+        }
     }
 
 

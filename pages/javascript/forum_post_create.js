@@ -123,10 +123,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const formData = new FormData();
         formData.append('image', file);
 
+        // Forward the CSRF token from the rendered form so the upload endpoint
+        // can validate this isn't a cross-site request.
+        const csrfInput = document.querySelector('input[name="csrf_token"]');
+        const csrfToken = csrfInput ? csrfInput.value : '';
+        if (csrfToken) {
+            formData.append('csrf_token', csrfToken);
+        }
+
         try {
             const response = await fetch('./forum_image_upload.php', {
                 method: 'POST',
                 body: formData,
+                headers: csrfToken ? { 'X-CSRF-Token': csrfToken } : {},
             });
 
             const data = await response.json().catch(() => ({ error: 'Invalid upload response.' }));
