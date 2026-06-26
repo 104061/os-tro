@@ -295,33 +295,34 @@ Microsoft(R) MS-DOS(R)  Version 6.22
                                     <span class="mac1-title-lines"></span>
                                 </div>
                                 <div class="mac1-note-body">
+                                    <h3 class="mac1-Note_text">
                                     <span class="mac1-h">Macintosh System Software 1.0</span>
                                     <span class="mac1-rule">════════════════════════════════</span>
 
-                                    Released: January 24, 1984
-                                    Maker:    Apple Computer, Inc.
+                              Released: January 24, 1984
+                              Maker:    Apple Computer, Inc.
 
-                                    The first Macintosh shipped with a
-                                    graphical user interface, a mouse,
-                                    and the "desktop metaphor" — folders,
-                                    icons, windows, and a trash can.
+                              The first Macintosh shipped with a
+                              graphical user interface, a mouse,
+                              and the "desktop metaphor" — folders,
+                              icons, windows, and a trash can.
 
-                                    <span class="mac1-h">Highlights</span>
-                                    • Bitmapped black & white display
-                                    (512 × 342, 1-bit)
-                                    • Mouse-driven point-and-click UI
-                                    • Pull-down menus & overlapping
-                                    windows
-                                    • MacPaint & MacWrite bundled
-                                    • 128 KB of RAM, 400 KB floppy
+                              <span class="mac1-h">Highlights</span>
+                              • Bitmapped black & white display
+                              (512 × 342, 1-bit)
+                              • Mouse-driven point-and-click UI
+                              • Pull-down menus & overlapping
+                              windows
+                              • MacPaint & MacWrite bundled
+                              • 128 KB of RAM, 400 KB floppy
 
-                                    <span class="mac1-h">The Machine</span>
-                                    CPU   :  Motorola 68000 @ 7.83 MHz
-                                    RAM   :  128 KB
-                                    Disk  :  400 KB 3.5" floppy
-                                    Screen:  9" CRT, 512 × 342
+                              <span class="mac1-h">The Machine</span>
+                              CPU   :  Motorola 68000 @ 7.83 MHz
+                              RAM   :  128 KB
+                              Disk  :  400 KB 3.5" floppy
+                              Screen:  9" CRT, 512 × 342
 
-                                    Double-click MacPaint to draw.
+                              Double-click MacPaint to draw.</h3>
                                 </div>
                             </div>
 
