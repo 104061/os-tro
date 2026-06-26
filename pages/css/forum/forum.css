@@ -2406,3 +2406,390 @@ table{
     margin-top: 4px;
 }
 
+
+/* ═══════════════════════════════════════════════════════════
+   Os-Tro Archive – Welcome announcement card (homepage)
+   Full-width "post" that replaces the announcements feed.
+═══════════════════════════════════════════════════════════ */
+.welcome-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 28px 32px 24px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 6px 18px rgba(0, 0, 0, 0.12);
+    color: var(--nav-text);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: background 0.32s ease, border-color 0.32s ease;
+}
+
+.welcome-card-header {
+    text-align: center;
+}
+
+.welcome-card-title {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    color: var(--nav-text);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+    line-height: 1.05;
+}
+
+/* Visually hidden — keeps the H2 for accessibility while we show
+   the ASCII logo instead. */
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ── ASCII art blocks ──────────────────────────────────── */
+.welcome-ascii {
+    margin: 0;
+    font-family: "Consolas", "SFMono-Regular", "Courier New", monospace;
+    color: var(--nav-text);
+    text-align: center;
+    white-space: pre;
+    overflow-x: auto;
+    line-height: 1.05;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.welcome-ascii-logo {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--nav-text);
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.35) 0%,
+            rgba(255, 255, 255, 0.08) 100%);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 14px 8px 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.welcome-ascii-rule {
+    font-size: 13px;
+    opacity: 0.7;
+    padding: 0;
+    color: var(--accent-dark);
+}
+
+/* ── Terminal boot card (the boot button lives inside) ── */
+.welcome-terminal {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.welcome-terminal-screen {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 22px 14px;
+    background:
+        radial-gradient(ellipse at center, rgba(20, 60, 130, 0.55) 0%, rgba(6, 14, 28, 0.95) 75%),
+        #06101e;
+    border: 1px solid #0b1f3a;
+    border-radius: 10px;
+    box-shadow:
+        inset 0 0 38px rgba(0, 110, 200, 0.32),
+        inset 0 0 0 1px rgba(180, 220, 255, 0.10),
+        0 8px 22px rgba(0, 0, 0, 0.42);
+    font-family: "Consolas", "SFMono-Regular", "Courier New", monospace;
+    color: #b8f0ff;
+    text-shadow: 0 0 6px rgba(80, 200, 255, 0.45);
+    font-size: 13px;
+    line-height: 1.55;
+    overflow: hidden;
+}
+
+/* CRT scanlines */
+.welcome-terminal-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(255, 255, 255, 0.045) 2px,
+        rgba(255, 255, 255, 0.045) 3px
+    );
+}
+
+/* CRT vignette glow */
+.welcome-terminal-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 30%, rgba(120, 200, 255, 0.10), transparent 70%);
+}
+
+.welcome-terminal-log {
+    position: relative;
+    z-index: 1;
+    white-space: pre;
+    margin: 0 0 10px;
+}
+
+.welcome-terminal-line {
+    white-space: pre;
+}
+
+.t-prompt {
+    color: #6df3a1;
+    text-shadow: 0 0 6px rgba(80, 240, 140, 0.55);
+    font-weight: 700;
+}
+
+.t-ok {
+    color: #6df3a1;
+    text-shadow: 0 0 6px rgba(80, 240, 140, 0.55);
+    font-weight: 700;
+}
+
+/* Clickable prompt line — the real "boot" button */
+.welcome-terminal-cmd {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(20, 80, 180, 0.18);
+    border: 1px dashed rgba(120, 200, 255, 0.45);
+    border-radius: 6px;
+    color: #c8f4ff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.08s ease,
+        box-shadow 0.15s ease;
+}
+
+.welcome-terminal-cmd:hover,
+.welcome-terminal-cmd:focus-visible {
+    background: rgba(80, 180, 255, 0.28);
+    border-color: rgba(180, 230, 255, 0.85);
+    border-style: solid;
+    color: #ffffff;
+    outline: none;
+    transform: translateY(-1px);
+    box-shadow:
+        0 0 0 2px rgba(120, 220, 255, 0.25),
+        0 0 18px rgba(80, 200, 255, 0.35);
+}
+
+.welcome-terminal-cmd:active {
+    transform: translateY(0);
+    background: rgba(120, 220, 255, 0.36);
+}
+
+.welcome-terminal-cmd .t-typed {
+    text-shadow: 0 0 6px rgba(180, 230, 255, 0.55);
+    letter-spacing: 0.3px;
+}
+
+.welcome-terminal-cmd:hover .t-typed,
+.welcome-terminal-cmd:focus-visible .t-typed {
+    text-shadow: 0 0 10px rgba(220, 245, 255, 0.85);
+}
+
+.t-caret {
+    margin-left: 2px;
+    color: #b8f0ff;
+    animation: welcome-caret-blink 1s steps(1) infinite;
+}
+
+.welcome-terminal-cmd:hover .t-caret,
+.welcome-terminal-cmd:focus-visible .t-caret {
+    animation: none;
+    color: #ffffff;
+}
+
+@keyframes welcome-caret-blink {
+    0%, 50%   { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+}
+
+
+.welcome-card-tagline {
+    margin: 10px 0 0;
+    font-size: 13px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.welcome-card-divider {
+    border: 0;
+    height: 2px;
+    margin: 0;
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        var(--accent) 20%,
+        var(--accent-dark) 50%,
+        var(--accent) 80%,
+        transparent 100%
+    );
+    opacity: 0.85;
+    border-radius: 2px;
+}
+
+.welcome-card-section {
+    margin: 0;
+}
+
+.welcome-card-heading {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--nav-text);
+    opacity: 0.92;
+}
+
+.welcome-card-section p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--nav-text);
+    opacity: 0.95;
+}
+
+/* ── Featured systems list ─────────────────────────────── */
+.welcome-systems {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 16px;
+}
+
+.welcome-systems li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--nav-text);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.welcome-bullet {
+    font-family: "Consolas", "SFMono-Regular", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: var(--accent);
+    padding: 1px 6px;
+    border-radius: 4px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .welcome-card {
+        padding: 22px 18px 20px;
+        gap: 14px;
+        border-radius: 12px;
+    }
+
+    .welcome-card-title {
+        font-size: 30px;
+        letter-spacing: 4px;
+    }
+
+    .welcome-card-tagline {
+        font-size: 12px;
+        letter-spacing: 1.2px;
+    }
+
+    .welcome-card-section p {
+        font-size: 15px;
+    }
+
+    .welcome-ascii-logo {
+        font-size: 9px;
+        padding: 10px 6px 8px;
+    }
+
+    .welcome-ascii-rule {
+        font-size: 11px;
+    }
+
+    .welcome-systems {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .welcome-systems li {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .welcome-terminal-screen {
+        padding: 14px 14px 10px;
+        font-size: 12px;
+        max-width: 100%;
+    }
+
+    .welcome-terminal-cmd {
+        font-size: 13.5px;
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .welcome-ascii-logo {
+        font-size: 7px;
+    }
+
+    .welcome-terminal-screen {
+        font-size: 11px;
+        padding: 12px 10px 10px;
+    }
+
+    .welcome-terminal-cmd {
+        font-size: 13px;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .welcome-systems {
+        grid-template-columns: 1fr;
+    }
+}
+
